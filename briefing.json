@@ -1,13 +1,79 @@
 {
   "schema": 1,
   "date": "2026-11-27",
-  "session": "Pending next-session research",
-  "kind": "Feed initialization",
-  "summary": "The research publishing feed is initialized. No market briefing or trade recommendations have been published yet.",
+  "session": "Monday, 30 November 2026",
+  "kind": "ChatGPT research snapshot",
+  "title": "Recovery watch: will the rebound hold?",
+  "summary": "Friday's shortened US session ended higher, led by recovering AI-related stocks. Trading volume was thin. On Monday, look for confirmation from normal-session volume and sector breadth rather than chasing Friday's rally. US labour data next week is an important risk to growth stocks, gold and yields.",
   "market": [],
-  "setups": [],
-  "events": [],
-  "next": [],
-  "sources": [],
-  "caveat": "Initialization only; no live market data or AI analysis."
+  "setups": [
+    {
+      "name": "Micron Technology (MU)",
+      "instrument": "CALL Optionsschein candidate",
+      "quality": "Promising conditional watch",
+      "horizon": "1–3 trading days",
+      "why": "Reuters reported a rebound in Micron and other chipmakers on Friday. A continuation trade is plausible if the sector confirms the recovery.",
+      "trigger": "Confirm Monday's opening range, then watch a sustained break above Friday's verified regular-session high with stronger volume.",
+      "target": "Use 1R and 2R underlying-price objectives from a verified entry and invalidation. No EUR warrant return or numeric limit verified.",
+      "risk": "A failed breakout, weak sector breadth or renewed AI selling. Invalidate if the breakout base fails.",
+      "source": "https://www.kitco.com/news/off-the-wire/2026-11-27/wall-street-ends-higher-battered-ai-stocks-gain-volatile-week"
+    },
+    {
+      "name": "Vertex Pharmaceuticals (VRTX)",
+      "instrument": "PUT Optionsschein candidate",
+      "quality": "Developing event watch",
+      "horizon": "1–3 trading days",
+      "why": "Vertex disclosed an extension of the FDA decision timeline for povetacicept. Check whether this changes near-term sentiment.",
+      "trigger": "Only if fresh price action shows relative weakness and a confirmed break of verified support; the news alone is insufficient.",
+      "target": "1R and 2R underlying-price objectives after confirmation. No verified warrant quote.",
+      "risk": "Delay may already be priced in; a recovery above the breakdown base or positive regulatory news would invalidate the idea.",
+      "source": "https://investors.vrtx.com/news-releases/news-release-details/vertex-announces-extension-pdufa-target-action-date-three-months"
+    },
+    {
+      "name": "Newmont (NEM)",
+      "instrument": "Actual shares candidate",
+      "quality": "Developing sector watch",
+      "horizon": "1–2 weeks",
+      "why": "Reuters reported a recovery among precious-metal miners. Newmont is a candidate to investigate for exposure outside technology, not a verified individual mover.",
+      "trigger": "Confirm Newmont relative strength, gold prices and fresh support or a sustained breakout before setting limits.",
+      "target": "Conditional 1R/2R underlying objectives; no verified return projection.",
+      "risk": "Gold reversal, rising real yields, stronger dollar and company-specific risks.",
+      "source": "https://www.kitco.com/news/off-the-wire/2026-11-27/wall-street-ends-higher-battered-ai-stocks-gain-volatile-week"
+    }
+  ],
+  "events": [
+    {
+      "time": "Tue 1 Dec · 16:00 Munich",
+      "name": "US JOLTS job openings",
+      "impact": "Stronger data could lift rate expectations; weaker data could ease yields but raise growth concerns. Watch USD, gold and technology.",
+      "source": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    },
+    {
+      "time": "Fri 4 Dec · 14:30 Munich",
+      "name": "US employment report",
+      "impact": "Compare payrolls, wages and unemployment with consensus. Watch bond yields, Nasdaq and gold.",
+      "source": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    }
+  ],
+  "next": [
+    "Before Europe opens: review Asian markets, weekend announcements, futures and yields.",
+    "09:00 Munich: check European opening ranges and sector breadth. No fresh European ranking is verified in this edition.",
+    "15:15 Munich: refresh US pre-market quotes and check for new catalysts.",
+    "15:30–15:45 Munich: compare opening volume and support/resistance for MU, VRTX and NEM. Verify any exact product and executable bid/ask in Trade Republic."
+  ],
+  "sources": [
+    {
+      "name": "Reuters via Kitco · Friday close",
+      "url": "https://www.kitco.com/news/off-the-wire/2026-11-27/wall-street-ends-higher-battered-ai-stocks-gain-volatile-week"
+    },
+    {
+      "name": "Vertex investor relations",
+      "url": "https://investors.vrtx.com/news-releases/news-release-details/vertex-announces-extension-pdufa-target-action-date-three-months"
+    },
+    {
+      "name": "BLS calendar",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    }
+  ],
+  "caveat": "Published research snapshot, not a live recommendation. No verified exact ISIN, executable quote, Trade Republic availability or numeric entry. 1R means distance from a confirmed entry to invalidation. Stop execution is not guaranteed."
 }
