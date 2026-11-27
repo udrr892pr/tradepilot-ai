@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "date": "2026-11-27",
+  "session": "Pending next-session research",
+  "kind": "Feed initialization",
+  "summary": "The research publishing feed is initialized. No market briefing or trade recommendations have been published yet.",
+  "market": [],
+  "setups": [],
+  "events": [],
+  "next": [],
+  "sources": [],
+  "caveat": "Initialization only; no live market data or AI analysis."
+}
