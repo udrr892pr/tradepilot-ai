@@ -64,7 +64,7 @@ function makeBrief(symbol=''){const subset=quotes.filter(q=>!symbol||q.symbol===
 $('makeBrief').onclick=()=>makeBrief();$('copyBrief').onclick=async()=>{if(!$('researchText').value)makeBrief();try{await navigator.clipboard.writeText($('researchText').value);$('copyBrief').textContent='Copied';setTimeout(()=>$('copyBrief').textContent='Copy research brief',1500)}catch(e){$('researchText').focus();$('researchText').select();alert('Select and copy the research text manually.')}};
 const originalOpenTab=openTab;
 openTab=function(n){originalOpenTab(n);if(n==='Today'||n==='Tomorrow')updateToday()};
-let todayBrief=null;
+let todayBrief=null,briefFeedError=false;
 const allowedLink=x=>{try{const u=new URL(x);return u.protocol==='https:'?u.href:null}catch(e){return null}};
 function sourceLink(u){const a=allowedLink(u);return a?'<a class="todaySource" target="_blank" rel="noopener noreferrer" href="'+esc(a)+'">Source ↗</a>':''}
 function renderBrief(){
@@ -80,13 +80,13 @@ function renderBrief(){
  $('todayNext').innerHTML=plan;
  $('tomorrowPlan').innerHTML='<p class="note">Research date: '+esc(b.date)+' · Intended session: '+esc(b.session)+'</p>'+plan;
 }
-async function refreshToday(){try{const r=await fetch('briefing.json',{cache:'no-store'});if(!r.ok)throw Error();const b=await r.json();if(b.schema!==1||typeof b.date!=='string'||typeof b.summary!=='string')throw Error();const changed=!todayBrief||JSON.stringify(todayBrief)!==JSON.stringify(b);todayBrief=b;if(changed||$('briefStatus').textContent.includes('failed'))renderBrief()}catch(e){$('briefStatus').textContent=todayBrief?'Refresh failed · previous research retained':'Research feed unavailable';if(!todayBrief){$('briefSummary').textContent='No published briefing could be retrieved. Market tools remain available.';$('todayCards').textContent='No researched setups available.'}}}
+async function refreshToday(){try{const r=await fetch('briefing.json',{cache:'no-store'});if(!r.ok)throw Error();const b=await r.json();if(b.schema!==1||typeof b.date!=='string'||typeof b.summary!=='string')throw Error();const changed=!todayBrief||JSON.stringify(todayBrief)!==JSON.stringify(b),recovered=briefFeedError;briefFeedError=false;todayBrief=b;if(changed||recovered)renderBrief()}catch(e){briefFeedError=true;$('briefStatus').textContent=todayBrief?'Refresh failed · previous research retained':'Research feed unavailable';if(!todayBrief){$('briefSummary').textContent='No published briefing could be retrieved. Market tools remain available.';$('todayCards').textContent='No researched setups available.'}}}
 function updateToday(){const d=dateParts('Europe/Berlin');$('todayGreeting').textContent=(+d.hour<12?'Good morning':+d.hour<18?'Good afternoon':'Good evening')+'.';$('todaySession').textContent=$('sessionBrief').textContent+' · '+new Date().toLocaleDateString('en-GB',{timeZone:'Europe/Berlin',weekday:'long',day:'numeric',month:'long'});$('tomorrowDate').textContent=$('nextSession').textContent;const recent=quotes.filter(fresh).sort((a,b)=>b.rank-a.rank).slice(0,3);$('todayScan').innerHTML=recent.length?'<h3>Recent scanner candidates</h3>'+recent.map(q=>'<div class="brief-line"><b>'+esc(q.symbol)+' · '+(q.direction==='bull'?'CALL / shares candidate':q.direction==='bear'?'PUT candidate':'Early watch')+'</b><p class="note">'+pct(q.change)+' · '+esc(fmtStamp(q.t))+' · unverified price action</p></div>').join(''):'<p class="note">No fresh scanner candidates. Optional quote feed in Radar.</p>'}
 $('refreshBrief').onclick=()=>{refreshToday();updateToday()};
 
 $('askPrepare').onclick=()=>{makeBrief();$('askResult').value=$('askQuestion').value.trim()+'\n\n'+$('researchText').value};
 $('askCopy').onclick=async()=>{if(!$('askResult').value)$('askPrepare').click();try{await navigator.clipboard.writeText($('askResult').value);$('askCopy').textContent='Copied'}catch(e){$('askResult').focus();$('askResult').select()}};
-widget('todayTicker','ticker',{...baseWidget,displayMode:'adaptive',showSymbolLogo:true,symbols:[{proName:'INDEX:DEU40',title:'DAX'},{proName:'FOREXCOM:SPXUSD',title:'S&P 500 CFD'},{proName:'FOREXCOM:NSXUSD',title:'US 100 CFD'},{proName:'FX_IDC:XAUUSD',title:'Gold'},{proName:'BITSTAMP:BTCUSD',title:'Bitcoin'}]},95);
+widget('todayTicker','ticker',{...baseWidget,displayMode:'adaptive',showSymbolLogo:true,symbols:[{proName:'NASDAQ:NVDA',title:'NVIDIA'},{proName:'NASDAQ:TSLA',title:'Tesla'},{proName:'NASDAQ:AMD',title:'AMD'},{proName:'NASDAQ:MU',title:'Micron'},{proName:'XETR:SAP',title:'SAP'},{proName:'XETR:ENR',title:'Siemens Energy'},{proName:'INDEX:DEU40',title:'DAX'},{proName:'FOREXCOM:SPXUSD',title:'S&P 500 CFD'},{proName:'FOREXCOM:NSXUSD',title:'US 100 CFD'},{proName:'FX_IDC:XAUUSD',title:'Gold'},{proName:'FX:EURUSD',title:'EUR/USD'},{proName:'BITSTAMP:BTCUSD',title:'Bitcoin'}]},95);
 updateToday();refreshToday();setInterval(()=>{updateToday();if(!document.hidden)refreshToday()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){updateToday();refreshToday()}});
 
 </script><script>
@@ -257,9 +257,9 @@ function v5DecorateCards(){
 }
 $('v5Filters').querySelectorAll('button').forEach(b=>b.onclick=()=>{v5Filter=b.dataset.setup;$('v5Filters').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));v5DecorateCards()});
 function v5Status(){
- const status=$('v5Status');status.replaceChildren();const rs=v5ResearchState(todayBrief);const q=quotes.filter(fresh).length;const labels=[[rs==='today'?'Research: today':rs==='earlier'?'Research: earlier date':rs==='future-dated'?'Research: date mismatch':'Research unavailable',rs==='today'],[q?q+' recent quote timestamps':quotes.length?'Quotes: historical':'Quotes: provider display',q>0],['AI: local rules',false]];
+ const status=$('v5Status');status.replaceChildren();const rs=v5ResearchState(todayBrief);const q=quotes.filter(fresh).length;const labels=[[rs==='today'?'Research: today':rs==='earlier'?'Research: earlier date':rs==='future-dated'?'Research: date mismatch':'Research unavailable',rs==='today'],[q?q+' recent quote timestamps':quotes.length?'Quotes: historical':'Quotes: provider display',q>0],['AI: local rules',false],...(briefFeedError?[['Research refresh failed',false]]:[])];
  for(const [label,ok] of labels){const e=document.createElement('span');e.textContent=label;e.className=ok?'available':'';status.append(e)}
- if(todayBrief){$('briefStatus').textContent=rs==='today'?'Published today · not live':rs==='future-dated'?'Date mismatch · verify':'Earlier research · recheck';$('briefStatus').className='tag warn'}
+ if(todayBrief){$('briefStatus').textContent=briefFeedError?'Refresh failed · previous research retained':rs==='today'?'Published today · not live':rs==='future-dated'?'Date mismatch · verify':'Earlier research · recheck';$('briefStatus').className='tag warn'}
 }
 const v5OldRender=renderBrief;
 renderBrief=function(){v5OldRender();v5Status();v5DecorateCards();v5RenderWatches();$('v5Sources').replaceChildren();for(const x of todayBrief?.sources||[]){const u=allowedLink(x.url);if(u){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener noreferrer';a.textContent=x.name||new URL(u).hostname;$('v5Sources').append(a)}}};
