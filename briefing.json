@@ -16,7 +16,8 @@
       "trigger": "Confirm Monday's opening range, then watch a sustained break above Friday's verified regular-session high with stronger volume.",
       "target": "Use 1R and 2R underlying-price objectives from a verified entry and invalidation. No EUR warrant return or numeric limit verified.",
       "risk": "A failed breakout, weak sector breadth or renewed AI selling. Invalidate if the breakout base fails.",
-      "source": "https://www.kitco.com/news/off-the-wire/2026-11-27/wall-street-ends-higher-battered-ai-stocks-gain-volatile-week"
+      "source": "https://www.kitco.com/news/off-the-wire/2026-11-27/wall-street-ends-higher-battered-ai-stocks-gain-volatile-week",
+      "shortReason": "Chip stocks rebounded on Friday. Watch for confirmation on stronger volume."
     },
     {
       "name": "Vertex Pharmaceuticals (VRTX)",
@@ -27,7 +28,8 @@
       "trigger": "Only if fresh price action shows relative weakness and a confirmed break of verified support; the news alone is insufficient.",
       "target": "1R and 2R underlying-price objectives after confirmation. No verified warrant quote.",
       "risk": "Delay may already be priced in; a recovery above the breakdown base or positive regulatory news would invalidate the idea.",
-      "source": "https://investors.vrtx.com/news-releases/news-release-details/vertex-announces-extension-pdufa-target-action-date-three-months"
+      "source": "https://investors.vrtx.com/news-releases/news-release-details/vertex-announces-extension-pdufa-target-action-date-three-months",
+      "shortReason": "A regulatory decision was delayed. Watch for a break of support."
     },
     {
       "name": "Newmont (NEM)",
@@ -38,7 +40,8 @@
       "trigger": "Confirm Newmont relative strength, gold prices and fresh support or a sustained breakout before setting limits.",
       "target": "Conditional 1R/2R underlying objectives; no verified return projection.",
       "risk": "Gold reversal, rising real yields, stronger dollar and company-specific risks.",
-      "source": "https://www.kitco.com/news/off-the-wire/2026-11-27/wall-street-ends-higher-battered-ai-stocks-gain-volatile-week"
+      "source": "https://www.kitco.com/news/off-the-wire/2026-11-27/wall-street-ends-higher-battered-ai-stocks-gain-volatile-week",
+      "shortReason": "A gold-miner rebound puts Newmont on the watchlist for diversification."
     }
   ],
   "events": [
@@ -46,13 +49,15 @@
       "time": "Tue 1 Dec · 16:00 Munich",
       "name": "US JOLTS job openings",
       "impact": "Stronger data could lift rate expectations; weaker data could ease yields but raise growth concerns. Watch USD, gold and technology.",
-      "source": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+      "source": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+      "startsAt": "2026-12-01T15:00:00Z"
     },
     {
       "time": "Fri 4 Dec · 14:30 Munich",
       "name": "US employment report",
       "impact": "Compare payrolls, wages and unemployment with consensus. Watch bond yields, Nasdaq and gold.",
-      "source": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+      "source": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+      "startsAt": "2026-12-04T13:30:00Z"
     }
   ],
   "next": [
@@ -63,7 +68,7 @@
   ],
   "sources": [
     {
-      "name": "Reuters via Kitco · Friday close",
+      "name": "Reuters via Kitco · Friday session",
       "url": "https://www.kitco.com/news/off-the-wire/2026-11-27/wall-street-ends-higher-battered-ai-stocks-gain-volatile-week"
     },
     {
@@ -75,5 +80,8 @@
       "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
     }
   ],
-  "caveat": "Published research snapshot, not a live recommendation. No verified exact ISIN, executable quote, Trade Republic availability or numeric entry. 1R means distance from a confirmed entry to invalidation. Stop execution is not guaranteed."
+  "caveat": "Published research snapshot, not a live recommendation. No verified exact ISIN, executable quote, Trade Republic availability or numeric entry. 1R means distance from a confirmed entry to invalidation. Stop execution is not guaranteed.",
+  "sessionDate": "2026-11-30",
+  "observation": "Reuters reported a rebound in US equities, led by recovering AI-related stocks, during Friday’s shortened session.",
+  "implication": "Watch whether chips can hold Friday’s rebound when regular trading resumes."
 }
