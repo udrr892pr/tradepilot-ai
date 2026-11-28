@@ -1,5 +1,4 @@
 const ecb = 'https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A';
-const coinbase = 'https://api.exchange.coinbase.com/products/BTC-EUR/candles';
 const twelveData = 'https://api.twelvedata.com/time_series';
 const day = 86400000;
 const hour = day / 24;
@@ -9,28 +8,32 @@ let equityClient = new AbortController();
 
 export const instruments = {
   'EUR/USD': { name: 'EUR/USD', venue: 'ECB reference rate', tv: 'FX-EURUSD', provider: 'ecb' },
-  'BTC/EUR': { name: 'Bitcoin', venue: 'Coinbase Exchange', tv: 'COINBASE-BTCEUR', provider: 'coinbase' },
   'DAX:XETR': { name: 'DAX', venue: 'German benchmark', tv: 'XETR-DAX', currency: 'EUR' },
+  NDX: { name: 'Nasdaq 100', venue: 'US benchmark', tv: 'NASDAQ-NDX' },
   SPX: { name: 'S&P 500', venue: 'US benchmark', tv: 'SP-SPX', currency: 'USD' },
   MU: { name: 'Micron Technology', venue: 'US equity', tv: 'NASDAQ-MU' },
   VRTX: { name: 'Vertex Pharmaceuticals', venue: 'US equity', tv: 'NASDAQ-VRTX' },
   NEM: { name: 'Newmont', venue: 'US equity', tv: 'NYSE-NEM' },
   AAPL: { name: 'Apple', venue: 'US equity', tv: 'NASDAQ-AAPL' },
-  NVDA: { name: 'NVIDIA', venue: 'US equity', tv: 'NASDAQ-NVDA' },
+  NVDA: { name: 'NVIDIA', venue: 'US equity', tv: 'NASDAQ-NVDA', news: 'https://nvidianews.nvidia.com/news' },
   'SAP:XETR': { name: 'SAP', venue: 'Xetra equity', tv: 'XETR-SAP' },
+  'SIE:XETR': { name: 'Siemens AG', venue: 'Xetra equity', tv: 'XETR-SIE' },
+  'DBK:XETR': { name: 'Deutsche Bank', venue: 'Xetra equity', tv: 'XETR-DBK' },
   'ASML:XAMS': { name: 'ASML', venue: 'Amsterdam equity', tv: 'EURONEXT-ASML' }
 };
-export const overview = ['EUR/USD', 'BTC/EUR', 'DAX:XETR', 'SPX'];
+export const overview = ['DAX:XETR', 'SPX', 'NDX', 'NVDA', 'EUR/USD'];
 
 export function parseSymbol(input) {
   const text = String(input ?? '').trim().toUpperCase();
-  const aliases = { 'EURUSD': 'EUR/USD', 'BTCEUR': 'BTC/EUR', 'DAX': 'DAX:XETR', 'SAP': 'SAP:XETR' };
+  const aliases = { 'EURUSD': 'EUR/USD', 'BTCEUR': 'BTC/EUR', 'DAX': 'DAX:XETR', 'SAP': 'SAP:XETR',
+    'SIE': 'SIE:XETR', 'DBK': 'DBK:XETR' };
   if (Object.hasOwn(aliases, text)) return aliases[text];
   return text === 'EUR/USD' || text === 'BTC/EUR' || /^[A-Z0-9][A-Z0-9.-]{0,13}(?::[A-Z0-9]{2,8})?$/.test(text)
     ? text : '';
 }
 
 export function instrument(symbol) {
+  if (symbol === 'BTC/EUR') return { name: 'Legacy BTC/EUR watch', venue: 'External chart', tv: 'COINBASE-BTCEUR' };
   return Object.hasOwn(instruments, symbol)
     ? instruments[symbol] : { name: symbol, venue: 'Symbol lookup' };
 }
@@ -101,34 +104,6 @@ async function ecbSeries() {
   }));
 }
 
-async function coinbaseSeries() {
-  const seconds = 3600;
-  const raw = await fetchData(coinbase + '?granularity=' + seconds, 'json');
-  if (!Array.isArray(raw)) throw new Error('Missing Coinbase candles');
-  const points = raw.flatMap(candle => {
-    if (!Array.isArray(candle)) return [];
-    const time = (candle[0] + seconds) * 1000;
-    const price = candle[4];
-    return Number.isFinite(time) && time > 0 && time <= Date.now() && Number.isFinite(price) && price > 0
-      ? [{ time, price }] : [];
-  });
-  return series('Coinbase Exchange', 'Hourly candle close', 'EUR', points, false);
-}
-
-async function coinbaseDailySeries() {
-  const seconds = 86400;
-  const raw = await fetchData(coinbase + '?granularity=' + seconds, 'json');
-  if (!Array.isArray(raw)) throw new Error('Missing Coinbase candles');
-  const points = raw.flatMap(candle => {
-    if (!Array.isArray(candle)) return [];
-    const time = candle[0] * 1000;
-    const price = candle[4];
-    return Number.isFinite(time) && time > 0 && time + day <= Date.now() && Number.isFinite(price) && price > 0
-      ? [{ time, price }] : [];
-  });
-  return series('Coinbase Exchange', 'Daily candle close (UTC)', 'EUR', points);
-}
-
 async function equitySeries(symbol, key, signal) {
   const [ticker, venue] = symbol.split(':');
   const query = new URLSearchParams({ symbol: ticker, apikey: key, interval: '1day', outputsize: '76' });
@@ -150,15 +125,12 @@ async function equitySeries(symbol, key, signal) {
     .map(item => datePoint(item.datetime, item.close)));
 }
 
-export function getHistory(symbol, period, refresh = false) {
+export function getHistory(symbol, refresh = false) {
   let id = symbol;
   let load;
   if (symbol === 'EUR/USD') load = ecbSeries;
-  else if (symbol === 'BTC/EUR') {
-    id += period === '1D' ? ':hourly' : ':daily';
-    load = period === '1D' ? coinbaseSeries : coinbaseDailySeries;
-  } else {
-    if (!equityKey) return Promise.resolve(null);
+  else {
+    if (!equityKey || symbol === 'BTC/EUR') return Promise.resolve(null);
     id = 'equity:' + symbol;
     const key = equityKey;
     const { signal } = equityClient;
@@ -183,7 +155,7 @@ export function priceText(symbol, amount, currency) {
   const places = symbol === 'EUR/USD' ? 4 : 2;
   return new Intl.NumberFormat('en-GB', {
     minimumFractionDigits: places, maximumFractionDigits: places,
-    ...(currency && symbol !== 'EUR/USD' && symbol !== 'SPX' && symbol !== 'DAX:XETR'
+    ...(currency && symbol !== 'EUR/USD' && !['SPX', 'NDX', 'DAX:XETR'].includes(symbol)
       ? { style: 'currency', currency, currencyDisplay: 'narrowSymbol' } : {})
   }).format(amount);
 }

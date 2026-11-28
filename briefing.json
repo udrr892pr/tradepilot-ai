@@ -17,7 +17,8 @@
       "target": "Use 1R and 2R underlying-price objectives from a verified entry and invalidation. No EUR warrant return or numeric limit verified.",
       "risk": "A failed breakout, weak sector breadth or renewed AI selling. Invalidate if the breakout base fails.",
       "source": "https://www.kitco.com/news/off-the-wire/2026-11-27/wall-street-ends-higher-battered-ai-stocks-gain-volatile-week",
-      "shortReason": "Chip stocks rebounded on Friday. Watch for confirmation on stronger volume."
+      "shortReason": "Chip stocks rebounded on Friday. Watch for confirmation on stronger volume.",
+      "avoid": "If the stock gaps above the opening range and holds far beyond the verified breakout level, wait for a controlled pullback or a new base."
     },
     {
       "name": "Vertex Pharmaceuticals (VRTX)",
@@ -29,7 +30,8 @@
       "target": "1R and 2R underlying-price objectives after confirmation. No verified warrant quote.",
       "risk": "Delay may already be priced in; a recovery above the breakdown base or positive regulatory news would invalidate the idea.",
       "source": "https://investors.vrtx.com/news-releases/news-release-details/vertex-announces-extension-pdufa-target-action-date-three-months",
-      "shortReason": "A regulatory decision was delayed. Watch for a break of support."
+      "shortReason": "A regulatory decision was delayed. Watch for a break of support.",
+      "avoid": "If the stock has already sold off sharply on this catalyst, wait for a new breakdown from consolidation. A rebound through the breakdown level weakens the bearish idea."
     },
     {
       "name": "Newmont (NEM)",

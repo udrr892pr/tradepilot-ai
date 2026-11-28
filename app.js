@@ -3,6 +3,9 @@ import {
   getHistory, priceText, pointTime, rangePoints, snapshot
 } from './market-data.js';
 import { records, watches, addWatch, removeWatch, updateRecords, purchaseFee, saleFee, profit, downloadBackup, readBackup, restoreBackup } from './records.js';
+import { verifiedWarrant, brokerVerified, scenarioModel, entryRead, validIsin } from './warrants.js';
+import { followSymbol, followedSymbols, summarizeClose } from './follow.js';
+import { releaseFeed, latestReleases } from './news.js';
 
 const $ = id => document.getElementById(id);
 const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, char => ({
@@ -51,12 +54,12 @@ let edition;
 let strategy = 'trading';
 let portfolio = 'Trading';
 let currentPage = '';
-let selectedSymbol = 'EUR/USD';
+let selectedSymbol = overview[0];
 let selectedPeriod = '1M';
 let previousRoute;
 let chartRequest = 0;
 const prices = new Map();
-const nativeOverview = overview.filter(symbol => instrument(symbol).provider);
+const pulseSymbols = overview.slice(0, 2);
 let pulseRequest = 0;
 
 function renderDate() {
@@ -91,6 +94,7 @@ function route() {
     renderChart();
   }
   if (page === 'trades') renderTrades();
+  if (page === 'today') renderFollowed();
   if (previousRoute !== undefined && (pageChanged || page === 'markets')) {
     $(page + '-title').focus({ preventScroll: true });
     window.scrollTo(0, 0);
@@ -138,16 +142,19 @@ function quoteRow(symbol, compact = false) {
 }
 
 function renderOverview() {
-  $('pulse').innerHTML = nativeOverview.map(symbol => quoteRow(symbol, true)).join('');
+  $('pulse').innerHTML = pulseSymbols.map(symbol => quoteRow(symbol, true)).join('');
   $('market-list').innerHTML = overview.map(symbol => quoteRow(symbol)).join('');
-  $('pulse-note').textContent = 'ECB daily rate · Coinbase hourly close';
+  $('pulse-note').textContent = equitiesConnected()
+    ? 'Dated closes where available · choose a market for details'
+    : 'Benchmark charts open externally until an equity feed is connected';
 }
 
 async function refreshPulse(refresh = false) {
   const request = ++pulseRequest;
-  await Promise.all(nativeOverview.map(async symbol => {
+  const symbols = [...pulseSymbols, 'EUR/USD'];
+  await Promise.all(symbols.map(async symbol => {
     let data;
-    try { data = await getHistory(symbol, '1D', refresh); }
+    try { data = await getHistory(symbol, refresh); }
     catch { data = null; }
     if (request === pulseRequest) {
       prices.set(symbol, data);
@@ -155,6 +162,112 @@ async function refreshPulse(refresh = false) {
     }
   }));
 }
+
+const followResults = new Map();
+const releases = new Map();
+const followLimit = 5;
+let followRequest = 0;
+let followBusy = false;
+
+function followList() {
+  return followedSymbols(records().trades, watches());
+}
+
+function renderFollowed() {
+  let entries;
+  try { entries = followList(); }
+  catch {
+    $('followed').innerHTML = '<p class="empty">Local positions or watches could not be read.</p>';
+    $('refresh-followed').disabled = true;
+    return;
+  }
+  const hasNews = entries.some(entry => releaseFeed(entry.symbol));
+  $('refresh-followed').disabled = followBusy || !entries.length;
+  if (!entries.length) {
+    $('followed').innerHTML = '<p class="empty">Watch an idea or link a ticker to an open position to see its latest move here.</p>';
+    $('follow-note').textContent = '';
+    return;
+  }
+  $('followed').innerHTML = entries.slice(0, followLimit).map(entry => {
+    const data = followResults.get(entry.symbol);
+    const info = instrument(entry.symbol);
+    const caption = entry.positions.size ? [...entry.positions].join(' / ') + ' position' : 'Watched idea';
+    const asset = ['DAX:XETR', 'SPX', 'NDX'].includes(entry.symbol) ? 'Index' : 'Stock';
+    const title = `<a href="${marketRoute(entry.symbol)}">${escapeHTML(info.name)}</a>`;
+    const news = releases.get(entry.symbol);
+    const headlines = news?.length
+      ? news.map(item => `<div class="release"><p class="note">${escapeHTML(item.source)} · ${stampText(item.time)}</p>${external(item.url, item.title)}</div>`).join('')
+      : releases.has(entry.symbol) ? `<p class="note">${news ? 'No official release in the past 48 hours.' : 'Official release feed unavailable.'}</p>` : '';
+    if (!data) {
+      const status = followResults.has(entry.symbol) ? ' · Close unavailable' : '';
+      return `<div class="list-row followed-item"><strong>${title}</strong><small class="note">${caption}${status}</small>${headlines}</div>`;
+    }
+    const { latest, change, direction, stale, review } = summarizeClose(entry, data);
+    const first = data.points.at(-3);
+    const extended = first && Math.abs(latest.price - first.price) >= .10 * first.price;
+    const setup = edition?.setups.find(item => ideaInfo(item).ticker === entry.symbol);
+    const timing = setup && setupTiming(setup, entry.symbol, ideaInfo(setup).type);
+    const outlook = timing || (review && Math.abs(change) >= 2 ? review + '. Check whether your thesis still holds.' : '');
+    return `<div class="list-row followed-item"><strong>${title}</strong>
+      <small class="note">${caption} · ${stale ? 'Older close' : 'Last reported close'} · ${pointTime(latest, data.dated)} · ${escapeHTML(data.source)}</small>
+      <p>${asset} ${direction} ${change ? percent(Math.abs(change)).replace(/^\+/, '') : ''}${change ? ' from the prior close' : ''}.</p>
+      ${outlook ? `<p>${escapeHTML(outlook)}</p>` : ''}
+      ${!stale && extended ? '<p class="note">Moved at least 10% over two trading sessions. Check the entry range before following the move.</p>' : ''}
+      ${headlines}</div>`;
+  }).join('');
+  if (entries.length > followLimit) {
+    $('followed').insertAdjacentHTML('beforeend', '<p class="empty">The first five linked symbols are checked here. Open other symbols from your watchlist or in Markets.</p>');
+  }
+  $('follow-note').textContent = followBusy ? 'Checking followed symbols…' : equitiesConnected()
+    ? 'Checks use dated closes and available company releases. Push alerts are not enabled.'
+    : (hasNews ? 'Official NVIDIA releases can be checked here. ' : '') +
+      'Connect an equity feed for prices. Push alerts are not enabled.';
+}
+
+async function checkFollowed() {
+  if (followBusy) return;
+  let entries;
+  try { entries = followList(); }
+  catch { return; }
+  if (!equitiesConnected() && !entries.slice(0, followLimit).some(entry => releaseFeed(entry.symbol))) {
+    openSettings(true);
+    return;
+  }
+  const request = ++followRequest;
+  followBusy = true;
+  renderFollowed();
+  await Promise.all(entries.slice(0, followLimit).flatMap(entry => {
+    const jobs = [];
+    if (equitiesConnected()) jobs.push(getHistory(entry.symbol).catch(() => null).then(data => {
+      if (request !== followRequest) return;
+      followResults.set(entry.symbol, data);
+      prices.set(entry.symbol, data);
+    }));
+    if (releaseFeed(entry.symbol)) jobs.push(latestReleases(entry.symbol).catch(() => null).then(items => {
+      if (request === followRequest) releases.set(entry.symbol, items);
+    }));
+    return jobs;
+  }));
+  if (request !== followRequest) return;
+  followBusy = false;
+  renderFollowed();
+  renderIdeas();
+  renderOverview();
+}
+
+function clearFollowResults() {
+  ++followRequest;
+  followBusy = false;
+  followResults.clear();
+  for (const symbol of prices.keys()) {
+    if (symbol !== 'EUR/USD') prices.delete(symbol);
+  }
+  renderFollowed();
+  renderOverview();
+  renderIdeas();
+}
+
+$('refresh-followed').addEventListener('click', checkFollowed);
 
 function renderWatchlist() {
   try {
@@ -181,6 +294,7 @@ function watch(symbol, name, statusElement) {
   try {
     statusElement.textContent = addWatch(symbol, name) ? 'Added to your watchlist.' : 'Your watchlist has reached 100 entries.';
     renderWatchlist();
+    renderFollowed();
   } catch {
     statusElement.textContent = 'Could not save the watch. Check browser storage.';
   }
@@ -235,14 +349,19 @@ async function renderChart(refresh = false, focusPeriod = false) {
   $('chart-title').textContent = info.name;
   $('chart-venue').textContent = info.venue;
   $('chart-body').innerHTML = '<p class="muted">Loading price history…</p>';
-  const link = external(chartLink(symbol), 'Open in TradingView');
+  const link = external(chartLink(symbol), 'Open in TradingView') +
+    (info.news ? external(info.news, 'Company news') : '');
   let data;
   let failed = false;
-  try { data = await getHistory(symbol, period, refresh); }
+  try { data = await getHistory(symbol, refresh); }
   catch { failed = true; }
   if (request !== chartRequest || currentPage !== 'markets') return;
 
   if (!data) {
+    if (symbol === 'BTC/EUR') {
+      $('chart-body').innerHTML = '<p class="muted">This saved symbol has an external chart.</p>' + link;
+      return;
+    }
     $('chart-body').innerHTML = failed
       ? `<p class="muted">Price history is unavailable for this symbol.</p><div class="chips"><button type="button" data-retry>Retry</button>${link}</div>`
       : `<p class="muted">An equity feed is needed for in-app prices.</p><div class="chips"><button type="button" data-feed-settings>Connect equity feed</button>${link}</div>`;
@@ -250,7 +369,7 @@ async function renderChart(refresh = false, focusPeriod = false) {
   }
 
   const { latest, change, stale } = snapshot(data);
-  const periods = symbol === 'BTC/EUR' ? ['1D', '1W', '1M', '3M'] : ['1W', '1M', '3M'];
+  const periods = ['1W', '1M', '3M'];
   const label = (stale ? 'Older observation · ' : '') + data.label;
   $('chart-body').innerHTML = `<div class="quote-hero">${priceText(symbol, latest.price, data.currency)}</div>
     <p class="${change < 0 ? 'down' : 'up'}">${percent(change)} <small>vs previous observation</small></p>
@@ -283,6 +402,7 @@ $('watchlist').addEventListener('click', event => {
     removeWatch(button.dataset.removeWatch);
     renderWatchlist();
     $('watch-status').textContent = 'Watch removed.';
+    renderFollowed();
   } catch {
     $('watch-status').textContent = 'Could not remove this watch.';
   }
@@ -317,6 +437,46 @@ function eventCard(event) {
     <div class="idea-details"><p>${escapeHTML(event.impact)}</p>${external(event.source, 'Official calendar')}</div></details>`;
 }
 
+function stampText(time) {
+  return date(time, munich, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }) + ' Munich';
+}
+
+function productMarkup(product, type, index) {
+  if (!product) return '<p class="note">Potential ' + type +
+    ' Optionsschein direction. A verified product and fresh quotes are needed for an ISIN and projections.</p>';
+  const active = Date.parse(product.expiresAt) > Date.now();
+  const market = active && brokerVerified(product);
+  const model = active && scenarioModel(product);
+  return `<section class="setup-product"><h3>${type} Optionsschein · ${escapeHTML(product.issuer)}</h3>
+    <div class="chips"><strong>ISIN ${product.isin}</strong><button type="button" data-copy-isin="${product.isin}">Copy ISIN</button></div>
+    <p class="note">${active ? (market ? 'Trade Republic listing checked' : 'Check availability in Trade Republic') : 'Product expired'}
+      · Strike ${escapeHTML(priceText('', product.strike, product.currency))}
+      · Ratio ${product.ratio} · Expires ${stampText(Date.parse(product.expiresAt))}</p>
+    <p class="note">Product checked ${stampText(Date.parse(product.checkedAt))}</p>
+    <div class="chips">${external(product.issuerSource, 'Issuer terms')}${market ? external(product.broker.source, 'Listing evidence') : ''}</div>
+    ${model ? `<p class="note">Warrant bid ${money(model.bid)} / ask ${money(model.ask)} · ${stampText(model.quoteTime)}</p>
+      <p class="note">Underlying ${escapeHTML(priceText('', model.spot, product.currency))} · ${stampText(model.spotTime)}</p>
+      <div class="chips">${external(product.quote.warrantSource, 'Warrant quote')}${external(product.quote.underlyingSource, 'Stock quote')}</div>
+      <details class="secondary"><summary>Estimate warrant scenarios</summary>
+        <form data-scenario="${index}">
+          <div class="fields"><label>Investment (€)<input name="amount" type="number" min="1" max="1000000" step=".01" placeholder="e.g. 75" inputmode="decimal" required></label>
+          <label>Timeframe<select name="horizon">${model.horizons.map(days => `<option value="${days}">${days} calendar days</option>`).join('')}</select></label></div>
+          <button class="primary">Estimate</button>
+          <output aria-live="polite"></output>
+        </form>
+      </details>` : '<p class="note">Projections need fresh stock and warrant quotes and supported product terms.</p>'}</section>`;
+}
+
+function setupTiming(setup, ticker, type) {
+  const history = prices.get(ticker);
+  if (!history) return '';
+  const { latest, stale } = snapshot(history);
+  if (stale) return '';
+  return entryRead(setup.entryLevels, type, {
+    date: new Date(latest.time).toISOString().slice(0, 10), price: latest.price, currency: history.currency
+  }, edition.sessionDate || edition.date, edition.validThrough || edition.sessionDate || edition.date);
+}
+
 function renderIdeas() {
   const setups = (edition?.setups ?? []).filter(setup => {
     const { type } = ideaInfo(setup);
@@ -326,21 +486,25 @@ function renderIdeas() {
     const { ticker, name, type } = ideaInfo(setup);
     const shares = type === 'Shares';
     const quality = /promising/i.test(setup.quality) ? 'Promising' : 'Conditional';
-    const status = oldEdition() ? 'Review needed' : shares || type === 'PUT' ? 'Developing' : 'Watch';
-    const label = shares ? 'Shares · Long' : 'Stock setup · ' + (type === 'CALL' ? 'Bullish' : 'Bearish');
+    const timing = setupTiming(setup, ticker, type);
+    const status = oldEdition() ? 'Review needed' : 'Developing';
+    const product = shares ? null : verifiedWarrant(setup.product, type, ticker);
+    const label = shares ? 'Shares · Long' : (product && Date.parse(product.expiresAt) > Date.now()
+      ? type + ' Optionsschein' : 'Stock setup · ' + (type === 'CALL' ? 'Bullish' : 'Bearish'));
     return `<details class="idea"><summary><span><strong>${escapeHTML(name)}</strong><span class="ticker">${ticker}</span></span>
       <small class="idea-meta">${label}</small>
-      <small class="idea-meta">${status} · ${quality} · ${escapeHTML(setup.horizon)}</small>
+      <small class="idea-meta">${timing || status + ' · ' + quality} · ${escapeHTML(setup.horizon)}</small>
       <span class="idea-reason">${escapeHTML(setup.shortReason || setup.why)}</span></summary>
       <div class="idea-details"><dl>
         <dt>Why it matters</dt><dd>${escapeHTML(setup.why)}</dd>
         <dt>Entry condition</dt><dd>${escapeHTML(setup.trigger)}</dd>
         <dt>Targets</dt><dd>${escapeHTML(setup.target)}</dd>
         <dt>Risk and invalidation</dt><dd>${escapeHTML(setup.risk)}</dd>
+        ${setup.avoid ? `<dt>When to pass</dt><dd>${escapeHTML(setup.avoid)}</dd>` : ''}
         <dt>Reassess</dt><dd>${oldEdition() ? 'This research is older than its intended session.' : 'Check the next regular session and fresh price action.'}</dd>
       </dl>
-      <p class="note">${shares ? 'Share price and executable entry have not been verified.' :
-        'Potential ' + type + ' Optionsschein direction. Exact product, quote and Trade Republic availability are unverified.'}</p>
+      ${shares ? '<p class="note">Share price and executable entry have not been verified.</p>' :
+        productMarkup(product, type, edition.setups.indexOf(setup))}
       <div class="chips">${ticker ? `<a class="external" href="${marketRoute(ticker)}">View chart</a><button type="button" data-watch-idea="${ticker}">Watch</button>` : ''}
       ${external(setup.source, 'Research source')}</div>
       <p class="note" role="status"></p></div></details>`;
@@ -365,6 +529,7 @@ function renderEdition() {
       <p class="expanded-copy"><strong>Outlook</strong> ${escapeHTML(edition.summary)}</p>
       ${source ? external(source.url, source.name) : ''}</details>`;
   renderIdeas();
+  renderFollowed();
   const events = upcomingEvents();
   $('next-event').innerHTML = events.length ? eventCard(events[0]) : '<p class="empty">No upcoming event in this edition.</p>';
   $('calendar-note').textContent = 'Published ' + editionDate(edition.date) + ' · Times in Munich';
@@ -417,6 +582,56 @@ $('ideas').addEventListener('click', event => {
   if (!button) return;
   const symbol = button.dataset.watchIdea;
   watch(symbol, instrument(symbol).name, button.closest('.idea-details').querySelector('[role="status"]'));
+});
+
+$('ideas').addEventListener('submit', event => {
+  const form = event.target.closest('[data-scenario]');
+  if (!form) return;
+  event.preventDefault();
+  const setup = edition?.setups[Number(form.dataset.scenario)];
+  if (!setup) return;
+  const { ticker, type } = ideaInfo(setup);
+  const product = verifiedWarrant(setup.product, type, ticker);
+  const model = scenarioModel(product);
+  const output = form.querySelector('output');
+  if (!model) {
+    output.textContent = 'The quotes are now too old to estimate this scenario. Refresh the briefing for updated evidence.';
+    return;
+  }
+  let buy = 1;
+  let sell = 1;
+  try {
+    const data = records();
+    buy = purchaseFee(data);
+    sell = saleFee(data);
+  } catch {}
+  const result = model.simulate(Number(form.elements.horizon.value), Number(form.elements.amount.value), buy, sell);
+  if (!result) {
+    output.textContent = 'Use an amount that covers at least one unit plus the purchase fee, and a timeframe before expiry.';
+    return;
+  }
+  output.innerHTML = `<table class="scenarios"><thead><tr><th scope="col">Stock</th><th scope="col">Warrant</th><th scope="col">Net (€)</th></tr></thead>
+    <tbody>${result.rows.map(row => `<tr><th scope="row">${percent(row.move * 100)}</th><td>${percent(row.instrumentReturn * 100)}</td><td>${money(row.net)}</td></tr>`).join('')}</tbody></table>
+    <details class="secondary"><summary>Gross P&amp;L and net return</summary>
+      <table class="scenarios"><thead><tr><th scope="col">Stock</th><th scope="col">Gross (€)</th><th scope="col">Net return</th></tr></thead>
+      <tbody>${result.rows.map(row => `<tr><th scope="row">${percent(row.move * 100)}</th><td>${money(row.gross)}</td><td>${percent(row.return * 100)}</td></tr>`).join('')}</tbody></table></details>
+    <p class="note">${result.quantity} whole units · Maximum modeled loss ${money(result.maximumLoss)} · Purchase fee ${money(buy)} · Sale fee ${money(sell)}</p>
+    <p class="note">The model keeps implied volatility (${percent(model.volatility * 100)}), rates, dividend yield, FX and the quoted spread constant. Each row is a scenario. A warrant can expire worthless, and an executable bid may differ.</p>`;
+});
+
+document.addEventListener('click', async event => {
+  const button = event.target.closest('[data-copy-isin]');
+  if (!button) return;
+  const code = button.dataset.copyIsin;
+  if (!validIsin(code)) return;
+  const original = 'Copy ISIN';
+  try {
+    await navigator.clipboard.writeText(code);
+    button.textContent = 'Copied';
+  } catch {
+    button.textContent = 'Select the ISIN to copy';
+  }
+  setTimeout(() => { button.textContent = original; }, 2200);
 });
 
 function localAnswer(question) {
@@ -479,6 +694,8 @@ function tradeCard(trade, data) {
   const closed = trade.exit != null;
   const type = trade.type === 'CALL' || trade.type === 'PUT' ? trade.type + ' Optionsschein' : trade.type;
   const label = closed ? 'Realized net' : 'Estimated net';
+  const underlying = followSymbol(trade.underlying);
+  const isin = typeof trade.isin === 'string' && validIsin(trade.isin) ? trade.isin : '';
   const price = net === null ? 'No bid recorded' : label + ' ' + money(net);
   const fields = [
     ['Purchase date', trade.date], ['ISIN', trade.isin], ['Purchase fee', money(trade.buyFee)],
@@ -492,7 +709,10 @@ function tradeCard(trade, data) {
     <small class="idea-meta">${escapeHTML(type)} · ${escapeHTML(trade.qty)} × ${money(trade.entry)}</small>
     <span class="idea-reason ${net === null ? '' : net < 0 ? 'down' : 'up'}">${escapeHTML(price)}</span></summary>
     <div class="idea-details"><dl>${fields.map(([name, value]) => detailsLine(name, value)).join('')}</dl>
-    ${closed ? '' : `<div class="chips"><button type="button" data-position="mark" data-id="${escapeHTML(trade.id)}">Update bid</button>
+    ${isin ? `<button type="button" class="text-button" data-copy-isin="${isin}">Copy ISIN</button>` : ''}
+    ${closed ? '' : `<details class="secondary"><summary>${underlying ? 'Underlying · ' + escapeHTML(underlying) : 'Link underlying for follow-up'}</summary>
+      <form data-link-symbol="${escapeHTML(trade.id)}" class="search"><input name="underlying" aria-label="Underlying ticker" maxlength="30" value="${escapeHTML(underlying)}" placeholder="e.g. NVDA, SAP:XETR or DAX"><button type="submit" class="primary">Save</button></form>
+      <p class="note" role="status"></p></details><div class="chips"><button type="button" data-position="mark" data-id="${escapeHTML(trade.id)}">Update bid</button>
     <button type="button" data-position="sale" data-id="${escapeHTML(trade.id)}">Record sale</button></div>`}</div></details>`;
 }
 
@@ -565,6 +785,11 @@ tradeForm.addEventListener('submit', event => {
   const entry = Number(values.entry);
   const type = tradeFields.type.value;
   const name = values.name.trim();
+  const underlying = followSymbol(values.underlying);
+  if (values.underlying.trim() && !underlying) {
+    $('record-status').textContent = 'Use a stock or index symbol such as NVDA, SAP:XETR or DAX.';
+    return;
+  }
   if (!name || (type !== 'Shares' && !Number.isInteger(qty))) {
     $('record-status').textContent = !name ? 'Enter a company name or symbol.' : 'Enter a whole quantity for warrants.';
     return;
@@ -578,7 +803,7 @@ tradeForm.addEventListener('submit', event => {
       if (total > current.cap && !confirm('This record exceeds your exposure ceiling. Save the executed purchase?')) return;
     }
     const trade = {
-      ...values, name, type, qty, entry, target: Number(values.target), stop: Number(values.stop),
+      ...values, name, type, qty, entry, underlying, target: Number(values.target), stop: Number(values.stop),
       isin: values.isin.trim().toUpperCase(),
       id: crypto.randomUUID?.() ?? Date.now().toString(36) + Math.random().toString(36).slice(2),
       buyFee: fee, exit: null
@@ -589,8 +814,32 @@ tradeForm.addEventListener('submit', event => {
     if (portfolio !== values.portfolio) target.click();
     else renderTrades();
     $('trade-status').textContent = 'Purchase saved on this device.';
+    renderFollowed();
   } catch {
     $('record-status').textContent = 'Could not save the purchase. Check browser storage.';
+  }
+});
+
+$('positions').addEventListener('submit', event => {
+  const form = event.target.closest('[data-link-symbol]');
+  if (!form) return;
+  event.preventDefault();
+  const status = form.parentElement.querySelector('[role="status"]');
+  const symbol = followSymbol(form.elements.underlying.value);
+  if (!symbol && form.elements.underlying.value.trim()) {
+    status.textContent = 'Use a stock or index symbol such as NVDA, SAP:XETR or DAX.';
+    return;
+  }
+  try {
+    updateRecords(data => ({
+      ...data, trades: data.trades.map(trade => trade.id === form.dataset.linkSymbol && trade.exit == null
+        ? { ...trade, underlying: symbol } : trade)
+    }));
+    renderTrades();
+    renderFollowed();
+    $('trade-status').textContent = symbol ? 'Underlying linked.' : 'Underlying link removed.';
+  } catch {
+    status.textContent = 'Could not save this underlying ticker.';
   }
 });
 
@@ -624,6 +873,7 @@ $('position-form').addEventListener('submit', event => {
     $('position-dialog').close();
     renderTrades();
     $('trade-status').textContent = positionAction.sale ? 'Sale recorded.' : 'Observed bid saved.';
+    renderFollowed();
   } catch {
     $('position-status').textContent = 'Could not save the change. Check that the position is still open.';
   }
@@ -667,6 +917,8 @@ $('feed-form').addEventListener('submit', event => {
   event.target.reset();
   $('disconnect-feed').disabled = false;
   $('settings-status').textContent = 'Key set for this page session. Open a covered symbol to check access.';
+  clearFollowResults();
+  refreshPulse();
   if (currentPage === 'markets') renderChart();
 });
 
@@ -674,6 +926,8 @@ $('disconnect-feed').addEventListener('click', () => {
   connectEquities('');
   $('disconnect-feed').disabled = true;
   $('settings-status').textContent = 'Equity key removed from this session.';
+  clearFollowResults();
+  refreshPulse();
   if (currentPage === 'markets') renderChart();
 });
 
@@ -695,6 +949,7 @@ $('restore').addEventListener('change', async event => {
     $('settings-status').textContent = 'Backup restored.';
     renderWatchlist();
     renderTrades();
+    renderFollowed();
   } catch {
     $('settings-status').textContent = 'Could not restore this TradePilot backup.';
   } finally { event.target.value = ''; }
@@ -704,6 +959,7 @@ window.addEventListener('hashchange', route);
 window.addEventListener('storage', event => {
   if (event.key === 'tradepilot-watch-v1' && currentPage === 'markets') renderWatchlist();
   if (event.key === 'tradepilot-v1' && currentPage === 'trades') renderTrades();
+  if (event.key === 'tradepilot-v1' || event.key === 'tradepilot-watch-v1') renderFollowed();
 });
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState !== 'visible') return;
@@ -714,6 +970,7 @@ document.addEventListener('visibilitychange', () => {
 
 renderDate();
 renderOverview();
+renderFollowed();
 route();
 refreshEdition();
 refreshPulse();

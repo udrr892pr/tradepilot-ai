@@ -194,3 +194,17 @@ dialog::backdrop { background: rgb(0 0 0 / .64); }
 .watch-row .quote-row { flex: 1; overflow-wrap: anywhere; }
 .watch-row .icon-button { flex: none; }
 #position-action-note { margin-bottom: 12px; }
+.follow { order: 4; }
+.ask-link { order: 5; }
+.follow .note { margin-top: 7px; }
+.followed-item strong, .followed-item small { display: block; }
+.followed-item p { font-size: .86rem; margin-top: 5px; }
+.followed-item .external { min-height: 44px; }
+.setup-product { margin: 12px 0; padding-top: 9px; border-top: 1px solid var(--line); }
+.setup-product h3 { margin-bottom: 7px; }
+.setup-product output { display: block; margin-top: 7px; }
+.scenarios { width: 100%; border-collapse: collapse; font-size: .84rem; font-variant-numeric: tabular-nums; }
+.scenarios th, .scenarios td { text-align: right; padding: 6px 4px; border-bottom: 1px solid var(--line); }
+.scenarios th:first-child, .scenarios td:first-child { text-align: left; }
+.release { margin-top: 8px; }
+.release .external { padding-block: 6px; }

@@ -48,6 +48,11 @@
             <div id="pulse" class="list"></div>
             <p class="note" id="pulse-note"></p>
           </section>
+          <section class="section-block follow" aria-labelledby="follow-title">
+            <div class="section-head"><h2 id="follow-title">What changed for you</h2><button class="text-button" id="refresh-followed" type="button">Check updates</button></div>
+            <div id="followed" class="list"></div>
+            <p id="follow-note" class="note" role="status"></p>
+          </section>
           <section class="section-block" aria-labelledby="event-title">
             <div class="section-head"><h2 id="event-title">Next event</h2><a href="#calendar">Calendar</a></div>
             <div id="next-event"></div>
@@ -62,7 +67,7 @@
       <form id="symbol-search" class="search"><label class="visually-hidden" for="symbol-input">Search symbol</label><input id="symbol-input" list="symbols" placeholder="Symbol, e.g. AAPL or SAP:XETR" autocomplete="off" maxlength="36" required><datalist id="symbols"></datalist><button type="submit" class="primary">Open</button></form>
       <div class="markets-grid">
         <section class="panel chart-panel" aria-labelledby="chart-title">
-          <div class="section-head"><div><h2 id="chart-title">EUR/USD</h2><p id="chart-venue" class="note"></p></div><button id="watch-symbol" type="button" class="text-button" aria-pressed="false">Watch</button></div>
+          <div class="section-head"><div><h2 id="chart-title">DAX</h2><p id="chart-venue" class="note"></p></div><button id="watch-symbol" type="button" class="text-button" aria-pressed="false">Watch</button></div>
           <div id="chart-body" aria-live="polite"></div>
         </section>
         <div>
@@ -119,7 +124,8 @@
 
   <dialog id="trade-dialog" aria-labelledby="record-title"><div class="dialog-head"><h2 id="record-title">Record purchase</h2><form method="dialog"><button class="icon-button" aria-label="Close trade form">×</button></form></div>
     <form id="trade-form">
-      <label>Company or symbol<input name="name" maxlength="100" required></label>
+      <label>Company or product name<input name="name" maxlength="100" required></label>
+      <label>Underlying ticker <span class="note">(optional)</span><input name="underlying" placeholder="e.g. NVDA, SAP:XETR or DAX" maxlength="30" autocapitalize="characters"></label>
       <div class="fields"><label>Portfolio<select name="portfolio"><option>Trading</option><option>Family shares</option></select></label><label>Instrument<select name="type"><option>Shares</option><option value="CALL">CALL Optionsschein</option><option value="PUT">PUT Optionsschein</option></select></label></div>
       <div class="fields"><label>Quantity<input name="qty" type="number" min=".000001" step="any" inputmode="decimal" required></label><label>Executed price (€)<input name="entry" type="number" min=".000001" step="any" inputmode="decimal" required></label></div>
       <label>Purchase date<input name="date" type="date" required></label>
