@@ -5,6 +5,8 @@ import {
 import { records, watches, addWatch, removeWatch, updateRecords, purchaseFee, saleFee, profit, downloadBackup, readBackup, restoreBackup } from './records.js';
 import { verifiedWarrant, brokerVerified, scenarioModel, entryRead, validIsin } from './warrants.js';
 import { followSymbol, followedSymbols, summarizeClose } from './follow.js';
+import { monitorDecision } from './alerts.js';
+import { decisionLabel, researchDecision, safeSource } from './setup-decision.js';
 import { releaseFeed, latestReleases } from './news.js';
 
 const $ = id => document.getElementById(id);
@@ -94,7 +96,10 @@ function route() {
     renderChart();
   }
   if (page === 'trades') renderTrades();
-  if (page === 'today') renderFollowed();
+  if (page === 'today') {
+    renderFollowed();
+    if (edition) openLinkedIdea();
+  }
   if (previousRoute !== undefined && (pageChanged || page === 'markets')) {
     $(page + '-title').focus({ preventScroll: true });
     window.scrollTo(0, 0);
@@ -416,7 +421,7 @@ function ideaInfo(setup) {
 }
 
 function oldEdition() {
-  return edition && (edition.sessionDate || edition.date) < todayISO();
+  return edition && (edition.validThrough || edition.sessionDate || edition.date) < todayISO();
 }
 
 function upcomingEvents() {
@@ -447,12 +452,13 @@ function productMarkup(product, type, index) {
   const active = Date.parse(product.expiresAt) > Date.now();
   const market = active && brokerVerified(product);
   const model = active && scenarioModel(product);
+  const quoteStatus = model ? 'Quote snapshot available' : 'Fresh warrant quote needed';
   return `<section class="setup-product"><h3>${type} Optionsschein · ${escapeHTML(product.issuer)}</h3>
     <div class="chips"><strong>ISIN ${product.isin}</strong><button type="button" data-copy-isin="${product.isin}">Copy ISIN</button></div>
     <p class="note">${active ? (market ? 'Trade Republic listing checked' : 'Check availability in Trade Republic') : 'Product expired'}
       · Strike ${escapeHTML(priceText('', product.strike, product.currency))}
       · Ratio ${product.ratio} · Expires ${stampText(Date.parse(product.expiresAt))}</p>
-    <p class="note">Product checked ${stampText(Date.parse(product.checkedAt))}</p>
+    <p class="note">Issuer terms checked ${stampText(Date.parse(product.checkedAt))} · ${quoteStatus}</p>
     <div class="chips">${external(product.issuerSource, 'Issuer terms')}${market ? external(product.broker.source, 'Listing evidence') : ''}</div>
     ${model ? `<p class="note">Warrant bid ${money(model.bid)} / ask ${money(model.ask)} · ${stampText(model.quoteTime)}</p>
       <p class="note">Underlying ${escapeHTML(priceText('', model.spot, product.currency))} · ${stampText(model.spotTime)}</p>
@@ -477,6 +483,19 @@ function setupTiming(setup, ticker, type) {
   }, edition.sessionDate || edition.date, edition.validThrough || edition.sessionDate || edition.date);
 }
 
+function onScreenDecision(setup, ticker, type) {
+  const history = prices.get(ticker);
+  const latest = history && snapshot(history);
+  const from = edition.sessionDate || edition.date;
+  const until = edition.validThrough || from;
+  const day = latest && new Date(latest.latest.time).toISOString().slice(0, 10);
+  const hasLevels = safeSource(setup.entryLevels?.source) && setup.entryLevels?.currency === history?.currency;
+  return researchDecision(setup, {
+    type, historical: until < todayISO(),
+    observed: hasLevels && latest && !latest.stale && day >= from && day <= until ? latest.latest : null
+  });
+}
+
 function renderIdeas() {
   const setups = (edition?.setups ?? []).filter(setup => {
     const { type } = ideaInfo(setup);
@@ -485,17 +504,17 @@ function renderIdeas() {
   $('ideas').innerHTML = setups.map(setup => {
     const { ticker, name, type } = ideaInfo(setup);
     const shares = type === 'Shares';
-    const quality = /promising/i.test(setup.quality) ? 'Promising' : 'Conditional';
-    const timing = setupTiming(setup, ticker, type);
-    const status = oldEdition() ? 'Review needed' : 'Developing';
+    const decision = onScreenDecision(setup, ticker, type);
     const product = shares ? null : verifiedWarrant(setup.product, type, ticker);
     const label = shares ? 'Shares · Long' : (product && Date.parse(product.expiresAt) > Date.now()
       ? type + ' Optionsschein' : 'Stock setup · ' + (type === 'CALL' ? 'Bullish' : 'Bearish'));
-    return `<details class="idea"><summary><span><strong>${escapeHTML(name)}</strong><span class="ticker">${ticker}</span></span>
+    const id = typeof setup.monitor?.id === 'string' && /^[a-z0-9][a-z0-9-]{0,63}$/.test(setup.monitor.id) ? setup.monitor.id : '';
+    return `<details class="idea"${id ? ' data-setup-id="' + id + '"' : ''}><summary><span><strong>${escapeHTML(name)}</strong><span class="ticker">${ticker}</span></span>
       <small class="idea-meta">${label}</small>
-      <small class="idea-meta">${timing || status + ' · ' + quality} · ${escapeHTML(setup.horizon)}</small>
+      <small class="idea-meta"><strong class="setup-status">${decisionLabel(decision.state)}</strong> · ${escapeHTML(setup.horizon)}</small>
       <span class="idea-reason">${escapeHTML(setup.shortReason || setup.why)}</span></summary>
-      <div class="idea-details"><dl>
+      <div class="idea-details">${id ? '<p class="note" data-monitor-state></p>' : ''}<dl>
+        <dt>Decision</dt><dd data-decision-reason>${escapeHTML(decision.reason)}</dd>
         <dt>Why it matters</dt><dd>${escapeHTML(setup.why)}</dd>
         <dt>Entry condition</dt><dd>${escapeHTML(setup.trigger)}</dd>
         <dt>Targets</dt><dd>${escapeHTML(setup.target)}</dd>
@@ -510,6 +529,44 @@ function renderIdeas() {
       <p class="note" role="status"></p></div></details>`;
   }).join('') || '<p class="empty">No published opportunities for this strategy.</p>';
 }
+
+async function showMonitorState(card) {
+  const result = await monitorDecision(card.dataset.setupId);
+  const states = ['confirmed', 'watch', 'passed', 'invalidated', 'expired', 'resolved'];
+  if (!card.isConnected || !states.includes(result?.state) || !Number.isFinite(result?.observedAt)) return;
+  const caption = result.state === 'resolved' ? 'Original catalyst resolved' : decisionLabel(result.state);
+  card.querySelector('[data-monitor-state]').textContent = caption + ' · Background check ' + stampText(result.observedAt);
+  const reason = {
+    confirmed: 'Two completed stock bars were in range with stronger volume. Check the current stock price and executable warrant quote.',
+    passed: 'The background check found the stock beyond the planned range. Wait for a new setup.',
+    invalidated: 'The stock closed through the planned invalidation level.',
+    resolved: 'The original catalyst was resolved. Look for a fresh reason to enter.',
+    expired: 'The published monitoring window ended.'
+  }[result.state];
+  const age = Date.now() - result.observedAt;
+  if (!reason || (result.state === 'confirmed' && (age < -60000 || age > 12 * 60000))) return;
+  card.querySelector('.setup-status').textContent = caption;
+  card.querySelector('[data-decision-reason]').textContent = reason;
+}
+
+function openLinkedIdea() {
+  const id = /^#today\/idea\/([a-z0-9][a-z0-9-]{0,63})$/.exec(location.hash)?.[1];
+  $('idea-link-status').textContent = '';
+  if (!id) return;
+  if (strategy !== 'trading') document.querySelector('[data-strategy="trading"]').click();
+  const card = [...$('ideas').querySelectorAll('[data-setup-id]')].find(item => item.dataset.setupId === id);
+  if (!card) {
+    $('idea-link-status').textContent = 'The setup linked from this alert is no longer in the published briefing.';
+    return;
+  }
+  if (card.open) showMonitorState(card);
+  else card.open = true;
+  requestAnimationFrame(() => card.scrollIntoView({ block: 'start' }));
+}
+
+$('ideas').addEventListener('toggle', event => {
+  if (event.target.open && event.target.dataset.setupId) showMonitorState(event.target);
+}, true);
 
 function renderEdition() {
   if (!edition) {
@@ -529,6 +586,7 @@ function renderEdition() {
       <p class="expanded-copy"><strong>Outlook</strong> ${escapeHTML(edition.summary)}</p>
       ${source ? external(source.url, source.name) : ''}</details>`;
   renderIdeas();
+  if (currentPage === 'today') openLinkedIdea();
   renderFollowed();
   const events = upcomingEvents();
   $('next-event').innerHTML = events.length ? eventCard(events[0]) : '<p class="empty">No upcoming event in this edition.</p>';
@@ -562,7 +620,10 @@ async function refreshEdition(refresh = false) {
     if (changed || refresh) renderEdition();
   } catch {
     $('brief-status').textContent = edition ? 'Refresh failed. Showing the previous edition.' : '';
-    if (!edition) renderEdition();
+    if (!edition) {
+      renderEdition();
+      if (location.hash.startsWith('#today/idea/')) $('idea-link-status').textContent = 'The briefing could not be loaded for this alert.';
+    }
   } finally { button.disabled = false; }
 }
 

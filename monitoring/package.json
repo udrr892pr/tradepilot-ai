@@ -1,0 +1,15 @@
+{
+  "name": "tradepilot-monitor",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "check": "wrangler deploy --dry-run --outdir /tmp/tradepilot-worker"
+  },
+  "dependencies": {
+    "web-push": "3.6.7"
+  },
+  "devDependencies": {
+    "wrangler": "4.169.0"
+  }
+}

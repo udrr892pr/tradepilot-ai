@@ -208,3 +208,4 @@ dialog::backdrop { background: rgb(0 0 0 / .64); }
 .scenarios th:first-child, .scenarios td:first-child { text-align: left; }
 .release { margin-top: 8px; }
 .release .external { padding-block: 6px; }
+.idea .setup-status { margin-right: 0; color: var(--accent); }

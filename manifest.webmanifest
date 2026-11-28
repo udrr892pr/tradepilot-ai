@@ -1,0 +1,10 @@
+{
+  "name": "TradePilot",
+  "short_name": "TradePilot",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#111614",
+  "background_color": "#111614"
+}

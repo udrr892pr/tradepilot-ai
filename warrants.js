@@ -1,3 +1,5 @@
+import { classifyEntry, safeSource as source } from './setup-decision.js';
+
 const day = 86400000;
 const year = 365 * day;
 const moves = [-0.10, -0.05, 0, 0.05, 0.10];
@@ -5,13 +7,6 @@ const horizons = [3, 5, 7, 14];
 
 function timestamp(value) {
   return typeof value === 'string' && /T.*(?:Z|[+-]\d{2}:\d{2})$/.test(value) ? Date.parse(value) : NaN;
-}
-
-function source(value) {
-  try {
-    const url = new URL(value);
-    return url.protocol === 'https:' && !url.username && !url.password;
-  } catch { return false; }
 }
 
 export function validIsin(value) {
@@ -124,14 +119,10 @@ export function entryRead(levels, type, close, from, until) {
   if (!levels || !source(levels.source) || !close || close.date < from || close.date > until ||
       ![levels.trigger, levels.lastEntry, levels.invalidation, close.price].every(value => Number.isFinite(value) && value > 0) ||
       levels.currency !== close.currency || !levels.currency) return null;
-  const sign = type === 'PUT' ? -1 : 1;
-  const price = sign * close.price;
-  const trigger = sign * levels.trigger;
-  const max = sign * levels.lastEntry;
-  const stop = sign * levels.invalidation;
-  if (!(stop < trigger && trigger <= max)) return null;
-  if (price <= stop) return 'Invalidation level crossed at the close';
-  if (price > max) return 'Extended at the close · wait for a new setup';
-  if (price >= trigger) return 'Entry zone reached at the close · verify the current price';
-  return 'Entry trigger has not been reached at the close';
+  return {
+    invalidated: 'Invalidation level crossed at the close',
+    passed: 'Extended at the close · wait for a new setup',
+    'in-range': 'Entry zone reached at the close · verify the current price',
+    watch: 'Entry trigger has not been reached at the close'
+  }[classifyEntry(levels, type, close.price)] ?? null;
 }

@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#111614">
+  <link rel="manifest" href="./manifest.webmanifest">
   <title>TradePilot — Investment companion</title>
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./app.js"></script>
@@ -39,6 +40,7 @@
               <button type="button" data-strategy="trading" aria-pressed="true">Short-term trading</button>
               <button type="button" data-strategy="family" aria-pressed="false">Family shares</button>
             </div>
+            <p id="idea-link-status" class="note" role="status"></p>
             <div id="ideas"></div>
           </section>
         </div>
@@ -110,6 +112,14 @@
       <label>Recorded exposure ceiling (€)<input name="cap" type="number" min="0" step=".01" required></label>
       <button class="primary">Save settings</button>
     </form>
+    <details class="secondary" id="alert-settings"><summary>Setup alerts</summary>
+      <p class="note" id="alert-state" role="status">Checking availability…</p>
+      <form id="alert-device" hidden>
+        <p class="note">Alerts use published setups. Your local holdings stay on this device.</p>
+        <label>Device pairing code<input name="code" type="password" autocomplete="off" maxlength="128" required></label>
+        <div class="chips"><button type="submit" data-pair>Enable alerts</button><button type="button" data-remove>Disable alerts</button></div>
+      </form>
+    </details>
     <details class="secondary"><summary>Optional equity data</summary>
       <p class="muted">Connect a personal Twelve Data key for covered equities and indices. The key stays in memory until you reload and is sent only to Twelve Data. Symbol coverage and request limits depend on your plan.</p>
       <form id="feed-form"><label>Twelve Data API key<input name="key" type="password" autocomplete="off" spellcheck="false" required></label><div class="chips"><button class="primary">Connect feed</button><button type="button" id="disconnect-feed">Disconnect</button></div></form>

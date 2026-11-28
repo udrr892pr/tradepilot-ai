@@ -1,0 +1,17 @@
+name = "tradepilot-monitor"
+main = "worker.js"
+compatibility_date = "2025-10-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+APP_ORIGIN = "https://udrr892pr.github.io"
+BRIEFING_URL = "https://udrr892pr.github.io/tradepilot-ai/briefing.json"
+VAPID_SUBJECT = "https://udrr892pr.github.io/tradepilot-ai/"
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "tradepilot-monitor"
+database_id = "replace-with-your-d1-database-id"
