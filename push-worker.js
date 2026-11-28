@@ -1,5 +1,5 @@
 function ideaPath(value) {
-  return typeof value === 'string' && /^#today\/idea\/[a-z0-9][a-z0-9-]{0,63}$/.test(value) ? value : '#today';
+  return typeof value === 'string' && /^(?:#today\/idea\/[a-z0-9][a-z0-9-]{0,63}|#pilot-test\/[a-f0-9]{8})$/.test(value) ? value : '#today';
 }
 
 self.addEventListener('push', event => {

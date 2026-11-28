@@ -1,8 +1,9 @@
-import webPush from 'web-push';
-import { createHash, timingSafeEqual } from 'node:crypto';
+import { createHash } from 'node:crypto';
 import { completedUSBars, evaluatePlan, isTerminal, scheduledPlans, shouldNotify } from './entry-monitor.js';
 
-const pushHosts = new Set(['fcm.googleapis.com', 'updates.push.services.mozilla.com']);
+import { authorized, deliverPush, subscription } from './push-delivery.js';
+export { subscription } from './push-delivery.js';
+
 const day = 86400000;
 const labels = {
   confirmed: ['Stock trigger confirmed', 'Two closes inside the entry range with stronger volume. Warrant execution remains unverified.'],
@@ -22,26 +23,6 @@ function reply(env, data, status = 200) {
 function configured(env) {
   return Boolean(env.DB && env.APP_ORIGIN && env.BRIEFING_URL && env.VAPID_PUBLIC_KEY &&
     env.VAPID_PRIVATE_KEY && env.VAPID_SUBJECT && env.PAIRING_CODE?.length >= 32);
-}
-
-function authorized(request, env) {
-  const token = request.headers.get('authorization') || '';
-  if (!token.startsWith('Bearer ') || token.length > 150) return false;
-  const digest = value => createHash('sha256').update(value).digest();
-  return timingSafeEqual(digest(token.slice(7)), digest(env.PAIRING_CODE));
-}
-
-export function subscription(value) {
-  if (!value || typeof value.endpoint !== 'string' || value.endpoint.length > 2048) return null;
-  let url;
-  try { url = new URL(value.endpoint); } catch { return null; }
-  if (url.protocol !== 'https:' || url.username || url.password || url.hash || url.port ||
-      (!pushHosts.has(url.hostname) && url.hostname !== 'web.push.apple.com' && !url.hostname.endsWith('.push.apple.com'))) return null;
-  const keys = value.keys;
-  if (typeof keys?.auth !== 'string' || typeof keys.p256dh !== 'string' ||
-      !/^[\w-]{22}$/.test(keys.auth) || !/^[\w-]{87}$/.test(keys.p256dh) ||
-      Buffer.from(keys.p256dh, 'base64url')[0] !== 4) return null;
-  return { endpoint: url.href, keys: { auth: keys.auth, p256dh: keys.p256dh } };
 }
 
 function deviceId(endpoint) {
@@ -66,14 +47,7 @@ async function sendOne(env, device, payload, eventKey, now) {
   const claim = await env.DB.prepare('INSERT OR IGNORE INTO push_delivery VALUES (?, ?)').bind(id, now).run();
   if (!claim.meta.changes) return;
   try {
-    const details = webPush.generateRequestDetails(JSON.parse(device.subscription), JSON.stringify(payload), {
-      TTL: 300, urgency: 'normal',
-      topic: createHash('sha256').update(eventKey).digest('base64url').slice(0, 28),
-      vapidDetails: { subject: env.VAPID_SUBJECT, publicKey: env.VAPID_PUBLIC_KEY, privateKey: env.VAPID_PRIVATE_KEY }
-    });
-    const response = await fetch(details.endpoint, {
-      method: 'POST', headers: details.headers, body: details.body, redirect: 'error', signal: AbortSignal.timeout(8000)
-    });
+    const response = await deliverPush(env, JSON.parse(device.subscription), payload, eventKey);
     if (response.status === 404 || response.status === 410) {
       await env.DB.prepare('DELETE FROM devices WHERE id = ?').bind(device.id).run();
     } else if (!response.ok) {

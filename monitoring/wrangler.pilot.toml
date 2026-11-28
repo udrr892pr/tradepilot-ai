@@ -1,0 +1,10 @@
+name = "tradepilot-push-test"
+main = "pilot-worker.js"
+compatibility_date = "2025-10-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+preview_urls = false
+
+[assets]
+directory = "./.pilot-assets"
+run_worker_first = ["/pilot-settings", "/test-notification"]

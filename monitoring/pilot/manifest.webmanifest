@@ -1,0 +1,10 @@
+{
+  "name": "TradePilot Push Test",
+  "short_name": "TradePilot Test",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#111614",
+  "background_color": "#111614"
+}
