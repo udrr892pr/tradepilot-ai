@@ -3,7 +3,7 @@ import {
   getHistory, priceText, pointTime, rangePoints, snapshot
 } from './market-data.js';
 import { records, watches, addWatch, removeWatch, updateRecords, purchaseFee, saleFee, profit, downloadBackup, readBackup, restoreBackup } from './records.js';
-import { verifiedWarrant, brokerVerified, scenarioModel, entryRead, validIsin } from './warrants.js';
+import { verifiedWarrant, brokerVerified, scenarioModel, entryRead, validIsin } from './warrants.js?v=20261129.3';
 import { followSymbol, followedSymbols, summarizeClose, followChecks, saveFollowChecks } from './follow.js?v=20261129.2';
 import { releaseFeed, latestReleases } from './news.js';
 
@@ -104,6 +104,7 @@ function route() {
     window.scrollTo(0, 0);
   }
   previousRoute = location.hash;
+  openAlertIdea();
 }
 
 function lookup(symbol) {
@@ -283,8 +284,7 @@ function renderFollowed() {
     followCheck?.failed ? (followCheck.available ? 'Some sources unavailable' : 'Market updates unavailable') : '',
     followCheck?.briefingFailed ? 'Briefing refresh failed' : '',
     lead ? message : '',
-    equitiesConnected() ? 'Daily closes' : 'Price feed disconnected',
-    'Push alerts off'
+    equitiesConnected() ? 'Daily closes' : 'Price feed disconnected'
   ].filter(Boolean).join(' · ');
 }
 
@@ -637,7 +637,7 @@ function renderIdeas() {
     const product = shares ? null : verifiedWarrant(setup.product, type, ticker);
     const label = shares ? 'Shares · Long' : (product && Date.parse(product.expiresAt) > Date.now()
       ? type + ' Optionsschein' : 'Stock setup · ' + (type === 'CALL' ? 'Bullish' : 'Bearish'));
-    return `<details class="idea" data-idea="${escapeHTML(key)}"${expanded.has(key) ? ' open' : ''}><summary>
+    return `<details class="idea" data-idea="${escapeHTML(key)}"${setup.monitor?.id ? ` data-monitor-id="${escapeHTML(setup.monitor.id)}"` : ''}${expanded.has(key) ? ' open' : ''}><summary>
       <span class="idea-decision">${escapeHTML(status)}</span>
       <span><strong>${escapeHTML(name)}</strong><span class="ticker">${ticker}</span></span>
       <small class="idea-meta">${label}${lean ? ' · ' + lean : ''} · ${escapeHTML(setup.horizon)}</small>
@@ -667,6 +667,17 @@ function renderIdeas() {
   }).join('') || '<p class="empty">No published opportunities for this strategy.</p>';
 }
 
+function openAlertIdea() {
+  const id = /^#today\/idea\/([a-z0-9][a-z0-9-]{0,63})$/.exec(location.hash)?.[1];
+  if (!id || currentPage !== 'today') return;
+  if (strategy !== 'trading') document.querySelector('[data-strategy="trading"]').click();
+  const card = $('ideas').querySelector(`[data-monitor-id="${CSS.escape(id)}"]`);
+  if (!card) return;
+  card.open = true;
+  card.querySelector('summary').focus({ preventScroll: true });
+  card.scrollIntoView({ block: 'start' });
+}
+
 function renderEdition() {
   editionDay = todayISO();
   if (!edition) {
@@ -690,6 +701,7 @@ function renderEdition() {
   renderIdeas();
   renderFollowed();
   renderEvents();
+  openAlertIdea();
   $('next-plan').innerHTML = edition.next?.length
     ? `<p class="note">Intended session · ${escapeHTML(edition.session)}</p><ol>${edition.next.map(item => `<li>${escapeHTML(item)}</li>`).join('')}</ol>`
     : '<p class="muted">No preparation notes in this edition.</p>';

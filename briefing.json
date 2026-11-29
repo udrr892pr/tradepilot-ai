@@ -23,6 +23,15 @@
       "confidenceBasis": "Friday’s chip-led bounce and Tuesday’s investor event support a small bullish lean. The recent downgrade, a sharp prior selloff and tariff and oil risks keep confidence modest.",
       "status": "Watch",
       "recheckAt": "2026-11-30T14:45:00Z",
+      "monitor": {
+        "id": "mu-watch-20261130",
+        "symbol": "MU",
+        "side": "CALL",
+        "catalystState": "active",
+        "mode": "price-zone",
+        "startsAt": "2026-11-30T14:45:00Z",
+        "endsAt": "2026-11-30T21:00:00Z"
+      },
       "entryLevels": {
         "trigger": 654.44,
         "lastEntry": 660,
@@ -189,6 +198,6 @@
   "observation": "Micron closed up 7.60% in Friday’s shortened US session. Vertex fell 5.24% after an FDA review delay and finished near its session high.",
   "implication": "Micron CALL first. Vertex PUT only if selling resumes. Check US pre-market at 15:15 Munich.",
   "geopolitics": "On Sunday, seven OPEC+ members highlighted disrupted energy flows and high shipping costs. A fresh Gulf shipping disruption could lift oil and yields, weakening the case for a chip rebound. The US trade representative proposed new duties on several trading partners, including Taiwan and South Korea. Watch new policy headlines and the reaction in Asian chip stocks.",
-  "updateNote": "Sunday research · Live broker quotes and push alerts unavailable.",
+  "updateNote": "Sunday research · Check the latest broker quote in Trade Republic.",
   "validThrough": "2026-11-30"
 }
