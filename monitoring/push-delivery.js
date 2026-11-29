@@ -30,7 +30,8 @@ export function deliverPush(env, device, payload, eventKey) {
     topic: createHash('sha256').update(eventKey).digest('base64url').slice(0, 28),
     vapidDetails: { subject: env.VAPID_SUBJECT, publicKey: env.VAPID_PUBLIC_KEY, privateKey: env.VAPID_PRIVATE_KEY }
   });
+  // Workers accepts manual redirects. A redirect response is treated as a failed send.
   return fetch(details.endpoint, {
-    method: 'POST', headers: details.headers, body: details.body, redirect: 'error', signal: AbortSignal.timeout(8000)
+    method: 'POST', headers: details.headers, body: details.body, redirect: 'manual', signal: AbortSignal.timeout(8000)
   });
 }

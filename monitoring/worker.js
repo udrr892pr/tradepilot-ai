@@ -30,7 +30,7 @@ function deviceId(endpoint) {
 }
 
 async function loadJSON(url, options) {
-  const response = await fetch(url, { ...options, redirect: 'error', signal: AbortSignal.timeout(8000) });
+  const response = await fetch(url, { ...options, redirect: 'manual', signal: AbortSignal.timeout(8000) });
   if (!response.ok) throw new Error('Data source unavailable');
   return response.json();
 }

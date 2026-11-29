@@ -23,7 +23,7 @@ test('sends a single encrypted, identified test without market data or storage',
   const transport = context.mock.method(globalThis, 'fetch', async (target, options) => {
     assert.equal(target, device.endpoint);
     assert.equal(options.method, 'POST');
-    assert.equal(options.redirect, 'error');
+    assert.equal(options.redirect, 'manual');
     assert.equal(options.headers['Content-Encoding'], 'aes128gcm');
     assert.match(options.headers.Authorization, /^vapid /);
     assert(options.body.length > 100);
@@ -40,6 +40,10 @@ test('sends a single encrypted, identified test without market data or storage',
   assert.match(payload.receipt, /^[a-f0-9]{8}$/);
   assert.equal(deliveries, 1);
 
+  transport.mock.mockImplementation(async () => new Response(null, {
+    status: 302, headers: { Location: 'https://different-host.example.com/' }
+  }));
+  assert.equal((await send()).status, 502);
   transport.mock.mockImplementation(async () => new Response(null, { status: 410 }));
   assert.equal((await send()).status, 410);
 });

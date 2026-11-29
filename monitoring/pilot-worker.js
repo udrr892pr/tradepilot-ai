@@ -33,7 +33,8 @@ export default {
       }
       if (!response.ok) return json({ error: 'The push provider rejected the test.' }, 502);
       return json({ accepted: true, receipt });
-    } catch {
+    } catch (error) {
+      console.warn('Test push transport failed', error instanceof Error ? error.name : 'unknown');
       return json({ error: 'The push provider did not respond. Try again shortly.' }, 502);
     }
   }
