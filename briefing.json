@@ -6,6 +6,15 @@
   "title": "Monday pre-market plan",
   "summary": "Check Asian chip stocks before Europe opens and US futures ahead of 15:30 Munich. Friday’s chip rebound followed a steep selloff. Monday’s opening volume and the reaction to US data matter more than the weekend headlines alone. Tuesday brings a Micron investor appearance and Marvell results.",
   "market": [],
+  "checkpoints": [
+    {
+      "id": "us-premarket-2026-11-30",
+      "name": "US pre-market check",
+      "startsAt": "2026-11-30T14:15:00Z",
+      "impact": "Open TradePilot to review Micron and Vertex. Check fresh stock prices and look up any warrant you want to follow in Trade Republic.",
+      "reminderMinutes": 0
+    }
+  ],
   "setups": [
     {
       "name": "Micron Technology (MU)",
@@ -124,9 +133,11 @@
   ],
   "events": [
     {
+      "id": "chicago-pmi-2026-11",
       "name": "Chicago business survey (PMI)",
       "startsAt": "2026-11-30T14:45:00Z",
-      "impact": "The release lands 15 minutes after the US open. Look at yields and Nasdaq after the initial reaction before judging the chip breakout.",
+      "impact": "The release lands 15 minutes after the US open. Recheck the US setups after the initial reaction and look at yields and Nasdaq before judging the chip breakout.",
+      "reminderMinutes": 0,
       "source": "https://www.kiplinger.com/investing/economy/this-weeks-economic-calendar"
     },
     {
@@ -189,6 +200,6 @@
   "observation": "Micron closed up 7.60% in Friday’s shortened US session. Vertex fell 5.24% after an FDA review delay and finished near its session high.",
   "implication": "Micron CALL first. Vertex PUT only if selling resumes. Check US pre-market at 15:15 Munich.",
   "geopolitics": "On Sunday, seven OPEC+ members highlighted disrupted energy flows and high shipping costs. A fresh Gulf shipping disruption could lift oil and yields, weakening the case for a chip rebound. The US trade representative proposed new duties on several trading partners, including Taiwan and South Korea. Watch new policy headlines and the reaction in Asian chip stocks.",
-  "updateNote": "Sunday research · Live broker quotes and push alerts unavailable.",
+  "updateNote": "Sunday research · Check fresh prices in Trade Republic.",
   "validThrough": "2026-11-30"
 }

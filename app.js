@@ -697,9 +697,11 @@ function renderEdition() {
 
 function renderEvents() {
   const events = upcomingEvents();
+  const checkpoints = (edition.checkpoints ?? []).filter(item => Date.parse(item.startsAt) > Date.now());
+  const calendar = [...events, ...checkpoints].sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
   $('next-event').innerHTML = events.length ? eventCard(events[0]) : '<p class="empty">No upcoming event in this edition.</p>';
   $('calendar-note').textContent = 'Published ' + editionDate(edition.date) + ' · Times in Munich';
-  $('calendar-events').innerHTML = events.map(eventCard).join('') || '<p class="empty">No upcoming event in this edition.</p>';
+  $('calendar-events').innerHTML = calendar.map(eventCard).join('') || '<p class="empty">No upcoming event in this edition.</p>';
 }
 
 async function refreshEdition(refresh = false) {
@@ -718,7 +720,8 @@ async function refreshEdition(refresh = false) {
     if (data?.schema !== 1 || !/^\d{4}-\d{2}-\d{2}$/.test(data.date) || !Number.isFinite(Date.parse(data.date)) ||
       typeof data.summary !== 'string' || !Array.isArray(data.setups) ||
       data.setups.some(setup => typeof setup?.name !== 'string') ||
-      (data.events != null && !Array.isArray(data.events))) throw new Error('Invalid edition');
+      (data.events != null && !Array.isArray(data.events)) ||
+      (data.checkpoints != null && !Array.isArray(data.checkpoints))) throw new Error('Invalid edition');
 
     const changed = JSON.stringify(edition) !== JSON.stringify(data);
     $('brief-status').textContent = refresh ? (changed ? 'Updated briefing loaded.' : 'You already have the latest published briefing.') : '';

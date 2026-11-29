@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#111614">
   <title>TradePilot — Investment companion</title>
-  <link rel="stylesheet" href="./styles.css?v=20261129.2">
-  <script type="module" src="./app.js?v=20261129.2"></script>
+  <link rel="stylesheet" href="./styles.css?v=20261129.4">
+  <script type="module" src="./app.js?v=20261129.4"></script>
 </head>
 <body>
   <header class="header"><div class="header-inner">
@@ -54,7 +54,7 @@
             <p id="follow-note" class="note" role="status"></p>
           </section>
           <section class="section-block" aria-labelledby="event-title">
-            <div class="section-head"><h2 id="event-title">Next event</h2><a href="#calendar">Calendar</a></div>
+            <div class="section-head"><h2 id="event-title">Next event</h2><a href="#calendar">Calendar &amp; reminders</a></div>
             <div id="next-event"></div>
           </section>
           <a href="#ask" class="ask-link panel"><span class="ask-icon" aria-hidden="true">✦</span><span><strong>Ask TradePilot</strong><small>Explore the published briefing</small></span><span aria-hidden="true">›</span></a>
@@ -99,6 +99,16 @@
 
     <section id="calendar" hidden aria-labelledby="calendar-title">
       <div class="page-heading"><h1 id="calendar-title" tabindex="-1">Calendar</h1><p id="calendar-note" class="muted"></p></div>
+      <section class="panel calendar-reminders" aria-labelledby="reminder-title">
+        <h2 id="reminder-title">iPhone reminders</h2>
+        <p class="muted">Get a heads-up for scheduled market events and pre-market checks in Apple Calendar.</p>
+        <a class="calendar-subscribe" href="webcal://udrr892pr.github.io/tradepilot-ai/reminders.ics">Subscribe in Calendar</a>
+        <p class="note">Turn on Event Alerts for TradePilot in Calendar. Your phone uses its Calendar notification settings.</p>
+        <details class="secondary"><summary>Subscribe manually</summary>
+          <p class="note">In Calendar, choose Calendars → Add Calendar → Add Subscription Calendar. Paste the link below.</p>
+          <a class="note calendar-url" href="https://udrr892pr.github.io/tradepilot-ai/reminders.ics">https://udrr892pr.github.io/tradepilot-ai/reminders.ics</a>
+        </details>
+      </section>
       <div id="calendar-events" class="list"></div>
       <section class="section-block"><h2>Session preparation</h2><div id="next-plan"></div></section>
     </section>

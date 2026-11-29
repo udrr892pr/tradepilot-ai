@@ -217,3 +217,9 @@ dialog::backdrop { background: rgb(0 0 0 / .64); }
 .scenarios th:first-child, .scenarios td:first-child { text-align: left; }
 .release { margin-top: 8px; }
 .release .external { padding-block: 6px; }
+.calendar-reminders { margin-bottom: 17px; }
+.calendar-reminders .muted { margin: 6px 0 10px; font-size: .9rem; }
+.calendar-subscribe { display: inline-flex; align-items: center; min-height: 44px; padding: 7px 13px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); font-weight: 650; text-decoration: none; }
+.calendar-reminders .note { margin-top: 9px; }
+.calendar-reminders .secondary { margin-bottom: 0; }
+.calendar-url { display: inline-block; overflow-wrap: anywhere; }
