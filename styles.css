@@ -101,6 +101,9 @@ summary::-webkit-details-marker { display: none; }
 .idea .ticker { font-size: .76rem; color: var(--muted); }
 .idea-reason { font-size: .86rem; margin-top: 4px; }
 .idea-meta { font-size: .76rem; }
+.idea-decision { color: var(--accent); font-size: .8rem; font-weight: 650; margin-bottom: 2px; }
+.idea-copy { margin-bottom: 2px; }
+.idea-listing { margin-bottom: 12px; }
 .idea-details { padding: 13px; border-top: 1px solid var(--line); }
 .idea-details dl { margin: 0 0 10px; }
 .idea-details dt { font-weight: 650; margin-top: 9px; font-size: .86rem; }
@@ -196,14 +199,18 @@ dialog::backdrop { background: rgb(0 0 0 / .64); }
 .watch-row .icon-button { flex: none; }
 #position-action-note { margin-bottom: 12px; }
 .follow { order: 4; }
+.follow.has-update { order: 0; }
 .ask-link { order: 5; }
 .follow .note { margin-top: 7px; }
 .followed-item strong, .followed-item small { display: block; }
 .followed-item p { font-size: .86rem; margin-top: 5px; }
 .followed-item .external { min-height: 44px; }
+.follow-lead { border-left: 3px solid var(--accent); border-radius: 12px; }
+.follow-lead .note { margin: 0 0 5px; }
+.follow-details > summary { padding-inline: 13px; }
+@media (max-width: 759px) { .follow.has-update { order: 1; } }
 .setup-product { margin: 12px 0; padding-top: 9px; border-top: 1px solid var(--line); }
 .setup-product h3 { margin-bottom: 7px; }
-.setup-isin { margin-top: 0; padding-top: 0; border-top: 0; }
 .setup-product output { display: block; margin-top: 7px; }
 .scenarios { width: 100%; border-collapse: collapse; font-size: .84rem; font-variant-numeric: tabular-nums; }
 .scenarios th, .scenarios td { text-align: right; padding: 6px 4px; border-bottom: 1px solid var(--line); }

@@ -1,5 +1,20 @@
 import { parseSymbol, snapshot } from './market-data.js';
 
+const checkKey = 'tradepilot-follow-checks-v1';
+
+export function followChecks() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(checkKey));
+    return Array.isArray(saved) ? new Map(saved.filter(item => Array.isArray(item) &&
+      typeof item[0] === 'string' && Number.isFinite(item[1]) && item[1] >= 0)) : new Map();
+  } catch { return new Map(); }
+}
+
+export function saveFollowChecks(checks) {
+  try { localStorage.setItem(checkKey, JSON.stringify([...checks].slice(-100))); }
+  catch { /* Market updates remain available without local storage. */ }
+}
+
 export function followSymbol(value) {
   const symbol = parseSymbol(value);
   return symbol && !symbol.includes('/') ? symbol : '';

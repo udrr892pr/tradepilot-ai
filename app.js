@@ -4,7 +4,7 @@ import {
 } from './market-data.js';
 import { records, watches, addWatch, removeWatch, updateRecords, purchaseFee, saleFee, profit, downloadBackup, readBackup, restoreBackup } from './records.js';
 import { verifiedWarrant, brokerVerified, scenarioModel, entryRead, validIsin } from './warrants.js';
-import { followSymbol, followedSymbols, summarizeClose } from './follow.js';
+import { followSymbol, followedSymbols, summarizeClose, followChecks, saveFollowChecks } from './follow.js?v=20261129.2';
 import { releaseFeed, latestReleases } from './news.js';
 
 const $ = id => document.getElementById(id);
@@ -30,6 +30,9 @@ const munich = 'Europe/Berlin';
 const date = (value, timeZone = munich, options = {}) => new Intl.DateTimeFormat('en-GB', {
   weekday: 'short', day: 'numeric', month: 'short', timeZone, ...options
 }).format(value);
+const munichClock = value => new Intl.DateTimeFormat('en-GB', {
+  timeZone: munich, hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+}).format(value);
 const todayISO = (value = new Date()) => {
   const parts = new Intl.DateTimeFormat('en-CA', {
     timeZone: munich, year: 'numeric', month: '2-digit', day: '2-digit'
@@ -51,6 +54,7 @@ document.querySelectorAll('[data-nav]').forEach(link => link.insertAdjacentHTML(
 $('settings-button').innerHTML = icon('settings');
 
 let edition;
+let editionDay;
 let strategy = 'trading';
 let portfolio = 'Trading';
 let currentPage = '';
@@ -168,27 +172,78 @@ const releases = new Map();
 const followLimit = 5;
 let followRequest = 0;
 let followBusy = false;
+let followCheck;
 
 function followList() {
   return followedSymbols(records().trades, watches());
 }
 
+function followedSetup(symbol) {
+  return edition?.setups.find(item => followSymbol(ideaInfo(item).ticker) === symbol);
+}
+
+function followHighlights(entries) {
+  const highlights = [];
+  for (const entry of entries) {
+    const { symbol, positions } = entry;
+    const name = instrument(symbol).name;
+    const setup = followedSetup(symbol);
+    const data = followResults.get(symbol);
+    const article = releases.get(symbol)?.[0];
+    const caption = positions.size ? [...positions].join(' / ') + ' position' : 'Watched idea';
+    if (article && Date.now() - article.time <= 48 * 60 * 60 * 1000) {
+      highlights.push({ title: `${name} · Company release`, description: article.title, action: external(article.url, 'Read release'),
+        source: `${stampText(article.time)} · ${article.source}`, time: article.time, priority: 3, key: 'news:' + symbol });
+    }
+    if (data) {
+      const { latest, change, direction, stale, review } = summarizeClose(entry, data);
+      const timing = setup && setupTiming(setup, symbol, ideaInfo(setup).type);
+      const levelCrossed = timing && !timing.startsWith('Entry trigger has not');
+      if (!stale && (levelCrossed || Math.abs(change) >= 2)) {
+        highlights.push({ title: `${name} ${direction}${change ? ' ' + percent(Math.abs(change)).replace(/^\+/, '') : ''} at the close`,
+          description: levelCrossed ? timing : review || 'Compared with the prior close.',
+          action: `<a class="external" href="${marketRoute(symbol)}">View chart</a>`,
+          source: `${pointTime(latest, data.dated)} · ${data.source}`, time: latest.time,
+          priority: levelCrossed ? 4 : positions.size ? 2 : 1, key: 'close:' + symbol });
+      }
+    }
+    if (setup && !oldEdition()) {
+      const { ticker, type } = ideaInfo(setup);
+      highlights.push({ title: `${name} · ${type} watch`, description: setup.shortReason || setup.why,
+        action: `<button type="button" class="text-button" data-view-setup="${ticker}-${type}" data-view-strategy="${type === 'Shares' ? 'family' : 'trading'}">View setup</button>`,
+        source: `Published ${editionDate(edition.date)} · ${caption}`, time: Date.parse(edition.date), priority: 0 });
+    }
+  }
+  return highlights.map(item => ({ ...item, recent: followCheck?.newSources.has(item.key) ?? false }))
+    .sort((a, b) => Number(b.recent) - Number(a.recent) || b.priority - a.priority || b.time - a.time);
+}
+
 function renderFollowed() {
+  const panel = $('followed');
+  const expanded = panel.querySelector('details')?.open;
+  const section = panel.closest('section');
   let entries;
   try { entries = followList(); }
   catch {
-    $('followed').innerHTML = '<p class="empty">Local positions or watches could not be read.</p>';
+    panel.innerHTML = '<p class="empty">Local positions or watches could not be read.</p>';
+    section.classList.remove('has-update');
     $('refresh-followed').disabled = true;
-    return;
-  }
-  const hasNews = entries.some(entry => releaseFeed(entry.symbol));
-  $('refresh-followed').disabled = followBusy || !entries.length;
-  if (!entries.length) {
-    $('followed').innerHTML = '<p class="empty">Watch an idea or link a ticker to an open position to see its latest move here.</p>';
     $('follow-note').textContent = '';
     return;
   }
-  $('followed').innerHTML = entries.slice(0, followLimit).map(entry => {
+  $('refresh-followed').disabled = followBusy || !entries.length;
+  if (!entries.length) {
+    panel.innerHTML = '<p class="empty">Watch an idea or link a ticker to a position for updates here.</p>';
+    section.classList.remove('has-update');
+    $('follow-note').textContent = '';
+    return;
+  }
+  const checkedEntries = entries.slice(0, followLimit);
+  const highlights = followHighlights(checkedEntries);
+  const lead = highlights[0];
+  section.classList.toggle('has-update', Boolean(lead?.priority));
+  const message = followCheck?.available && !highlights.some(item => item.recent) ? 'No new material changes in this check.' : '';
+  const rows = checkedEntries.map(entry => {
     const data = followResults.get(entry.symbol);
     const info = instrument(entry.symbol);
     const caption = entry.positions.size ? [...entry.positions].join(' / ') + ' position' : 'Watched idea';
@@ -205,7 +260,7 @@ function renderFollowed() {
     const { latest, change, direction, stale, review } = summarizeClose(entry, data);
     const first = data.points.at(-3);
     const extended = first && Math.abs(latest.price - first.price) >= .10 * first.price;
-    const setup = edition?.setups.find(item => ideaInfo(item).ticker === entry.symbol);
+    const setup = followedSetup(entry.symbol);
     const timing = setup && setupTiming(setup, entry.symbol, ideaInfo(setup).type);
     const outlook = timing || (review && Math.abs(change) >= 2 ? review + '. Check whether your thesis still holds.' : '');
     return `<div class="list-row followed-item"><strong>${title}</strong>
@@ -215,13 +270,22 @@ function renderFollowed() {
       ${!stale && extended ? '<p class="note">Moved at least 10% over two trading sessions. Check the entry range before following the move.</p>' : ''}
       ${headlines}</div>`;
   }).join('');
-  if (entries.length > followLimit) {
-    $('followed').insertAdjacentHTML('beforeend', '<p class="empty">The first five linked symbols are checked here. Open other symbols from your watchlist or in Markets.</p>');
-  }
-  $('follow-note').textContent = followBusy ? 'Checking followed symbols…' : equitiesConnected()
-    ? 'Checks use dated closes and available company releases. Push alerts are not enabled.'
-    : (hasNews ? 'Official NVIDIA releases can be checked here. ' : '') +
-      'Connect an equity feed for prices. Push alerts are not enabled.';
+  const checked = followCheck && `Checked ${munichClock(followCheck.time)} Munich`;
+  panel.innerHTML = `${lead ? `<div class="list-row followed-item follow-lead">
+      <small class="note">${lead.recent ? 'New in this check · ' : ''}${escapeHTML(lead.source)}</small>
+      <strong>${escapeHTML(lead.title)}</strong><p>${escapeHTML(lead.description)}</p>${lead.action}</div>` :
+    `<p class="empty">${message || 'No material update to show yet.'}</p>`}
+    <details class="follow-details"${expanded ? ' open' : ''}><summary class="expand">All followed symbols</summary>${rows}
+      ${entries.length > followLimit ? '<p class="empty">This overview checks the first five linked symbols. Find all saved symbols in Markets.</p>' : ''}
+      ${equitiesConnected() ? '' : '<div class="list-row"><button type="button" class="text-button" data-follow-settings>Connect price feed</button></div>'}</details>`;
+  $('follow-note').textContent = followBusy ? 'Checking followed symbols…' : [
+    checked,
+    followCheck?.failed ? (followCheck.available ? 'Some sources unavailable' : 'Market updates unavailable') : '',
+    followCheck?.briefingFailed ? 'Briefing refresh failed' : '',
+    lead ? message : '',
+    equitiesConnected() ? 'Daily closes' : 'Price feed disconnected',
+    'Push alerts off'
+  ].filter(Boolean).join(' · ');
 }
 
 async function checkFollowed() {
@@ -229,35 +293,50 @@ async function checkFollowed() {
   let entries;
   try { entries = followList(); }
   catch { return; }
-  if (!equitiesConnected() && !entries.slice(0, followLimit).some(entry => releaseFeed(entry.symbol))) {
-    openSettings(true);
-    return;
-  }
   const request = ++followRequest;
+  const snapshots = [];
   followBusy = true;
   renderFollowed();
-  await Promise.all(entries.slice(0, followLimit).flatMap(entry => {
+  const updates = entries.slice(0, followLimit).flatMap(entry => {
     const jobs = [];
-    if (equitiesConnected()) jobs.push(getHistory(entry.symbol).catch(() => null).then(data => {
+    if (equitiesConnected()) jobs.push(getHistory(entry.symbol, true).catch(() => null).then(data => {
       if (request !== followRequest) return;
       followResults.set(entry.symbol, data);
       prices.set(entry.symbol, data);
+      snapshots.push(['close:' + entry.symbol, data?.points.at(-1).time]);
     }));
     if (releaseFeed(entry.symbol)) jobs.push(latestReleases(entry.symbol).catch(() => null).then(items => {
-      if (request === followRequest) releases.set(entry.symbol, items);
+      if (request !== followRequest) return;
+      releases.set(entry.symbol, items);
+      snapshots.push(['news:' + entry.symbol, items ? items[0]?.time ?? 0 : undefined]);
     }));
     return jobs;
-  }));
+  });
+  const [briefingChecked] = await Promise.all([refreshEdition(), ...updates]);
   if (request !== followRequest) return;
+  const saved = followChecks();
+  const newSources = new Set();
+  let updated = false;
+  for (const [key, time] of snapshots) {
+    if (!Number.isFinite(time) || time <= (saved.get(key) ?? -1)) continue;
+    if (time) newSources.add(key);
+    saved.delete(key);
+    saved.set(key, time);
+    updated = true;
+  }
+  if (updated) saveFollowChecks(saved);
+  followCheck = { time: Date.now(), newSources, available: snapshots.some(([, time]) => Number.isFinite(time)),
+    failed: snapshots.some(([, time]) => !Number.isFinite(time)), briefingFailed: briefingChecked === false };
   followBusy = false;
   renderFollowed();
-  renderIdeas();
+  refreshIdeaDecisions();
   renderOverview();
 }
 
 function clearFollowResults() {
   ++followRequest;
   followBusy = false;
+  followCheck = null;
   followResults.clear();
   for (const symbol of prices.keys()) {
     if (symbol !== 'EUR/USD') prices.delete(symbol);
@@ -268,6 +347,20 @@ function clearFollowResults() {
 }
 
 $('refresh-followed').addEventListener('click', checkFollowed);
+$('followed').addEventListener('click', event => {
+  if (event.target.closest('[data-follow-settings]')) {
+    openSettings(true);
+    return;
+  }
+  const button = event.target.closest('[data-view-setup]');
+  if (!button) return;
+  if (strategy !== button.dataset.viewStrategy) document.querySelector(`[data-strategy="${button.dataset.viewStrategy}"]`).click();
+  const card = document.querySelector(`[data-idea="${CSS.escape(button.dataset.viewSetup)}"]`);
+  if (!card) return;
+  card.open = true;
+  card.querySelector('summary').focus({ preventScroll: true });
+  card.scrollIntoView({ block: 'start' });
+});
 
 function renderWatchlist() {
   try {
@@ -416,7 +509,7 @@ function ideaInfo(setup) {
 }
 
 function oldEdition() {
-  return edition && (edition.sessionDate || edition.date) < todayISO();
+  return edition && (edition.validThrough || edition.sessionDate || edition.date) < todayISO();
 }
 
 function upcomingEvents() {
@@ -442,19 +535,11 @@ function stampText(time) {
 }
 
 function productMarkup(product, type, index) {
-  if (!product) return '<p class="note">Potential ' + type +
-    ' Optionsschein direction. A verified product and fresh quotes are needed for an ISIN and projections.</p>';
+  if (!product) return '<section class="setup-product"><h3>Warrant P&amp;L</h3><p class="note">Awaiting a verified product.</p></section>';
   const active = Date.parse(product.expiresAt) > Date.now();
   const market = active && brokerVerified(product);
   const model = active && scenarioModel(product);
-  return `<section class="setup-product setup-isin"><h3>${type} Optionsschein · ${escapeHTML(product.issuer)}</h3>
-    <div class="chips"><strong>ISIN ${product.isin}</strong><button type="button" data-copy-isin="${product.isin}">Copy ISIN</button></div>
-    <p class="note">${active ? (market ? 'Trade Republic listing checked' : 'Search in Trade Republic to confirm availability') : 'Product expired'}${model ? '' : '. EUR quote and warrant return unconfirmed.'}</p>
-    <details class="secondary"><summary>Product terms and risks</summary>
-      <p class="note">${product.wkn ? 'WKN ' + escapeHTML(product.wkn) + ' · ' : ''}Strike ${escapeHTML(priceText('', product.strike, product.currency))}
-        · Ratio ${product.ratio} · ${product.lastTradingDate ? 'Last trading day ' + editionDate(product.lastTradingDate) : 'Expires ' + date(Date.parse(product.expiresAt), munich, { year: 'numeric' })}</p>
-      <p class="note">Issuer terms checked ${stampText(Date.parse(product.checkedAt))}. Check bid, ask and spread before setting a limit. Volatility, time decay and FX affect the warrant. The full stake can be lost.</p>
-      <div class="chips">${external(product.issuerSource, 'Issuer terms')}${market ? external(product.broker.source, 'Listing evidence') : ''}</div></details>
+  return `<section class="setup-product"><h3>Warrant P&amp;L</h3>
     ${model ? `<p class="note">Warrant bid ${money(model.bid)} / ask ${money(model.ask)} · ${stampText(model.quoteTime)}</p>
       <p class="note">Underlying ${escapeHTML(priceText('', model.spot, product.currency))} · ${stampText(model.spotTime)}</p>
       <div class="chips">${external(product.quote.warrantSource, 'Warrant quote')}${external(product.quote.underlyingSource, 'Stock quote')}</div>
@@ -465,18 +550,40 @@ function productMarkup(product, type, index) {
           <button class="primary">Estimate</button>
           <output aria-live="polite"></output>
         </form>
-      </details>` : ''}</section>`;
+      </details>` : `<p class="note">${active ? 'Awaiting broker quote and verified pricing inputs.' : 'Product expired.'}</p>`}
+    <details class="secondary"><summary>Product terms and risks</summary>
+      <p class="note">${escapeHTML(product.issuer)} ${type} Optionsschein · ${product.wkn ? 'WKN ' + escapeHTML(product.wkn) + ' · ' : ''}Strike ${escapeHTML(priceText('', product.strike, product.currency))}
+        · Ratio ${product.ratio} · ${product.lastTradingDate ? 'Last trading day ' + editionDate(product.lastTradingDate) : 'Expires ' + date(Date.parse(product.expiresAt), munich, { year: 'numeric' })}</p>
+      <p class="note">Issuer terms checked ${stampText(Date.parse(product.checkedAt))}. Check bid, ask and spread before setting a limit. Volatility, time decay and FX affect the warrant. The full stake can be lost.</p>
+      <div class="chips">${external(product.issuerSource, 'Issuer terms')}${market ? external(product.broker.source, 'Listing evidence') : ''}</div></details></section>`;
 }
 
-function directionalConfidence(setup) {
-  return Number.isInteger(setup.confidence) && setup.confidence >= 1 && setup.confidence <= 100
-    ? `${setup.confidence}% directional confidence` : '';
+function directionalLean(setup, type) {
+  const score = setup.confidence;
+  if (!Number.isInteger(score) || score < 1 || score > 100) return '';
+  if (score <= 50) return 'Uncertain direction';
+  const direction = type === 'PUT' ? 'bearish' : 'bullish';
+  return score < 65 ? `Slight ${direction} lean` : `${direction[0].toUpperCase() + direction.slice(1)} lean`;
+}
+
+function entrySummary(setup, type) {
+  const levels = setup.entryLevels;
+  if (!levels || !safeLink(levels.source) || !/^[A-Z]{3}$/.test(levels.currency) ||
+      ![levels.trigger, levels.lastEntry].every(value => Number.isFinite(value) && value > 0)) return '';
+  const put = type === 'PUT';
+  if (put ? levels.lastEntry > levels.trigger : levels.lastEntry < levels.trigger) return '';
+  const format = amount => new Intl.NumberFormat('en-GB', {
+    style: 'currency', currency: levels.currency, currencyDisplay: 'narrowSymbol', maximumFractionDigits: 2, minimumFractionDigits: 0
+  }).format(amount);
+  const low = format(Math.min(levels.trigger, levels.lastEntry));
+  const high = format(Math.max(levels.trigger, levels.lastEntry));
+  return `Stock entry ${low}–${high} · Pass ${put ? 'below ' + low : 'above ' + high}`;
 }
 
 function outlookMarkup(outlook) {
   if (!outlook || ![3, 5, 7, 14].includes(outlook.days)) return '';
-  return `<section class="setup-product"><h3>${outlook.days}-session stock projection</h3>
-    <p class="note">Estimated stock moves from a confirmed entry. Subjective ranges, separate from warrant returns.</p>
+  return `<section class="setup-product"><h3>Stock scenarios · ${outlook.days} sessions</h3>
+    <p class="note">Estimated share-price moves after a confirmed entry.</p>
     <dl><dt>Favorable</dt><dd>${escapeHTML(outlook.favorable)}</dd>
       <dt>Base case</dt><dd>${escapeHTML(outlook.base)}</dd>
       <dt>Adverse</dt><dd>${escapeHTML(outlook.adverse)}</dd></dl></section>`;
@@ -492,49 +599,76 @@ function setupTiming(setup, ticker, type) {
   }, edition.sessionDate || edition.date, edition.validThrough || edition.sessionDate || edition.date);
 }
 
+function setupDecision(setup, ticker, type) {
+  if (oldEdition()) return 'Review needed · Session ended';
+  const timing = setupTiming(setup, ticker, type);
+  if (timing) return timing;
+  const status = setup.status === 'Watch' ? 'Watch' : 'Developing';
+  const recheck = Date.parse(setup.recheckAt);
+  if (!Number.isFinite(recheck)) return status;
+  if (recheck <= Date.now()) return status + ' · Check the latest price';
+  const day = todayISO(new Date(recheck)) === todayISO() ? '' :
+    ' ' + new Intl.DateTimeFormat('en-GB', { timeZone: munich, weekday: 'short' }).format(recheck);
+  return `${status} · Recheck after ${munichClock(recheck)} Munich${day}`;
+}
+
+function refreshIdeaDecisions() {
+  for (const setup of edition?.setups ?? []) {
+    const { ticker, type } = ideaInfo(setup);
+    const decision = document.querySelector(`[data-idea="${CSS.escape(`${ticker}-${type}`)}"] .idea-decision`);
+    if (decision) decision.textContent = setupDecision(setup, ticker, type);
+  }
+}
+
 function renderIdeas() {
+  const ideas = $('ideas');
+  const expanded = new Set([...ideas.querySelectorAll('[data-idea][open]')].map(card => card.dataset.idea));
   const setups = (edition?.setups ?? []).filter(setup => {
     const { type } = ideaInfo(setup);
     return strategy === 'family' ? type === 'Shares' : type === 'CALL' || type === 'PUT';
   });
-  $('ideas').innerHTML = setups.map(setup => {
+  ideas.innerHTML = setups.map(setup => {
     const { ticker, name, type } = ideaInfo(setup);
     const shares = type === 'Shares';
-    const quality = /promising/i.test(setup.quality) ? 'Promising' : 'Conditional';
-    const timing = setupTiming(setup, ticker, type);
-    const status = oldEdition() ? 'Review needed' : setup.status === 'Watch' ? 'Watch' : 'Developing';
-    const confidence = directionalConfidence(setup);
+    const key = `${ticker}-${type}`;
+    const status = setupDecision(setup, ticker, type);
+    const lean = directionalLean(setup, type);
+    const entry = !oldEdition() && entrySummary(setup, type);
     const product = shares ? null : verifiedWarrant(setup.product, type, ticker);
     const label = shares ? 'Shares · Long' : (product && Date.parse(product.expiresAt) > Date.now()
       ? type + ' Optionsschein' : 'Stock setup · ' + (type === 'CALL' ? 'Bullish' : 'Bearish'));
-    return `<details class="idea"><summary><span><strong>${escapeHTML(name)}</strong><span class="ticker">${ticker}</span></span>
-      <small class="idea-meta">${label}</small>
-      <small class="idea-meta">${timing || status} · ${confidence || quality} · ${escapeHTML(setup.horizon)}</small>
-      <span class="idea-reason">${escapeHTML(setup.shortReason || setup.why)}</span></summary>
+    return `<details class="idea" data-idea="${escapeHTML(key)}"${expanded.has(key) ? ' open' : ''}><summary>
+      <span class="idea-decision">${escapeHTML(status)}</span>
+      <span><strong>${escapeHTML(name)}</strong><span class="ticker">${ticker}</span></span>
+      <small class="idea-meta">${label}${lean ? ' · ' + lean : ''} · ${escapeHTML(setup.horizon)}</small>
+      <span class="idea-reason">${escapeHTML(entry || setup.shortReason || setup.why)}</span></summary>
       <div class="idea-details">
-      ${product ? productMarkup(product, type, edition.setups.indexOf(setup)) : ''}
       <dl>
         <dt>Entry condition</dt><dd>${escapeHTML(setup.trigger)}</dd>
+      </dl>
+      ${product && Date.parse(product.expiresAt) > Date.now() ? `<div class="chips idea-copy"><strong>ISIN ${product.isin}</strong><button type="button" data-copy-isin="${product.isin}">Copy ISIN</button></div>
+        <p class="note idea-listing">${brokerVerified(product) ? 'Trade Republic listing checked' : 'Confirm the listing in Trade Republic'}</p>` : ''}
+      <dl>
         <dt>Targets</dt><dd>${escapeHTML(setup.target)}</dd>
         <dt>Risk and invalidation</dt><dd>${escapeHTML(setup.risk)}</dd>
         ${setup.avoid ? `<dt>When to pass</dt><dd>${escapeHTML(setup.avoid)}</dd>` : ''}
       </dl>
       ${outlookMarkup(setup.outlook)}
-      <dl>
+      ${shares ? '' : productMarkup(product, type, edition.setups.indexOf(setup))}
+      <details class="secondary"><summary>Research and confidence</summary><dl>
         <dt>Why it matters</dt><dd>${escapeHTML(setup.why)}</dd>
-        ${confidence && setup.confidenceBasis ? `<dt>Confidence</dt><dd>Subjective view of stock direction. ${escapeHTML(setup.confidenceBasis)}</dd>` : ''}
+        ${lean ? `<dt>Directional confidence · ${setup.confidence}%</dt><dd>This score describes conviction in the stock direction. Warrant profit depends on its price and costs. ${escapeHTML(setup.confidenceBasis)}</dd>` : ''}
         ${setup.reference ? `<dt>Last regular close</dt><dd>${escapeHTML(setup.reference.label)} · ${external(setup.reference.source, 'Price history')}</dd>` : ''}
         <dt>Reassess</dt><dd>${oldEdition() ? 'This research is older than its intended session.' : escapeHTML(setup.reassess || 'Check the next regular session and fresh price action.')}</dd>
-      </dl>
+      </dl>${external(setup.source, 'Research source')}</details>
       ${shares ? '<p class="note">Share price and executable entry have not been verified.</p>' : ''}
-      ${!shares && !product ? productMarkup(null, type, edition.setups.indexOf(setup)) : ''}
-      <div class="chips">${ticker ? `<a class="external" href="${marketRoute(ticker)}">View chart</a><button type="button" data-watch-idea="${ticker}">Watch</button>` : ''}
-      ${external(setup.source, 'Research source')}</div>
+      ${ticker ? `<div class="chips"><a class="external" href="${marketRoute(ticker)}">View chart</a><button type="button" data-watch-idea="${ticker}">Watch</button></div>` : ''}
       <p class="note" role="status"></p></div></details>`;
   }).join('') || '<p class="empty">No published opportunities for this strategy.</p>';
 }
 
 function renderEdition() {
+  editionDay = todayISO();
   if (!edition) {
     $('briefing').innerHTML = '<p>Published research is unavailable.</p>';
     $('next-event').innerHTML = '<p class="empty">No event data available.</p>';
@@ -555,17 +689,22 @@ function renderEdition() {
       <div class="chips">${sources.map(item => external(item.url, item.name)).join('')}</div></details>`;
   renderIdeas();
   renderFollowed();
-  const events = upcomingEvents();
-  $('next-event').innerHTML = events.length ? eventCard(events[0]) : '<p class="empty">No upcoming event in this edition.</p>';
-  $('calendar-note').textContent = 'Published ' + editionDate(edition.date) + ' · Times in Munich';
-  $('calendar-events').innerHTML = events.map(eventCard).join('') || '<p class="empty">No upcoming event in this edition.</p>';
+  renderEvents();
   $('next-plan').innerHTML = edition.next?.length
     ? `<p class="note">Intended session · ${escapeHTML(edition.session)}</p><ol>${edition.next.map(item => `<li>${escapeHTML(item)}</li>`).join('')}</ol>`
     : '<p class="muted">No preparation notes in this edition.</p>';
 }
 
+function renderEvents() {
+  const events = upcomingEvents();
+  $('next-event').innerHTML = events.length ? eventCard(events[0]) : '<p class="empty">No upcoming event in this edition.</p>';
+  $('calendar-note').textContent = 'Published ' + editionDate(edition.date) + ' · Times in Munich';
+  $('calendar-events').innerHTML = events.map(eventCard).join('') || '<p class="empty">No upcoming event in this edition.</p>';
+}
+
 async function refreshEdition(refresh = false) {
   const button = $('refresh-brief');
+  if (button.disabled) return;
   button.disabled = true;
   try {
     const controller = new AbortController();
@@ -584,10 +723,16 @@ async function refreshEdition(refresh = false) {
     const changed = JSON.stringify(edition) !== JSON.stringify(data);
     $('brief-status').textContent = refresh ? (changed ? 'Updated briefing loaded.' : 'You already have the latest published briefing.') : '';
     edition = data;
-    if (changed || refresh) renderEdition();
+    if (changed || refresh || editionDay !== todayISO()) renderEdition();
+    else {
+      refreshIdeaDecisions();
+      renderEvents();
+    }
+    return true;
   } catch {
     $('brief-status').textContent = edition ? 'Refresh failed. Showing the previous edition.' : '';
-    if (!edition) renderEdition();
+    if (!edition || editionDay !== todayISO()) renderEdition();
+    return false;
   } finally { button.disabled = false; }
 }
 
@@ -989,7 +1134,7 @@ window.addEventListener('storage', event => {
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState !== 'visible') return;
   renderDate();
-  if (edition && (currentPage === 'calendar' || currentPage === 'today')) renderEdition();
+  if (currentPage === 'calendar' || currentPage === 'today') refreshEdition();
   refreshPulse();
 });
 

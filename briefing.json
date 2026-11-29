@@ -22,6 +22,14 @@
       "confidence": 57,
       "confidenceBasis": "Friday’s chip-led bounce and Tuesday’s investor event support a small bullish lean. The recent downgrade, a sharp prior selloff and tariff and oil risks keep confidence modest.",
       "status": "Watch",
+      "recheckAt": "2026-11-30T14:45:00Z",
+      "entryLevels": {
+        "trigger": 654.44,
+        "lastEntry": 660,
+        "invalidation": 640,
+        "currency": "USD",
+        "source": "https://finance.yahoo.com/quote/MU/history/"
+      },
       "reassess": "Monday after the first 15 minutes and Chicago PMI. Review again before Micron’s Tuesday 16:15 Munich investor appearance or Marvell’s results. Reassess by Wednesday’s close if entered Monday.",
       "reference": {
         "label": "USD 646.95 · Fri 27 Nov, 18:00 Munich · Friday high USD 654.44",
@@ -65,6 +73,14 @@
       "confidence": 52,
       "confidenceBasis": "The FDA delay is a bearish catalyst, but Vertex recovered roughly half of Friday’s intraday loss. The stock-specific news carries more weight here than tariffs or oil. A broad selloff alone is insufficient.",
       "status": "Watch",
+      "recheckAt": "2026-11-30T14:45:00Z",
+      "entryLevels": {
+        "trigger": 502.9,
+        "lastEntry": 500,
+        "invalidation": 516,
+        "currency": "USD",
+        "source": "https://chartexchange.com/symbol/nasdaq-vrtx/historical"
+      },
       "reassess": "Monday after the first 15 minutes. Reassess at Wednesday’s close if entered Monday, or sooner on company news or a failed break.",
       "reference": {
         "label": "USD 534.57 · Fri 27 Nov, 18:00 Munich · Friday low USD 502.90",
