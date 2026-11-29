@@ -13,13 +13,14 @@
 <body>
   <main>
     <section>
-      <div class="page-heading"><h1>TradePilot Push Test</h1><p class="muted">Send one test notification to this device.</p></div>
+      <div class="page-heading"><h1>TradePilot Push Test</h1><p class="muted">Check that a notification reaches your phone while it’s locked.</p></div>
       <section id="receipt" class="panel" hidden><h2>Test receipt</h2><p id="receipt-code"></p></section>
       <section class="panel">
         <p id="install" hidden>On iPhone, use Safari’s Share menu to add this page to your Home Screen. Open <strong>TradePilot Test</strong> from there.</p>
         <form id="test-form" hidden>
           <label>Test code<input name="code" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="128" required></label>
-          <button class="primary" type="submit">Send test notification</button>
+          <button class="primary" type="submit">Send in 15 seconds</button>
+          <button class="text-button" type="submit">Send now</button>
           <button class="text-button" id="disable" type="button">Disable test notifications</button>
         </form>
         <p id="status" class="note" role="status">Checking notification support…</p>

@@ -47,3 +47,28 @@ test('sends a single encrypted, identified test without market data or storage',
   transport.mock.mockImplementation(async () => new Response(null, { status: 410 }));
   assert.equal((await send()).status, 410);
 });
+
+test('acknowledges a lock-screen test promptly and sends once after the delay', async context => {
+  context.mock.timers.enable({ apis: ['setTimeout'] });
+  const transport = context.mock.method(globalThis, 'fetch', async () => new Response(null, { status: 201 }));
+  const background = [];
+  const queue = code => worker.fetch(new Request(origin + '/test-notification?mode=background', {
+    method: 'POST', headers: { origin, authorization: 'Bearer ' + code, 'content-type': 'application/json' },
+    body: JSON.stringify(device)
+  }), env, { waitUntil: work => background.push(work) });
+  assert.equal((await queue('wrong')).status, 401);
+  assert.equal(background.length, 0);
+  const response = await queue(env.PAIRING_CODE);
+  assert.equal(response.status, 202);
+  const receipt = await response.json();
+  assert.equal(receipt.scheduled, true);
+  assert.equal(receipt.accepted, undefined);
+  assert.equal(receipt.delaySeconds, 15);
+  assert.match(receipt.receipt, /^[a-f0-9]{8}$/);
+  assert.equal(background.length, 1);
+  context.mock.timers.tick(14999);
+  assert.equal(transport.mock.callCount(), 0);
+  context.mock.timers.tick(1);
+  await background[0];
+  assert.equal(transport.mock.callCount(), 1);
+});

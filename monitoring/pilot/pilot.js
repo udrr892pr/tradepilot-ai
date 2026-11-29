@@ -32,7 +32,7 @@ async function prepareDevice() {
     registration = await navigator.serviceWorker.register('./push-worker.js');
     disable.hidden = !await registration.pushManager.getSubscription();
     form.hidden = false;
-    status.textContent = 'Enter the test code, then allow notifications when prompted.';
+    status.textContent = 'Enter the test code. When the test is scheduled, lock your iPhone.';
   } catch {
     status.textContent = 'The pilot is unavailable. Check that the test link is still active.';
   }
@@ -41,16 +41,23 @@ async function prepareDevice() {
 form.addEventListener('submit', async event => {
   event.preventDefault();
   if (!registration || send.disabled) return;
-  send.disabled = true;
+  const buttons = form.querySelectorAll('button[type="submit"]');
+  buttons.forEach(button => { button.disabled = true; });
   try {
     if (await Notification.requestPermission() !== 'granted') {
       throw new Error('Allow notifications for TradePilot Test in your device settings.');
     }
     let subscription = await registration.pushManager.getSubscription();
+    const signedWith = subscription?.options?.applicationServerKey;
+    if (signedWith && (signedWith.byteLength !== key.length || new Uint8Array(signedWith).some((byte, index) => byte !== key[index]))) {
+      if (!await subscription.unsubscribe()) throw new Error('Disable test notifications on this page, then try again.');
+      subscription = null;
+    }
     subscription ??= await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
     disable.hidden = false;
     const code = form.elements.code.value.trim();
-    const response = await fetch('./test-notification', {
+    const background = event.submitter === send;
+    const response = await fetch('./test-notification' + (background ? '?mode=background' : ''), {
       method: 'POST',
       headers: { authorization: 'Bearer ' + code, 'content-type': 'application/json' },
       body: JSON.stringify(subscription),
@@ -58,13 +65,18 @@ form.addEventListener('submit', async event => {
       signal: AbortSignal.timeout(12000)
     });
     const result = await response.json();
-    if (!response.ok || !result.accepted) throw new Error(result.error || 'Could not send the test.');
+    if (!response.ok || !(background ? result.scheduled : result.accepted) || !/^[a-f0-9]{8}$/.test(result.receipt)) {
+      throw new Error(result.error || 'Could not send the test.');
+    }
     form.reset();
-    status.textContent = 'Test accepted by your push service. Tap the notification and check receipt ' + result.receipt.toUpperCase() + '.';
-    setTimeout(() => { send.disabled = false; }, 30000);
+    const receipt = result.receipt.toUpperCase();
+    status.textContent = background
+      ? 'Scheduled for ' + result.delaySeconds + ' seconds. Lock your phone now. Look for receipt ' + receipt + '.'
+      : 'Your push service accepted the test. Look for receipt ' + receipt + '.';
+    setTimeout(() => buttons.forEach(button => { button.disabled = false; }), 30000);
   } catch (error) {
     status.textContent = error.message || 'Could not send the test.';
-    send.disabled = false;
+    buttons.forEach(button => { button.disabled = false; });
   }
 });
 
