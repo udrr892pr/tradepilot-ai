@@ -1,37 +1,97 @@
 {
   "schema": 1,
-  "date": "2026-11-27",
+  "date": "2026-11-29",
   "session": "Monday, 30 November 2026",
-  "kind": "ChatGPT research snapshot",
-  "title": "Recovery watch: will the rebound hold?",
-  "summary": "Friday's shortened US session ended higher, led by recovering AI-related stocks. Trading volume was thin. On Monday, look for confirmation from normal-session volume and sector breadth rather than chasing Friday's rally. US labour data next week is an important risk to growth stocks, gold and yields.",
+  "kind": "Sunday pre-market preparation",
+  "title": "Monday pre-market plan",
+  "summary": "Check Asian chip stocks before Europe opens and US futures ahead of 15:30 Munich. Friday’s chip rebound followed a steep selloff. Monday’s opening volume and the reaction to US data matter more than the weekend headlines alone. Tuesday brings a Micron investor appearance and Marvell results.",
   "market": [],
   "setups": [
     {
       "name": "Micron Technology (MU)",
       "instrument": "CALL Optionsschein candidate",
       "quality": "Promising conditional watch",
-      "horizon": "1–3 trading days",
-      "why": "Reuters reported a rebound in Micron and other chipmakers on Friday. A continuation trade is plausible if the sector confirms the recovery.",
-      "trigger": "Confirm Monday's opening range, then watch a sustained break above Friday's verified regular-session high with stronger volume.",
-      "target": "Use 1R and 2R underlying-price objectives from a verified entry and invalidation. No EUR warrant return or numeric limit verified.",
-      "risk": "A failed breakout, weak sector breadth or renewed AI selling. Invalidate if the breakout base fails.",
-      "source": "https://www.kitco.com/news/off-the-wire/2026-11-27/wall-street-ends-higher-battered-ai-stocks-gain-volatile-week",
-      "shortReason": "Chip stocks rebounded on Friday. Watch for confirmation on stronger volume.",
-      "avoid": "If the stock gaps above the opening range and holds far beyond the verified breakout level, wait for a controlled pullback or a new base."
+      "horizon": "Up to 3 sessions",
+      "why": "Micron rallied 7.60% on Friday alongside other chipmakers after a steep selloff. Its Tuesday investor appearance and Marvell’s results could move chip sentiment again.",
+      "trigger": "After 15:45 Munich, wait for a 15-minute close above $654.44 and a retest that holds, with other chip stocks firm. Underlying entry zone $654.44–$660.",
+      "target": "Underlying checkpoints around $685 and $705. Reassess if the first checkpoint is reached quickly.",
+      "risk": "Invalidate below $640 or if the chip rally unwinds. Higher oil and yields or fresh trade restrictions could reverse the move.",
+      "source": "https://www.reuters.com/business/wall-st-futures-surge-investors-return-holiday-2026-11-27/",
+      "shortReason": "First watch. Friday’s rebound needs a break above $654.44.",
+      "avoid": "Pass above $660 until a new base forms. Pass if a fresh Trade Republic quote is missing or the spread and fees make the setup unattractive.",
+      "confidence": 57,
+      "confidenceBasis": "Friday’s chip-led bounce and Tuesday’s investor event support a small bullish lean. The recent downgrade, a sharp prior selloff and tariff and oil risks keep confidence modest.",
+      "status": "Watch",
+      "reassess": "Monday after the first 15 minutes and Chicago PMI. Review again before Micron’s Tuesday 16:15 Munich investor appearance or Marvell’s results. Reassess by Wednesday’s close if entered Monday.",
+      "reference": {
+        "label": "USD 646.95 · Fri 27 Nov, 18:00 Munich · Friday high USD 654.44",
+        "source": "https://finance.yahoo.com/quote/MU/history/"
+      },
+      "outlook": {
+        "days": 3,
+        "favorable": "+5% to +8% if chip strength broadens.",
+        "base": "+1% to +4% if the breakout holds but follow-through is limited.",
+        "adverse": "−3% to −6% if the rally fails. Review at the invalidation level first."
+      },
+      "product": {
+        "family": "Optionsschein",
+        "underlying": "MU",
+        "type": "CALL",
+        "issuer": "Vontobel",
+        "isin": "DE000BE28R77",
+        "wkn": "BE28R7",
+        "strike": 650,
+        "ratio": 0.01,
+        "currency": "USD",
+        "settlement": "EUR",
+        "lastTradingDate": "2027-06-17",
+        "expiresAt": "2027-06-17T00:00:00Z",
+        "checkedAt": "2026-11-29T16:42:00Z",
+        "issuerSource": "https://markets.vontobel.com/de-de/produkte/hebel/optionsscheine/DE000BE28R77"
+      }
     },
     {
       "name": "Vertex Pharmaceuticals (VRTX)",
       "instrument": "PUT Optionsschein candidate",
       "quality": "Developing event watch",
-      "horizon": "1–3 trading days",
-      "why": "Vertex disclosed an extension of the FDA decision timeline for povetacicept. Check whether this changes near-term sentiment.",
-      "trigger": "Only if fresh price action shows relative weakness and a confirmed break of verified support; the news alone is insufficient.",
-      "target": "1R and 2R underlying-price objectives after confirmation. No verified warrant quote.",
-      "risk": "Delay may already be priced in; a recovery above the breakdown base or positive regulatory news would invalidate the idea.",
+      "horizon": "Up to 3 sessions",
+      "why": "Vertex says the FDA pushed back its target decision for povetacicept to no later than 28 February 2027. Friday’s 5.24% loss featured a strong rebound off the low, so the delay alone is a poor reason to enter.",
+      "trigger": "After 15:45 Munich, require a 15-minute close below Friday’s $502.90 low and a failed retest, with Vertex underperforming biotech peers. Underlying entry zone $500–$502.90.",
+      "target": "Underlying checkpoints around $482 and $465 if selling persists.",
+      "risk": "Invalidate if Vertex regains $516 after entry or if credible new regulatory news removes the catalyst. An upside gap can jump a stop.",
       "source": "https://investors.vrtx.com/news-releases/news-release-details/vertex-announces-extension-pdufa-target-action-date-three-months",
-      "shortReason": "A regulatory decision was delayed. Watch for a break of support.",
-      "avoid": "If the stock has already sold off sharply on this catalyst, wait for a new breakdown from consolidation. A rebound through the breakdown level weakens the bearish idea."
+      "shortReason": "Lower priority. The FDA delay hit Friday, and the stock bounced off its low.",
+      "avoid": "Pass if it holds above $502.90 or is already below $500 before any confirmed retest. Pass if the warrant is unavailable or quotes are thin or wide.",
+      "confidence": 52,
+      "confidenceBasis": "The FDA delay is a bearish catalyst, but Vertex recovered roughly half of Friday’s intraday loss. The stock-specific news carries more weight here than tariffs or oil. A broad selloff alone is insufficient.",
+      "status": "Watch",
+      "reassess": "Monday after the first 15 minutes. Reassess at Wednesday’s close if entered Monday, or sooner on company news or a failed break.",
+      "reference": {
+        "label": "USD 534.57 · Fri 27 Nov, 18:00 Munich · Friday low USD 502.90",
+        "source": "https://chartexchange.com/symbol/nasdaq-vrtx/historical"
+      },
+      "outlook": {
+        "days": 3,
+        "favorable": "−4% to −8% if the new selloff continues.",
+        "base": "−1% to −3% if selling resumes but slows.",
+        "adverse": "+3% to +6% on a reversal. Review at the invalidation level first."
+      },
+      "product": {
+        "family": "Optionsschein",
+        "underlying": "VRTX",
+        "type": "PUT",
+        "issuer": "Vontobel",
+        "isin": "DE000BE1JAC7",
+        "wkn": "BE1JAC",
+        "strike": 550,
+        "ratio": 0.1,
+        "currency": "USD",
+        "settlement": "EUR",
+        "lastTradingDate": "2027-09-17",
+        "expiresAt": "2027-09-17T00:00:00Z",
+        "checkedAt": "2026-11-29T16:42:00Z",
+        "issuerSource": "https://markets.vontobel.com/de-de/produkte/hebel/optionsscheine/DE000BE1JAC7"
+      }
     },
     {
       "name": "Newmont (NEM)",
@@ -48,11 +108,29 @@
   ],
   "events": [
     {
+      "name": "Chicago business survey (PMI)",
+      "startsAt": "2026-11-30T14:45:00Z",
+      "impact": "The release lands 15 minutes after the US open. Look at yields and Nasdaq after the initial reaction before judging the chip breakout.",
+      "source": "https://www.kiplinger.com/investing/economy/this-weeks-economic-calendar"
+    },
+    {
+      "name": "Dallas Fed manufacturing survey",
+      "startsAt": "2026-11-30T15:30:00Z",
+      "impact": "A surprise in activity or prices could move Treasury yields and change the tone for growth stocks.",
+      "source": "https://www.dallasfed.org/research/surveys/tmos/"
+    },
+    {
       "time": "Tue 1 Dec · 16:00 Munich",
       "name": "US JOLTS job openings",
       "impact": "Stronger data could lift rate expectations; weaker data could ease yields but raise growth concerns. Watch USD, gold and technology.",
       "source": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
       "startsAt": "2026-12-01T15:00:00Z"
+    },
+    {
+      "name": "Micron investor conference",
+      "startsAt": "2026-12-01T15:15:00Z",
+      "impact": "Updates on memory demand or supply can move Micron. Reassess a short-term position before the event.",
+      "source": "https://investors.micron.com/news/press-release/2026/Micron-Announces-Participation-in-Investor-Events/default.aspx"
     },
     {
       "time": "Fri 4 Dec · 14:30 Munich",
@@ -63,27 +141,38 @@
     }
   ],
   "next": [
-    "Before Europe opens: review Asian markets, weekend announcements, futures and yields.",
-    "09:00 Munich: check European opening ranges and sector breadth. No fresh European ranking is verified in this edition.",
-    "15:15 Munich: refresh US pre-market quotes and check for new catalysts.",
-    "15:30–15:45 Munich: compare opening volume and support/resistance for MU, VRTX and NEM. Verify any exact product and executable bid/ask in Trade Republic."
+    "Before Europe opens: check Asian chips, oil and fresh trade or Gulf shipping headlines.",
+    "15:15 Munich Monday: check fresh US pre-market quotes, futures and company releases. Copy each candidate ISIN into Trade Republic to confirm the listing.",
+    "15:45 Munich or later: check the opening reaction and each stock’s entry condition. Compare the fresh warrant bid and ask before deciding.",
+    "Tuesday: JOLTS at 16:00 and Micron at 16:15 Munich. Reassess chip exposure ahead of Marvell’s results after the US close."
   ],
   "sources": [
     {
-      "name": "Reuters via Kitco · Friday session",
-      "url": "https://www.kitco.com/news/off-the-wire/2026-11-27/wall-street-ends-higher-battered-ai-stocks-gain-volatile-week"
+      "name": "Friday market recap · Reuters",
+      "url": "https://www.reuters.com/business/wall-st-futures-surge-investors-return-holiday-2026-11-27/"
     },
     {
-      "name": "Vertex investor relations",
-      "url": "https://investors.vrtx.com/news-releases/news-release-details/vertex-announces-extension-pdufa-target-action-date-three-months"
+      "name": "Oil and shipping · OPEC+",
+      "url": "https://www.opec.org/pr-detail/623-29-november-2026.html"
     },
     {
-      "name": "BLS calendar",
-      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+      "name": "Tariff proposals · USTR",
+      "url": "https://www.ustr.gov/about/policy-offices/press-office/press-releases/2026/november/ustr-makes-determinations-and-proposes-actions-14-section-301-investigations-relating-structural"
+    },
+    {
+      "name": "Micron downgrade · MarketWatch",
+      "url": "https://www.marketwatch.com/story/microns-stock-falls-as-an-analyst-warns-about-a-future-supply-glut-f7fbeefb"
+    },
+    {
+      "name": "Marvell earnings · Investor relations",
+      "url": "https://investor.marvell.com/news-events/ir-calendar"
     }
   ],
-  "caveat": "Published research snapshot, not a live recommendation. No verified exact ISIN, executable quote, Trade Republic availability or numeric entry. 1R means distance from a confirmed entry to invalidation. Stop execution is not guaranteed.",
+  "caveat": "Sunday preparation. Both issuer ISINs are confirmed. Trade Republic availability and fresh EUR quotes are unconfirmed. Directional confidence and stock ranges are editorial estimates.",
   "sessionDate": "2026-11-30",
-  "observation": "Reuters reported a rebound in US equities, led by recovering AI-related stocks, during Friday’s shortened session.",
-  "implication": "Watch whether chips can hold Friday’s rebound when regular trading resumes."
+  "observation": "Micron closed up 7.60% in Friday’s shortened US session. Vertex fell 5.24% after an FDA review delay and finished near its session high.",
+  "implication": "Micron CALL first. Vertex PUT only if selling resumes. Check US pre-market at 15:15 Munich.",
+  "geopolitics": "On Sunday, seven OPEC+ members highlighted disrupted energy flows and high shipping costs. A fresh Gulf shipping disruption could lift oil and yields, weakening the case for a chip rebound. The US trade representative proposed new duties on several trading partners, including Taiwan and South Korea. Watch new policy headlines and the reaction in Asian chip stocks.",
+  "updateNote": "Sunday research · Live broker quotes and push alerts unavailable.",
+  "validThrough": "2026-11-30"
 }

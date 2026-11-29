@@ -434,7 +434,7 @@ function eventTime(event) {
 function eventCard(event) {
   return `<details class="idea"><summary><strong>${escapeHTML(event.name)}</strong>
     <small class="idea-meta">${escapeHTML(eventTime(event))}</small></summary>
-    <div class="idea-details"><p>${escapeHTML(event.impact)}</p>${external(event.source, 'Official calendar')}</div></details>`;
+    <div class="idea-details"><p>${escapeHTML(event.impact)}</p>${external(event.source, 'Release details')}</div></details>`;
 }
 
 function stampText(time) {
@@ -447,13 +447,14 @@ function productMarkup(product, type, index) {
   const active = Date.parse(product.expiresAt) > Date.now();
   const market = active && brokerVerified(product);
   const model = active && scenarioModel(product);
-  return `<section class="setup-product"><h3>${type} Optionsschein · ${escapeHTML(product.issuer)}</h3>
+  return `<section class="setup-product setup-isin"><h3>${type} Optionsschein · ${escapeHTML(product.issuer)}</h3>
     <div class="chips"><strong>ISIN ${product.isin}</strong><button type="button" data-copy-isin="${product.isin}">Copy ISIN</button></div>
-    <p class="note">${active ? (market ? 'Trade Republic listing checked' : 'Check availability in Trade Republic') : 'Product expired'}
-      · Strike ${escapeHTML(priceText('', product.strike, product.currency))}
-      · Ratio ${product.ratio} · Expires ${stampText(Date.parse(product.expiresAt))}</p>
-    <p class="note">Product checked ${stampText(Date.parse(product.checkedAt))}</p>
-    <div class="chips">${external(product.issuerSource, 'Issuer terms')}${market ? external(product.broker.source, 'Listing evidence') : ''}</div>
+    <p class="note">${active ? (market ? 'Trade Republic listing checked' : 'Search in Trade Republic to confirm availability') : 'Product expired'}${model ? '' : '. EUR quote and warrant return unconfirmed.'}</p>
+    <details class="secondary"><summary>Product terms and risks</summary>
+      <p class="note">${product.wkn ? 'WKN ' + escapeHTML(product.wkn) + ' · ' : ''}Strike ${escapeHTML(priceText('', product.strike, product.currency))}
+        · Ratio ${product.ratio} · ${product.lastTradingDate ? 'Last trading day ' + editionDate(product.lastTradingDate) : 'Expires ' + date(Date.parse(product.expiresAt), munich, { year: 'numeric' })}</p>
+      <p class="note">Issuer terms checked ${stampText(Date.parse(product.checkedAt))}. Check bid, ask and spread before setting a limit. Volatility, time decay and FX affect the warrant. The full stake can be lost.</p>
+      <div class="chips">${external(product.issuerSource, 'Issuer terms')}${market ? external(product.broker.source, 'Listing evidence') : ''}</div></details>
     ${model ? `<p class="note">Warrant bid ${money(model.bid)} / ask ${money(model.ask)} · ${stampText(model.quoteTime)}</p>
       <p class="note">Underlying ${escapeHTML(priceText('', model.spot, product.currency))} · ${stampText(model.spotTime)}</p>
       <div class="chips">${external(product.quote.warrantSource, 'Warrant quote')}${external(product.quote.underlyingSource, 'Stock quote')}</div>
@@ -464,7 +465,21 @@ function productMarkup(product, type, index) {
           <button class="primary">Estimate</button>
           <output aria-live="polite"></output>
         </form>
-      </details>` : '<p class="note">Projections need fresh stock and warrant quotes and supported product terms.</p>'}</section>`;
+      </details>` : ''}</section>`;
+}
+
+function directionalConfidence(setup) {
+  return Number.isInteger(setup.confidence) && setup.confidence >= 1 && setup.confidence <= 100
+    ? `${setup.confidence}% directional confidence` : '';
+}
+
+function outlookMarkup(outlook) {
+  if (!outlook || ![3, 5, 7, 14].includes(outlook.days)) return '';
+  return `<section class="setup-product"><h3>${outlook.days}-session stock projection</h3>
+    <p class="note">Estimated stock moves from a confirmed entry. Subjective ranges, separate from warrant returns.</p>
+    <dl><dt>Favorable</dt><dd>${escapeHTML(outlook.favorable)}</dd>
+      <dt>Base case</dt><dd>${escapeHTML(outlook.base)}</dd>
+      <dt>Adverse</dt><dd>${escapeHTML(outlook.adverse)}</dd></dl></section>`;
 }
 
 function setupTiming(setup, ticker, type) {
@@ -487,24 +502,32 @@ function renderIdeas() {
     const shares = type === 'Shares';
     const quality = /promising/i.test(setup.quality) ? 'Promising' : 'Conditional';
     const timing = setupTiming(setup, ticker, type);
-    const status = oldEdition() ? 'Review needed' : 'Developing';
+    const status = oldEdition() ? 'Review needed' : setup.status === 'Watch' ? 'Watch' : 'Developing';
+    const confidence = directionalConfidence(setup);
     const product = shares ? null : verifiedWarrant(setup.product, type, ticker);
     const label = shares ? 'Shares · Long' : (product && Date.parse(product.expiresAt) > Date.now()
       ? type + ' Optionsschein' : 'Stock setup · ' + (type === 'CALL' ? 'Bullish' : 'Bearish'));
     return `<details class="idea"><summary><span><strong>${escapeHTML(name)}</strong><span class="ticker">${ticker}</span></span>
       <small class="idea-meta">${label}</small>
-      <small class="idea-meta">${timing || status + ' · ' + quality} · ${escapeHTML(setup.horizon)}</small>
+      <small class="idea-meta">${timing || status} · ${confidence || quality} · ${escapeHTML(setup.horizon)}</small>
       <span class="idea-reason">${escapeHTML(setup.shortReason || setup.why)}</span></summary>
-      <div class="idea-details"><dl>
-        <dt>Why it matters</dt><dd>${escapeHTML(setup.why)}</dd>
+      <div class="idea-details">
+      ${product ? productMarkup(product, type, edition.setups.indexOf(setup)) : ''}
+      <dl>
         <dt>Entry condition</dt><dd>${escapeHTML(setup.trigger)}</dd>
         <dt>Targets</dt><dd>${escapeHTML(setup.target)}</dd>
         <dt>Risk and invalidation</dt><dd>${escapeHTML(setup.risk)}</dd>
         ${setup.avoid ? `<dt>When to pass</dt><dd>${escapeHTML(setup.avoid)}</dd>` : ''}
-        <dt>Reassess</dt><dd>${oldEdition() ? 'This research is older than its intended session.' : 'Check the next regular session and fresh price action.'}</dd>
       </dl>
-      ${shares ? '<p class="note">Share price and executable entry have not been verified.</p>' :
-        productMarkup(product, type, edition.setups.indexOf(setup))}
+      ${outlookMarkup(setup.outlook)}
+      <dl>
+        <dt>Why it matters</dt><dd>${escapeHTML(setup.why)}</dd>
+        ${confidence && setup.confidenceBasis ? `<dt>Confidence</dt><dd>Subjective view of stock direction. ${escapeHTML(setup.confidenceBasis)}</dd>` : ''}
+        ${setup.reference ? `<dt>Last regular close</dt><dd>${escapeHTML(setup.reference.label)} · ${external(setup.reference.source, 'Price history')}</dd>` : ''}
+        <dt>Reassess</dt><dd>${oldEdition() ? 'This research is older than its intended session.' : escapeHTML(setup.reassess || 'Check the next regular session and fresh price action.')}</dd>
+      </dl>
+      ${shares ? '<p class="note">Share price and executable entry have not been verified.</p>' : ''}
+      ${!shares && !product ? productMarkup(null, type, edition.setups.indexOf(setup)) : ''}
       <div class="chips">${ticker ? `<a class="external" href="${marketRoute(ticker)}">View chart</a><button type="button" data-watch-idea="${ticker}">Watch</button>` : ''}
       ${external(setup.source, 'Research source')}</div>
       <p class="note" role="status"></p></div></details>`;
@@ -520,14 +543,16 @@ function renderEdition() {
     renderIdeas();
     return;
   }
-  const source = edition.sources?.[0];
+  const sources = edition.geopolitics ? edition.sources ?? [] : (edition.sources ?? []).slice(0, 1);
   const title = escapeHTML(edition.title);
   const info = escapeHTML(edition.implication || edition.summary);
   $('briefing').innerHTML = `<h3>${title}</h3><p class="brief-summary">${info}</p>
+    ${edition.updateNote ? `<p class="note session-update">${escapeHTML(edition.updateNote)}</p>` : ''}
     <details><summary class="expand brief-toggle"><span class="note">Published ${editionDate(edition.date)}${oldEdition() ? ' · Older edition' : ''}</span><span>Read briefing</span></summary>
       ${edition.observation ? `<p class="expanded-copy"><strong>Reported</strong> ${escapeHTML(edition.observation)}</p>` : ''}
       <p class="expanded-copy"><strong>Outlook</strong> ${escapeHTML(edition.summary)}</p>
-      ${source ? external(source.url, source.name) : ''}</details>`;
+      ${edition.geopolitics ? `<p class="expanded-copy"><strong>Geopolitics</strong> ${escapeHTML(edition.geopolitics)}</p>` : ''}
+      <div class="chips">${sources.map(item => external(item.url, item.name)).join('')}</div></details>`;
   renderIdeas();
   renderFollowed();
   const events = upcomingEvents();

@@ -187,6 +187,7 @@ dialog::backdrop { background: rgb(0 0 0 / .64); }
 @media (max-width: 759px) {
   .header-inner { min-height: 57px; }
   .today-grid { gap: 19px; }
+  .today-grid:has(.session-update) .pulse { order: 4; }
   #today { padding-top: 19px; }
   #today > .page-heading { gap: 6px; }
 }
@@ -202,6 +203,7 @@ dialog::backdrop { background: rgb(0 0 0 / .64); }
 .followed-item .external { min-height: 44px; }
 .setup-product { margin: 12px 0; padding-top: 9px; border-top: 1px solid var(--line); }
 .setup-product h3 { margin-bottom: 7px; }
+.setup-isin { margin-top: 0; padding-top: 0; border-top: 0; }
 .setup-product output { display: block; margin-top: 7px; }
 .scenarios { width: 100%; border-collapse: collapse; font-size: .84rem; font-variant-numeric: tabular-nums; }
 .scenarios th, .scenarios td { text-align: right; padding: 6px 4px; border-bottom: 1px solid var(--line); }
