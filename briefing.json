@@ -4,9 +4,16 @@
   "session": "Monday, 30 November 2026",
   "kind": "Sunday pre-market preparation",
   "title": "Monday pre-market plan",
-  "summary": "Check Asian chip stocks before Europe opens and US futures ahead of 15:30 Munich. Friday’s chip rebound followed a steep selloff. Monday’s opening volume and the reaction to US data matter more than the weekend headlines alone. Tuesday brings a Micron investor appearance and Marvell results.",
+  "summary": "At 07:45, check DAX futures, overnight news, oil and any defence-sector announcements. Trade Republic normally begins quoting warrants at 08:00. Destatis lists German retail sales and preliminary inflation for Monday. Reassess Rheinmetall after 09:15 when regular Xetra trading has had time to show direction. Ahead of the US open, recheck futures and whether Friday’s chip rebound is holding. Tuesday brings a Micron investor appearance and Marvell results.",
   "market": [],
   "checkpoints": [
+    {
+      "id": "germany-premarket-2026-11-30",
+      "name": "Germany pre-market check",
+      "startsAt": "2026-11-30T06:45:00Z",
+      "impact": "Review Rheinmetall in TradePilot. Check DAX futures and overnight defence news. Trade Republic normally starts quoting warrants at 08:00 Munich. Reassess the opening move after 09:15.",
+      "reminderMinutes": 0
+    },
     {
       "id": "us-premarket-2026-11-30",
       "name": "US pre-market check",
@@ -16,6 +23,57 @@
     }
   ],
   "setups": [
+    {
+      "name": "Rheinmetall (RHM)",
+      "instrument": "CALL Optionsschein candidate",
+      "quality": "Conditional watch",
+      "status": "Watch",
+      "horizon": "Up to 3 sessions",
+      "recheckAt": "2026-11-30T08:15:00Z",
+      "why": "Rheinmetall announced a €738 million Romanian order under an existing contract on Friday. Shares rose 3.32%, but the company also cut its 2030 targets. A continuation is plausible only if the stock can regain and hold Friday’s high.",
+      "shortReason": "A fresh Romanian order helps sentiment, and Friday’s rally leaves limited room to chase.",
+      "trigger": "After 09:15 Munich, require a 15-minute close above €814 on Xetra and a pullback that holds that level. The stock entry zone is €814–€820. Check a fresh broker quote and spread before deciding.",
+      "target": "Stock checkpoints around €845 and €858 if the breakout holds.",
+      "risk": "A fall below €803 after entry invalidates this plan. A new procurement setback or de-escalation headline could reverse the defence-sector move.",
+      "avoid": "Pass above €820 until a new base forms. Pass if the stock stays below €814, falls back through that level on the retest or the broker spread makes the warrant unattractive.",
+      "confidence": 55,
+      "confidenceBasis": "Friday’s stock gain and the confirmed order support a slight bullish lean. The stock already reacted, the company lowered its 2030 targets, and weekend defence headlines can reverse momentum.",
+      "entryLevels": {
+        "trigger": 814,
+        "lastEntry": 820,
+        "invalidation": 803,
+        "currency": "EUR",
+        "source": "https://www.finanzen.net/historische-kurse/rheinmetall?exchange=XETRA"
+      },
+      "reference": {
+        "label": "€791.10 Xetra close · Fri 27 Nov · Friday high €814.00",
+        "source": "https://www.finanzen.net/historische-kurse/rheinmetall?exchange=XETRA"
+      },
+      "source": "https://www.rheinmetall.com/en/media/news-watch/news/2026/11/2026-11-27-rheinmetall-receives-major-contract-for-the-lynx-in-romania",
+      "outlook": {
+        "days": 3,
+        "favorable": "+3% to +6% if the breakout holds and defence stocks participate.",
+        "base": "+1% to +3% if buying continues slowly.",
+        "adverse": "−2% to −4% on a failed breakout. Reassess at €803 first."
+      },
+      "reassess": "Check overnight news at 07:45 Munich and warrant quotes after 08:00. Reassess price after 09:15 and review any position entered Monday by Wednesday’s close.",
+      "product": {
+        "family": "Optionsschein",
+        "underlying": "RHM",
+        "type": "CALL",
+        "issuer": "Vontobel",
+        "isin": "DE000BE28859",
+        "wkn": "BE2885",
+        "strike": 800,
+        "ratio": 0.1,
+        "currency": "EUR",
+        "settlement": "EUR",
+        "lastTradingDate": "2027-09-17",
+        "expiresAt": "2027-09-17T00:00:00Z",
+        "checkedAt": "2026-11-29T19:44:44Z",
+        "issuerSource": "https://markets.vontobel.com/de-de/produkte/hebel/optionsscheine/DE000BE28859"
+      }
+    },
     {
       "name": "Micron Technology (MU)",
       "instrument": "CALL Optionsschein candidate",
@@ -168,12 +226,37 @@
     }
   ],
   "next": [
+    "07:45 Munich Monday: open the Germany plan. Check DAX futures and weekend policy headlines. Recheck the Rheinmetall stock setup after 09:15.",
     "Before Europe opens: check Asian chips, oil and fresh trade or Gulf shipping headlines.",
     "15:15 Munich Monday: check fresh US pre-market quotes, futures and company releases. Copy each candidate ISIN into Trade Republic to confirm the listing.",
     "15:45 Munich or later: check the opening reaction and each stock’s entry condition. Compare the fresh warrant bid and ask before deciding.",
     "Tuesday: JOLTS at 16:00 and Micron at 16:15 Munich. Reassess chip exposure ahead of Marvell’s results after the US close."
   ],
   "sources": [
+    {
+      "name": "Rheinmetall · Romanian order",
+      "url": "https://www.rheinmetall.com/en/media/news-watch/news/2026/11/2026-11-27-rheinmetall-receives-major-contract-for-the-lynx-in-romania"
+    },
+    {
+      "name": "Rheinmetall targets · Reuters",
+      "url": "https://www.reuters.com/business/aerospace-defense/germanys-rheinmetall-trims-2030-ambitions-after-project-setbacks-2026-11-27/"
+    },
+    {
+      "name": "Ukraine and Russia · AP",
+      "url": "https://apnews.com/article/7402f1781700ef73454a2042c18c89ea"
+    },
+    {
+      "name": "German releases · Destatis",
+      "url": "https://www.destatis.de/DE/Home/_inhalt.html"
+    },
+    {
+      "name": "Warrant hours · Trade Republic",
+      "url": "https://support.traderepublic.com/de-de/756-Warum-aktualisieren-sich-meine-Kurse-nicht"
+    },
+    {
+      "name": "Xetra · Retail trading hours",
+      "url": "https://www.xetra.com/resource/blob/4479062/c77ca2ae9614050506f995daa69a9774/data/xetra-retail-services-extension.pdf"
+    },
     {
       "name": "Friday market recap · Reuters",
       "url": "https://www.reuters.com/business/wall-st-futures-surge-investors-return-holiday-2026-11-27/"
@@ -195,11 +278,11 @@
       "url": "https://investor.marvell.com/news-events/ir-calendar"
     }
   ],
-  "caveat": "Sunday preparation. Both issuer ISINs are confirmed. Trade Republic availability and fresh EUR quotes are unconfirmed. Directional confidence and stock ranges are editorial estimates.",
+  "caveat": "Sunday preparation. The issuer ISINs are confirmed. Trade Republic availability and fresh EUR quotes are unconfirmed. Directional confidence and stock ranges are editorial estimates.",
   "sessionDate": "2026-11-30",
-  "observation": "Micron closed up 7.60% in Friday’s shortened US session. Vertex fell 5.24% after an FDA review delay and finished near its session high.",
-  "implication": "Micron CALL first. Vertex PUT only if selling resumes. Check US pre-market at 15:15 Munich.",
-  "geopolitics": "On Sunday, seven OPEC+ members highlighted disrupted energy flows and high shipping costs. A fresh Gulf shipping disruption could lift oil and yields, weakening the case for a chip rebound. The US trade representative proposed new duties on several trading partners, including Taiwan and South Korea. Watch new policy headlines and the reaction in Asian chip stocks.",
+  "observation": "Rheinmetall gained 3.32% on Friday and closed at €791.10 on Xetra. Micron gained 7.60% in the shortened US session. Vertex fell 5.24% after an FDA review delay and recovered part of its initial loss.",
+  "implication": "07:45 Germany · Rheinmetall on watch. 15:15 US · Micron first, Vertex only if selling resumes. All times Munich.",
+  "geopolitics": "AP reported more strikes in Ukraine and Russia over the weekend while US-mediated diplomacy remains in play. A credible de-escalation headline or fresh procurement setback could unwind defence-sector gains. OPEC+ members highlighted disrupted energy flows and shipping costs, and the US proposed tariffs on several partners. Check oil, yields and chip stocks for the market reaction.",
   "updateNote": "Sunday research · Check fresh prices in Trade Republic.",
   "validThrough": "2026-11-30"
 }

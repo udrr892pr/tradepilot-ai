@@ -1,10 +1,10 @@
 import {
   instruments, overview, parseSymbol, instrument, chartLink, connectEquities, equitiesConnected,
   getHistory, priceText, pointTime, rangePoints, snapshot
-} from './market-data.js';
+} from './market-data.js?v=20261129.5';
 import { records, watches, addWatch, removeWatch, updateRecords, purchaseFee, saleFee, profit, downloadBackup, readBackup, restoreBackup } from './records.js';
 import { verifiedWarrant, brokerVerified, scenarioModel, entryRead, validIsin } from './warrants.js';
-import { followSymbol, followedSymbols, summarizeClose, followChecks, saveFollowChecks } from './follow.js?v=20261129.2';
+import { followSymbol, followedSymbols, summarizeClose, followChecks, saveFollowChecks } from './follow.js?v=20261129.5';
 import { releaseFeed, latestReleases } from './news.js';
 
 const $ = id => document.getElementById(id);
@@ -590,7 +590,7 @@ function outlookMarkup(outlook) {
 }
 
 function setupTiming(setup, ticker, type) {
-  const history = prices.get(ticker);
+  const history = prices.get(parseSymbol(ticker));
   if (!history) return '';
   const { latest, stale } = snapshot(history);
   if (stale) return '';
@@ -753,7 +753,8 @@ document.querySelectorAll('[data-strategy]').forEach(button => {
 $('ideas').addEventListener('click', event => {
   const button = event.target.closest('[data-watch-idea]');
   if (!button) return;
-  const symbol = button.dataset.watchIdea;
+  const symbol = parseSymbol(button.dataset.watchIdea);
+  if (!symbol) return;
   watch(symbol, instrument(symbol).name, button.closest('.idea-details').querySelector('[role="status"]'));
 });
 

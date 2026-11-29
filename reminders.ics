@@ -86,6 +86,23 @@ DESCRIPTION:US employment report
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:9d757ea3f379b2ab9c8b3deb327f1640@udrr892pr.github.io
+DTSTAMP:20261129T000000Z
+DTSTART:20261130T064500Z
+SUMMARY:Germany pre-market check
+DESCRIPTION:Review Rheinmetall in TradePilot. Check DAX futures and overnig
+ ht defence news. Trade Republic normally starts quoting warrants at 08:00 
+ Munich. Reassess the opening move after 09:15.\nOpen TradePilot: https://u
+ drr892pr.github.io/tradepilot-ai/#calendar
+URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Germany pre-market check
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:fb1c238145309043bc4f690c2317d79b@udrr892pr.github.io
 DTSTAMP:20261129T000000Z
 DTSTART:20261130T141500Z
