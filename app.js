@@ -55,6 +55,7 @@ $('settings-button').innerHTML = icon('settings');
 
 let edition;
 let editionDay;
+let editionExpired;
 let strategy = 'trading';
 let portfolio = 'Trading';
 let currentPage = '';
@@ -509,7 +510,8 @@ function ideaInfo(setup) {
 }
 
 function oldEdition() {
-  return edition && (edition.validThrough || edition.sessionDate || edition.date) < todayISO();
+  return edition && ((edition.validThrough || edition.sessionDate || edition.date) < todayISO() ||
+    Date.parse(edition.validUntil) <= Date.now());
 }
 
 function upcomingEvents() {
@@ -623,17 +625,18 @@ function refreshIdeaDecisions() {
 function renderIdeas() {
   const ideas = $('ideas');
   const expanded = new Set([...ideas.querySelectorAll('[data-idea][open]')].map(card => card.dataset.idea));
+  const archived = oldEdition();
   const setups = (edition?.setups ?? []).filter(setup => {
     const { type } = ideaInfo(setup);
     return strategy === 'family' ? type === 'Shares' : type === 'CALL' || type === 'PUT';
   });
-  ideas.innerHTML = setups.map(setup => {
+  const cards = setups.map(setup => {
     const { ticker, name, type } = ideaInfo(setup);
     const shares = type === 'Shares';
     const key = `${ticker}-${type}`;
     const status = setupDecision(setup, ticker, type);
     const lean = directionalLean(setup, type);
-    const entry = !oldEdition() && entrySummary(setup, type);
+    const entry = !archived && entrySummary(setup, type);
     const product = shares ? null : verifiedWarrant(setup.product, type, ticker);
     const label = shares ? 'Shares · Long' : (product && Date.parse(product.expiresAt) > Date.now()
       ? type + ' Optionsschein' : 'Stock setup · ' + (type === 'CALL' ? 'Bullish' : 'Bearish'));
@@ -646,7 +649,7 @@ function renderIdeas() {
       <dl>
         <dt>Entry condition</dt><dd>${escapeHTML(setup.trigger)}</dd>
       </dl>
-      ${product && Date.parse(product.expiresAt) > Date.now() ? `<div class="chips idea-copy"><strong>ISIN ${product.isin}</strong><button type="button" data-copy-isin="${product.isin}">Copy ISIN</button></div>
+      ${product && Date.parse(product.expiresAt) > Date.now() ? `<div class="chips idea-copy"><strong>ISIN ${product.isin}</strong>${archived ? '' : `<button type="button" data-copy-isin="${product.isin}">Copy ISIN</button>`}</div>
         <p class="note idea-listing">${brokerVerified(product) ? 'Trade Republic listing checked' : 'Confirm the listing in Trade Republic'}</p>` : ''}
       <dl>
         <dt>Targets</dt><dd>${escapeHTML(setup.target)}</dd>
@@ -654,7 +657,7 @@ function renderIdeas() {
         ${setup.avoid ? `<dt>When to pass</dt><dd>${escapeHTML(setup.avoid)}</dd>` : ''}
       </dl>
       ${outlookMarkup(setup.outlook)}
-      ${shares ? '' : productMarkup(product, type, edition.setups.indexOf(setup))}
+      ${shares || archived ? '' : productMarkup(product, type, edition.setups.indexOf(setup))}
       <details class="secondary"><summary>Research and confidence</summary><dl>
         <dt>Why it matters</dt><dd>${escapeHTML(setup.why)}</dd>
         ${lean ? `<dt>Directional confidence · ${setup.confidence}%</dt><dd>This score describes conviction in the stock direction. Warrant profit depends on its price and costs. ${escapeHTML(setup.confidenceBasis)}</dd>` : ''}
@@ -664,11 +667,19 @@ function renderIdeas() {
       ${shares ? '<p class="note">Share price and executable entry have not been verified.</p>' : ''}
       ${ticker ? `<div class="chips"><a class="external" href="${marketRoute(ticker)}">View chart</a><button type="button" data-watch-idea="${ticker}">Watch</button></div>` : ''}
       <p class="note" role="status"></p></div></details>`;
-  }).join('') || '<p class="empty">No published opportunities for this strategy.</p>';
+  }).join('');
+  if (archived) {
+    ideas.innerHTML = '<p class="empty">No setups for the current session.</p>' + (cards ?
+      `<details class="secondary previous-setups"><summary>Previous setups</summary>${cards}</details>` : '');
+  } else {
+    const empty = strategy === 'trading' && edition?.decisionNote ? edition.decisionNote : 'No published opportunities for this strategy.';
+    ideas.innerHTML = cards || `<p class="empty">${escapeHTML(empty)}</p>`;
+  }
 }
 
 function renderEdition() {
   editionDay = todayISO();
+  editionExpired = Boolean(oldEdition());
   if (!edition) {
     $('briefing').innerHTML = '<p>Published research is unavailable.</p>';
     $('next-event').innerHTML = '<p class="empty">No event data available.</p>';
@@ -678,11 +689,18 @@ function renderEdition() {
     return;
   }
   const sources = edition.geopolitics ? edition.sources ?? [] : (edition.sources ?? []).slice(0, 1);
-  const title = escapeHTML(edition.title);
-  const info = escapeHTML(edition.implication || edition.summary);
-  $('briefing').innerHTML = `<h3>${title}</h3><p class="brief-summary">${info}</p>
-    ${edition.updateNote ? `<p class="note session-update">${escapeHTML(edition.updateNote)}</p>` : ''}
-    <details><summary class="expand brief-toggle"><span class="note">Published ${editionDate(edition.date)}${oldEdition() ? ' · Older edition' : ''}</span><span>Read briefing</span></summary>
+  const archived = oldEdition();
+  const checkedAt = Date.parse(edition.publishedAt);
+  const timing = Number.isFinite(checkedAt) ? stampText(checkedAt) : editionDate(edition.date);
+  const title = archived ? 'No current briefing yet' : escapeHTML(edition.title);
+  const info = archived ? 'The last published plan has ended. Wait for a new plan before using any of its setups.' :
+    escapeHTML(edition.implication || edition.summary);
+  $('briefing').innerHTML = `<h3>${title}</h3><p class="note brief-freshness">Last published ${escapeHTML(timing)}</p>
+    <p class="brief-summary">${info}</p>
+    ${!archived && edition.updateNote ? `<p class="note session-update">${escapeHTML(edition.updateNote)}</p>` : ''}
+    ${!archived && edition.review ? `<p class="brief-review"><strong>Since the last plan</strong> ${escapeHTML(edition.review)}</p>` : ''}
+    <details><summary class="expand brief-toggle">${archived ? 'Read previous briefing' : 'Read briefing'}</summary>
+      ${archived ? `<p class="expanded-copy"><strong>${escapeHTML(edition.title)}</strong></p>` : ''}
       ${edition.observation ? `<p class="expanded-copy"><strong>Reported</strong> ${escapeHTML(edition.observation)}</p>` : ''}
       <p class="expanded-copy"><strong>Outlook</strong> ${escapeHTML(edition.summary)}</p>
       ${edition.geopolitics ? `<p class="expanded-copy"><strong>Geopolitics</strong> ${escapeHTML(edition.geopolitics)}</p>` : ''}
@@ -726,7 +744,7 @@ async function refreshEdition(refresh = false) {
     const changed = JSON.stringify(edition) !== JSON.stringify(data);
     $('brief-status').textContent = refresh ? (changed ? 'Updated briefing loaded.' : 'You already have the latest published briefing.') : '';
     edition = data;
-    if (changed || refresh || editionDay !== todayISO()) renderEdition();
+    if (changed || refresh || editionDay !== todayISO() || editionExpired !== Boolean(oldEdition())) renderEdition();
     else {
       refreshIdeaDecisions();
       renderEvents();
@@ -734,7 +752,7 @@ async function refreshEdition(refresh = false) {
     return true;
   } catch {
     $('brief-status').textContent = edition ? 'Refresh failed. Showing the previous edition.' : '';
-    if (!edition || editionDay !== todayISO()) renderEdition();
+    if (!edition || editionDay !== todayISO() || editionExpired !== Boolean(oldEdition())) renderEdition();
     return false;
   } finally { button.disabled = false; }
 }

@@ -5,41 +5,24 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:TradePilot Reminders
 NAME:TradePilot Reminders
 BEGIN:VEVENT
-UID:5b8b8154b8ee60db0b5782ad16bb2793@udrr892pr.github.io
-DTSTAMP:20261129T000000Z
-DTSTART:20261130T144500Z
-SUMMARY:Chicago business survey (PMI)
-DESCRIPTION:The release lands 15 minutes after the US open. Recheck the US 
- setups after the initial reaction and look at yields and Nasdaq before jud
- ging the chip breakout.\nOpen TradePilot: https://udrr892pr.github.io/trad
- epilot-ai/#calendar
-URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:PT0M
-DESCRIPTION:Chicago business survey (PMI)
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:365785454d14e07d8861a13aa98dc7b6@udrr892pr.github.io
-DTSTAMP:20261129T000000Z
-DTSTART:20261130T153000Z
-SUMMARY:Dallas Fed manufacturing survey
-DESCRIPTION:A surprise in activity or prices could move Treasury yields and
-  change the tone for growth stocks.\nOpen TradePilot: https://udrr892pr.gi
- thub.io/tradepilot-ai/#calendar
+UID:44115a1d9bc05bb74042add39e55d21d@udrr892pr.github.io
+DTSTAMP:20261130T000000Z
+DTSTART:20261201T100000Z
+SUMMARY:Euro-area inflation flash estimate
+DESCRIPTION:Compare the flash estimate with consensus and check the respons
+ e in EUR/USD and German yields before reassessing rate-sensitive shares.\n
+ Open TradePilot: https://udrr892pr.github.io/tradepilot-ai/#calendar
 URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Dallas Fed manufacturing survey
+DESCRIPTION:Euro-area inflation flash estimate
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e9804cf52846ec98d39884a57985256b@udrr892pr.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART:20261201T150000Z
 SUMMARY:US JOLTS job openings
 DESCRIPTION:Stronger data could lift rate expectations\; weaker data could 
@@ -55,7 +38,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:f69a530e4aa05f556e870656741f1fc3@udrr892pr.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART:20261201T151500Z
 SUMMARY:Micron investor conference
 DESCRIPTION:Updates on memory demand or supply can move Micron. Reassess a 
@@ -71,7 +54,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:63b0bd341f895472e37d8e96ae589e6f@udrr892pr.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART:20261204T133000Z
 SUMMARY:US employment report
 DESCRIPTION:Compare payrolls\, wages and unemployment with consensus. Watch
@@ -86,14 +69,13 @@ DESCRIPTION:US employment report
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:9d757ea3f379b2ab9c8b3deb327f1640@udrr892pr.github.io
-DTSTAMP:20261129T000000Z
-DTSTART:20261130T064500Z
+UID:cfa4d479cdb7702f9e651523554b3a0e@udrr892pr.github.io
+DTSTAMP:20261130T000000Z
+DTSTART:20261201T064500Z
 SUMMARY:Germany pre-market check
-DESCRIPTION:Review Rheinmetall in TradePilot. Check DAX futures and overnig
- ht defence news. Trade Republic normally starts quoting warrants at 08:00 
- Munich. Reassess the opening move after 09:15.\nOpen TradePilot: https://u
- drr892pr.github.io/tradepilot-ai/#calendar
+DESCRIPTION:Read the Tuesday note. Check overnight news\, DAX futures and w
+ hether defence shares stabilise. The Monday Rheinmetall plan has ended.\nO
+ pen TradePilot: https://udrr892pr.github.io/tradepilot-ai/#calendar
 URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -103,13 +85,13 @@ DESCRIPTION:Germany pre-market check
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:fb1c238145309043bc4f690c2317d79b@udrr892pr.github.io
-DTSTAMP:20261129T000000Z
-DTSTART:20261130T141500Z
+UID:fcdc167350426de2388f5b74e0a534f4@udrr892pr.github.io
+DTSTAMP:20261130T000000Z
+DTSTART:20261201T141500Z
 SUMMARY:US pre-market check
-DESCRIPTION:Open TradePilot to review Micron and Vertex. Check fresh stock 
- prices and look up any warrant you want to follow in Trade Republic.\nOpen
-  TradePilot: https://udrr892pr.github.io/tradepilot-ai/#calendar
+DESCRIPTION:Check fresh chip prices and prepare for US JOLTS at 16:00 Munic
+ h and the Micron investor appearance at 16:15.\nOpen TradePilot: https://u
+ drr892pr.github.io/tradepilot-ai/#calendar
 URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
 TRANSP:TRANSPARENT
 BEGIN:VALARM

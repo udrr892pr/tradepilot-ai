@@ -1,208 +1,35 @@
 {
   "schema": 1,
-  "date": "2026-11-29",
-  "session": "Monday, 30 November 2026",
-  "kind": "Sunday pre-market preparation",
-  "title": "Monday pre-market plan",
-  "summary": "At 07:45, check DAX futures, overnight news, oil and any defence-sector announcements. Trade Republic normally begins quoting warrants at 08:00. Destatis lists German retail sales and preliminary inflation for Monday. Reassess Rheinmetall after 09:15 when regular Xetra trading has had time to show direction. Ahead of the US open, recheck futures and whether Friday’s chip rebound is holding. Tuesday brings a Micron investor appearance and Marvell results.",
+  "date": "2026-11-30",
+  "session": "Tuesday, 1 December 2026",
+  "kind": "Evening preparation for Tuesday",
+  "title": "Tuesday pre-market plan",
+  "summary": "At 07:45 Munich, compare the live DAX futures and defence sector with Monday’s close. Wait for a new structure before revisiting Rheinmetall. At 11:00, check euro-area inflation and how yields and EUR/USD react. Avoid using Monday’s Micron limit after the move. Reassess chips before the 16:00 JOLTS release and Micron’s 16:15 investor appearance.",
   "market": [],
   "checkpoints": [
     {
-      "id": "germany-premarket-2026-11-30",
+      "id": "germany-premarket-2026-12-01",
       "name": "Germany pre-market check",
-      "startsAt": "2026-11-30T06:45:00Z",
-      "impact": "Review Rheinmetall in TradePilot. Check DAX futures and overnight defence news. Trade Republic normally starts quoting warrants at 08:00 Munich. Reassess the opening move after 09:15.",
+      "startsAt": "2026-12-01T06:45:00Z",
+      "impact": "Read the Tuesday note. Check overnight news, DAX futures and whether defence shares stabilise. The Monday Rheinmetall plan has ended.",
       "reminderMinutes": 0
     },
     {
-      "id": "us-premarket-2026-11-30",
+      "id": "us-premarket-2026-12-01",
       "name": "US pre-market check",
-      "startsAt": "2026-11-30T14:15:00Z",
-      "impact": "Open TradePilot to review Micron and Vertex. Check fresh stock prices and look up any warrant you want to follow in Trade Republic.",
+      "startsAt": "2026-12-01T14:15:00Z",
+      "impact": "Check fresh chip prices and prepare for US JOLTS at 16:00 Munich and the Micron investor appearance at 16:15.",
       "reminderMinutes": 0
     }
   ],
-  "setups": [
-    {
-      "name": "Rheinmetall (RHM)",
-      "instrument": "CALL Optionsschein candidate",
-      "quality": "Conditional watch",
-      "status": "Watch",
-      "horizon": "Up to 3 sessions",
-      "recheckAt": "2026-11-30T08:15:00Z",
-      "why": "Rheinmetall announced a €738 million Romanian order under an existing contract on Friday. Shares rose 3.32%, but the company also cut its 2030 targets. A continuation is plausible only if the stock can regain and hold Friday’s high.",
-      "shortReason": "A fresh Romanian order helps sentiment, and Friday’s rally leaves limited room to chase.",
-      "trigger": "After 09:15 Munich, require a 15-minute close above €814 on Xetra and a pullback that holds that level. The stock entry zone is €814–€820. Check a fresh broker quote and spread before deciding.",
-      "target": "Stock checkpoints around €845 and €858 if the breakout holds.",
-      "risk": "A fall below €803 after entry invalidates this plan. A new procurement setback or de-escalation headline could reverse the defence-sector move.",
-      "avoid": "Pass above €820 until a new base forms. Pass if the stock stays below €814, falls back through that level on the retest or the broker spread makes the warrant unattractive.",
-      "confidence": 55,
-      "confidenceBasis": "Friday’s stock gain and the confirmed order support a slight bullish lean. The stock already reacted, the company lowered its 2030 targets, and weekend defence headlines can reverse momentum.",
-      "entryLevels": {
-        "trigger": 814,
-        "lastEntry": 820,
-        "invalidation": 803,
-        "currency": "EUR",
-        "source": "https://www.finanzen.net/historische-kurse/rheinmetall?exchange=XETRA"
-      },
-      "reference": {
-        "label": "€791.10 Xetra close · Fri 27 Nov · Friday high €814.00",
-        "source": "https://www.finanzen.net/historische-kurse/rheinmetall?exchange=XETRA"
-      },
-      "source": "https://www.rheinmetall.com/en/media/news-watch/news/2026/11/2026-11-27-rheinmetall-receives-major-contract-for-the-lynx-in-romania",
-      "outlook": {
-        "days": 3,
-        "favorable": "+3% to +6% if the breakout holds and defence stocks participate.",
-        "base": "+1% to +3% if buying continues slowly.",
-        "adverse": "−2% to −4% on a failed breakout. Reassess at €803 first."
-      },
-      "reassess": "Check overnight news at 07:45 Munich and warrant quotes after 08:00. Reassess price after 09:15 and review any position entered Monday by Wednesday’s close.",
-      "product": {
-        "family": "Optionsschein",
-        "underlying": "RHM",
-        "type": "CALL",
-        "issuer": "Vontobel",
-        "isin": "DE000BE28859",
-        "wkn": "BE2885",
-        "strike": 800,
-        "ratio": 0.1,
-        "currency": "EUR",
-        "settlement": "EUR",
-        "lastTradingDate": "2027-09-17",
-        "expiresAt": "2027-09-17T00:00:00Z",
-        "checkedAt": "2026-11-29T19:44:44Z",
-        "issuerSource": "https://markets.vontobel.com/de-de/produkte/hebel/optionsscheine/DE000BE28859"
-      }
-    },
-    {
-      "name": "Micron Technology (MU)",
-      "instrument": "CALL Optionsschein candidate",
-      "quality": "Promising conditional watch",
-      "horizon": "Up to 3 sessions",
-      "why": "Micron rallied 7.60% on Friday alongside other chipmakers after a steep selloff. Its Tuesday investor appearance and Marvell’s results could move chip sentiment again.",
-      "trigger": "After 15:45 Munich, wait for a 15-minute close above $654.44 and a retest that holds, with other chip stocks firm. Underlying entry zone $654.44–$660.",
-      "target": "Underlying checkpoints around $685 and $705. Reassess if the first checkpoint is reached quickly.",
-      "risk": "Invalidate below $640 or if the chip rally unwinds. Higher oil and yields or fresh trade restrictions could reverse the move.",
-      "source": "https://www.reuters.com/business/wall-st-futures-surge-investors-return-holiday-2026-11-27/",
-      "shortReason": "First watch. Friday’s rebound needs a break above $654.44.",
-      "avoid": "Pass above $660 until a new base forms. Pass if a fresh Trade Republic quote is missing or the spread and fees make the setup unattractive.",
-      "confidence": 57,
-      "confidenceBasis": "Friday’s chip-led bounce and Tuesday’s investor event support a small bullish lean. The recent downgrade, a sharp prior selloff and tariff and oil risks keep confidence modest.",
-      "status": "Watch",
-      "recheckAt": "2026-11-30T14:45:00Z",
-      "entryLevels": {
-        "trigger": 654.44,
-        "lastEntry": 660,
-        "invalidation": 640,
-        "currency": "USD",
-        "source": "https://finance.yahoo.com/quote/MU/history/"
-      },
-      "reassess": "Monday after the first 15 minutes and Chicago PMI. Review again before Micron’s Tuesday 16:15 Munich investor appearance or Marvell’s results. Reassess by Wednesday’s close if entered Monday.",
-      "reference": {
-        "label": "USD 646.95 · Fri 27 Nov, 18:00 Munich · Friday high USD 654.44",
-        "source": "https://finance.yahoo.com/quote/MU/history/"
-      },
-      "outlook": {
-        "days": 3,
-        "favorable": "+5% to +8% if chip strength broadens.",
-        "base": "+1% to +4% if the breakout holds but follow-through is limited.",
-        "adverse": "−3% to −6% if the rally fails. Review at the invalidation level first."
-      },
-      "product": {
-        "family": "Optionsschein",
-        "underlying": "MU",
-        "type": "CALL",
-        "issuer": "Vontobel",
-        "isin": "DE000BE28R77",
-        "wkn": "BE28R7",
-        "strike": 650,
-        "ratio": 0.01,
-        "currency": "USD",
-        "settlement": "EUR",
-        "lastTradingDate": "2027-06-17",
-        "expiresAt": "2027-06-17T00:00:00Z",
-        "checkedAt": "2026-11-29T16:42:00Z",
-        "issuerSource": "https://markets.vontobel.com/de-de/produkte/hebel/optionsscheine/DE000BE28R77"
-      }
-    },
-    {
-      "name": "Vertex Pharmaceuticals (VRTX)",
-      "instrument": "PUT Optionsschein candidate",
-      "quality": "Developing event watch",
-      "horizon": "Up to 3 sessions",
-      "why": "Vertex says the FDA pushed back its target decision for povetacicept to no later than 28 February 2027. Friday’s 5.24% loss featured a strong rebound off the low, so the delay alone is a poor reason to enter.",
-      "trigger": "After 15:45 Munich, require a 15-minute close below Friday’s $502.90 low and a failed retest, with Vertex underperforming biotech peers. Underlying entry zone $500–$502.90.",
-      "target": "Underlying checkpoints around $482 and $465 if selling persists.",
-      "risk": "Invalidate if Vertex regains $516 after entry or if credible new regulatory news removes the catalyst. An upside gap can jump a stop.",
-      "source": "https://investors.vrtx.com/news-releases/news-release-details/vertex-announces-extension-pdufa-target-action-date-three-months",
-      "shortReason": "Lower priority. The FDA delay hit Friday, and the stock bounced off its low.",
-      "avoid": "Pass if it holds above $502.90 or is already below $500 before any confirmed retest. Pass if the warrant is unavailable or quotes are thin or wide.",
-      "confidence": 52,
-      "confidenceBasis": "The FDA delay is a bearish catalyst, but Vertex recovered roughly half of Friday’s intraday loss. The stock-specific news carries more weight here than tariffs or oil. A broad selloff alone is insufficient.",
-      "status": "Watch",
-      "recheckAt": "2026-11-30T14:45:00Z",
-      "entryLevels": {
-        "trigger": 502.9,
-        "lastEntry": 500,
-        "invalidation": 516,
-        "currency": "USD",
-        "source": "https://chartexchange.com/symbol/nasdaq-vrtx/historical"
-      },
-      "reassess": "Monday after the first 15 minutes. Reassess at Wednesday’s close if entered Monday, or sooner on company news or a failed break.",
-      "reference": {
-        "label": "USD 534.57 · Fri 27 Nov, 18:00 Munich · Friday low USD 502.90",
-        "source": "https://chartexchange.com/symbol/nasdaq-vrtx/historical"
-      },
-      "outlook": {
-        "days": 3,
-        "favorable": "−4% to −8% if the new selloff continues.",
-        "base": "−1% to −3% if selling resumes but slows.",
-        "adverse": "+3% to +6% on a reversal. Review at the invalidation level first."
-      },
-      "product": {
-        "family": "Optionsschein",
-        "underlying": "VRTX",
-        "type": "PUT",
-        "issuer": "Vontobel",
-        "isin": "DE000BE1JAC7",
-        "wkn": "BE1JAC",
-        "strike": 550,
-        "ratio": 0.1,
-        "currency": "USD",
-        "settlement": "EUR",
-        "lastTradingDate": "2027-09-17",
-        "expiresAt": "2027-09-17T00:00:00Z",
-        "checkedAt": "2026-11-29T16:42:00Z",
-        "issuerSource": "https://markets.vontobel.com/de-de/produkte/hebel/optionsscheine/DE000BE1JAC7"
-      }
-    },
-    {
-      "name": "Newmont (NEM)",
-      "instrument": "Actual shares candidate",
-      "quality": "Developing sector watch",
-      "horizon": "1–2 weeks",
-      "why": "Reuters reported a recovery among precious-metal miners. Newmont is a candidate to investigate for exposure outside technology, not a verified individual mover.",
-      "trigger": "Confirm Newmont relative strength, gold prices and fresh support or a sustained breakout before setting limits.",
-      "target": "Conditional 1R/2R underlying objectives; no verified return projection.",
-      "risk": "Gold reversal, rising real yields, stronger dollar and company-specific risks.",
-      "source": "https://www.kitco.com/news/off-the-wire/2026-11-27/wall-street-ends-higher-battered-ai-stocks-gain-volatile-week",
-      "shortReason": "A gold-miner rebound puts Newmont on the watchlist for diversification."
-    }
-  ],
+  "setups": [],
   "events": [
     {
-      "id": "chicago-pmi-2026-11",
-      "name": "Chicago business survey (PMI)",
-      "startsAt": "2026-11-30T14:45:00Z",
-      "impact": "The release lands 15 minutes after the US open. Recheck the US setups after the initial reaction and look at yields and Nasdaq before judging the chip breakout.",
-      "reminderMinutes": 0,
-      "source": "https://www.kiplinger.com/investing/economy/this-weeks-economic-calendar"
-    },
-    {
-      "name": "Dallas Fed manufacturing survey",
-      "startsAt": "2026-11-30T15:30:00Z",
-      "impact": "A surprise in activity or prices could move Treasury yields and change the tone for growth stocks.",
-      "source": "https://www.dallasfed.org/research/surveys/tmos/"
+      "id": "euro-area-inflation-2026-11",
+      "name": "Euro-area inflation flash estimate",
+      "startsAt": "2026-12-01T10:00:00Z",
+      "impact": "Compare the flash estimate with consensus and check the response in EUR/USD and German yields before reassessing rate-sensitive shares.",
+      "source": "https://ec.europa.eu/eurostat/web/main/news/release-calendar?start=1796079600000&theme=2&type=listMonth"
     },
     {
       "time": "Tue 1 Dec · 16:00 Munich",
@@ -226,63 +53,49 @@
     }
   ],
   "next": [
-    "07:45 Munich Monday: open the Germany plan. Check DAX futures and weekend policy headlines. Recheck the Rheinmetall stock setup after 09:15.",
-    "Before Europe opens: check Asian chips, oil and fresh trade or Gulf shipping headlines.",
-    "15:15 Munich Monday: check fresh US pre-market quotes, futures and company releases. Copy each candidate ISIN into Trade Republic to confirm the listing.",
-    "15:45 Munich or later: check the opening reaction and each stock’s entry condition. Compare the fresh warrant bid and ask before deciding.",
-    "Tuesday: JOLTS at 16:00 and Micron at 16:15 Munich. Reassess chip exposure ahead of Marvell’s results after the US close."
+    "07:45 Munich: check DAX futures, oil and overnight policy news.",
+    "After the Xetra open: review defence stocks for new momentum before setting any trade limits.",
+    "11:00 Munich: check euro-area inflation and the reaction in German yields and EUR/USD.",
+    "15:15 Munich: check US pre-market. Review again after JOLTS at 16:00 and Micron at 16:15."
   ],
   "sources": [
     {
-      "name": "Rheinmetall · Romanian order",
-      "url": "https://www.rheinmetall.com/en/media/news-watch/news/2026/11/2026-11-27-rheinmetall-receives-major-contract-for-the-lynx-in-romania"
+      "name": "Rheinmetall Xetra close · MarketScreener",
+      "url": "https://de.marketscreener.com/kurs/aktie/RHEINMETALL-AG-436527/"
     },
     {
-      "name": "Rheinmetall targets · Reuters",
-      "url": "https://www.reuters.com/business/aerospace-defense/germanys-rheinmetall-trims-2030-ambitions-after-project-setbacks-2026-11-27/"
+      "name": "Rheinmetall Xetra range · finanzen.net",
+      "url": "https://www.finanzen.net/historische-kurse/rheinmetall?exchange=XETRA"
     },
     {
-      "name": "Ukraine and Russia · AP",
-      "url": "https://apnews.com/article/7402f1781700ef73454a2042c18c89ea"
+      "name": "German inflation · Destatis",
+      "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/11/PD26_417_611.html"
     },
     {
-      "name": "German releases · Destatis",
-      "url": "https://www.destatis.de/DE/Home/_inhalt.html"
+      "name": "German retail sales · Destatis",
+      "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/11/PD26_415_45212.html"
     },
     {
-      "name": "Warrant hours · Trade Republic",
-      "url": "https://support.traderepublic.com/de-de/756-Warum-aktualisieren-sich-meine-Kurse-nicht"
+      "name": "US tech trading · AP",
+      "url": "https://apnews.com/article/8957deb2d799308d1aeada9f4f2dd158"
     },
     {
-      "name": "Xetra · Retail trading hours",
-      "url": "https://www.xetra.com/resource/blob/4479062/c77ca2ae9614050506f995daa69a9774/data/xetra-retail-services-extension.pdf"
+      "name": "Monday pre-market chip prices · Market Desk",
+      "url": "https://ndhorizon.com/research/2026-11-30-pre-market/"
     },
     {
-      "name": "Friday market recap · Reuters",
-      "url": "https://www.reuters.com/business/wall-st-futures-surge-investors-return-holiday-2026-11-27/"
-    },
-    {
-      "name": "Oil and shipping · OPEC+",
-      "url": "https://www.opec.org/pr-detail/623-29-november-2026.html"
-    },
-    {
-      "name": "Tariff proposals · USTR",
-      "url": "https://www.ustr.gov/about/policy-offices/press-office/press-releases/2026/november/ustr-makes-determinations-and-proposes-actions-14-section-301-investigations-relating-structural"
-    },
-    {
-      "name": "Micron downgrade · MarketWatch",
-      "url": "https://www.marketwatch.com/story/microns-stock-falls-as-an-analyst-warns-about-a-future-supply-glut-f7fbeefb"
-    },
-    {
-      "name": "Marvell earnings · Investor relations",
-      "url": "https://investor.marvell.com/news-events/ir-calendar"
+      "name": "Euro-area releases · Eurostat",
+      "url": "https://ec.europa.eu/eurostat/web/main/news/release-calendar?start=1796079600000&theme=2&type=listMonth"
     }
   ],
-  "caveat": "Sunday preparation. The issuer ISINs are confirmed. Trade Republic availability and fresh EUR quotes are unconfirmed. Directional confidence and stock ranges are editorial estimates.",
-  "sessionDate": "2026-11-30",
-  "observation": "Rheinmetall gained 3.32% on Friday and closed at €791.10 on Xetra. Micron gained 7.60% in the shortened US session. Vertex fell 5.24% after an FDA review delay and recovered part of its initial loss.",
-  "implication": "07:45 Germany · Rheinmetall on watch. 15:15 US · Micron first, Vertex only if selling resumes. All times Munich.",
-  "geopolitics": "AP reported more strikes in Ukraine and Russia over the weekend while US-mediated diplomacy remains in play. A credible de-escalation headline or fresh procurement setback could unwind defence-sector gains. OPEC+ members highlighted disrupted energy flows and shipping costs, and the US proposed tariffs on several partners. Check oil, yields and chip stocks for the market reaction.",
-  "updateNote": "Sunday research · Check fresh prices in Trade Republic.",
-  "validThrough": "2026-11-30"
+  "caveat": "Evening preparation. Stock references are dated. No executable warrant quote is verified for Tuesday.",
+  "sessionDate": "2026-12-01",
+  "observation": "Germany’s preliminary inflation eased to 2.6% year over year from 2.8%. October retail sales rose 0.5% in real terms from September. In the US, AP reported Micron and Broadcom led tech gains during Monday trading.",
+  "implication": "Germany: wait for a fresh setup. Watch euro-area inflation at 11:00 Munich. In the US, Micron’s investor event follows JOLTS.",
+  "geopolitics": "Check for confirmed developments in Ukraine diplomacy and Gulf shipping in the morning. Defence shares can react quickly to procurement or de-escalation headlines. A sustained rise in oil and yields could also blunt the equity reaction to softer inflation.",
+  "updateNote": "Prepared Monday evening for Tuesday. Overnight news and live prices need a morning check.",
+  "validThrough": "2026-12-01",
+  "publishedAt": "2026-11-30T19:30:14Z",
+  "review": "Rheinmetall did not reach Monday’s €814 CALL trigger. The stock closed at €774.40 on Xetra, down 2.11%. Micron was already above Monday’s $660 limit during pre-market. Reset both setups for Tuesday.",
+  "decisionNote": "No fresh warrant entry is verified. Start with the 07:45 Germany check and the 11:00 inflation release. Reassess Micron after the US data and investor event."
 }
