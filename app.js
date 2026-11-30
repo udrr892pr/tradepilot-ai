@@ -1,10 +1,10 @@
 import {
   instruments, overview, parseSymbol, instrument, chartLink, connectEquities, equitiesConnected,
   getHistory, priceText, pointTime, rangePoints, snapshot
-} from './market-data.js?v=20261130.2';
+} from './market-data.js?v=20261130.3';
 import { records, watches, addWatch, removeWatch, updateRecords, purchaseFee, saleFee, profit, downloadBackup, readBackup, restoreBackup } from './records.js';
 import { verifiedWarrant, brokerVerified, scenarioModel, entryRead, validIsin } from './warrants.js';
-import { followSymbol, followedSymbols, summarizeClose, followChecks, saveFollowChecks } from './follow.js?v=20261130.2';
+import { followSymbol, followedSymbols, summarizeClose, followChecks, saveFollowChecks } from './follow.js?v=20261130.3';
 import { releaseFeed, latestReleases } from './news.js';
 
 const $ = id => document.getElementById(id);
@@ -564,6 +564,9 @@ function productMarkup(product, type, index) {
   const active = Date.parse(product.expiresAt) > Date.now();
   const market = active && brokerVerified(product);
   const model = active && scenarioModel(product);
+  const dateLabel = product.finalValuation === true ? 'Final valuation ' : 'Expires ';
+  const productDate = product.lastTradingDate ? 'Last trading day ' + editionDate(product.lastTradingDate) :
+    dateLabel + date(Date.parse(product.expiresAt), munich, { year: 'numeric' });
   return `<section class="setup-product"><h3>Warrant P&amp;L</h3>
     ${model ? `<p class="note">Warrant bid ${money(model.bid)} / ask ${money(model.ask)} · ${stampText(model.quoteTime)}</p>
       <p class="note">Underlying ${escapeHTML(priceText('', model.spot, product.currency))} · ${stampText(model.spotTime)}</p>
@@ -578,7 +581,7 @@ function productMarkup(product, type, index) {
       </details>` : `<p class="note">${active ? 'Awaiting broker quote and verified pricing inputs.' : 'Product expired.'}</p>`}
     <details class="secondary"><summary>Product terms and risks</summary>
       <p class="note">${escapeHTML(product.issuer)} ${type} Optionsschein · ${product.wkn ? 'WKN ' + escapeHTML(product.wkn) + ' · ' : ''}Strike ${escapeHTML(priceText('', product.strike, product.currency))}
-        · Ratio ${product.ratio} · ${product.lastTradingDate ? 'Last trading day ' + editionDate(product.lastTradingDate) : 'Expires ' + date(Date.parse(product.expiresAt), munich, { year: 'numeric' })}</p>
+        · Ratio ${product.ratio} · ${productDate}</p>
       <p class="note">Issuer terms checked ${stampText(Date.parse(product.checkedAt))}. Check bid, ask and spread before setting a limit. Volatility, time decay and FX affect the warrant. The full stake can be lost.</p>
       <div class="chips">${external(product.issuerSource, 'Issuer terms')}${market ? external(product.broker.source, 'Listing evidence') : ''}</div></details></section>`;
 }
@@ -685,7 +688,7 @@ function renderIdeas() {
       ${shares || archived ? '' : productMarkup(product, type, edition.setups.indexOf(setup))}
       <details class="secondary"><summary>Research and confidence</summary><dl>
         <dt>Why it matters</dt><dd>${escapeHTML(setup.why)}</dd>
-        ${lean ? `<dt>Directional confidence · ${setup.confidence}%</dt><dd>This score describes conviction in the stock direction. Warrant profit depends on its price and costs. ${escapeHTML(setup.confidenceBasis)}</dd>` : ''}
+        ${lean ? `<dt>Directional conviction · ${setup.confidence}/100</dt><dd>${escapeHTML(setup.confidenceBasis)} Warrant profit depends on its price and costs.</dd>` : ''}
         ${setup.reference ? `<dt>Last regular close</dt><dd>${escapeHTML(setup.reference.label)} · ${external(setup.reference.source, 'Price history')}</dd>` : ''}
         <dt>Reassess</dt><dd>${oldEdition() ? 'This research is older than its intended session.' : escapeHTML(setup.reassess || 'Check the next regular session and fresh price action.')}</dd>
       </dl>${external(setup.source, 'Research source')}</details>

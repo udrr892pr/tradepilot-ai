@@ -73,10 +73,10 @@ UID:cfa4d479cdb7702f9e651523554b3a0e@udrr892pr.github.io
 DTSTAMP:20261130T000000Z
 DTSTART:20261201T064500Z
 SUMMARY:Europe pre-market check
-DESCRIPTION:Check the overnight headlines\, DAX futures and European chip s
- tocks. Reassess the opening move at 09:30 Munich and euro-area inflation a
- t 11:00.\nOpen TradePilot: https://udrr892pr.github.io/tradepilot-ai/#cale
- ndar
+DESCRIPTION:Review the Aixtron CALL setup and copy the product ISIN if you 
+ want to check its listing. The stock trigger is €28.18 on Xetra after 09
+ :30 Munich.\nOpen TradePilot: https://udrr892pr.github.io/tradepilot-ai/#c
+ alendar
 URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
 TRANSP:TRANSPARENT
 BEGIN:VALARM

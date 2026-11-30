@@ -21,6 +21,7 @@ export const instruments = {
   'SAP:XETR': { name: 'SAP', venue: 'Xetra equity', tv: 'XETR-SAP' },
   'SIE:XETR': { name: 'Siemens AG', venue: 'Xetra equity', tv: 'XETR-SIE' },
   'DBK:XETR': { name: 'Deutsche Bank', venue: 'Xetra equity', tv: 'XETR-DBK' },
+  'AIXA:XETR': { name: 'Aixtron', venue: 'Xetra equity', tv: 'XETR-AIXA' },
   'ASML:XAMS': { name: 'ASML', venue: 'Amsterdam equity', tv: 'EURONEXT-ASML' }
 };
 export const overview = ['DAX:XETR', 'SXXP', 'EUR/USD', 'SPX', 'NDX', 'NVDA'];
@@ -28,7 +29,7 @@ export const overview = ['DAX:XETR', 'SXXP', 'EUR/USD', 'SPX', 'NDX', 'NVDA'];
 export function parseSymbol(input) {
   const text = String(input ?? '').trim().toUpperCase();
   const aliases = { 'EURUSD': 'EUR/USD', 'BTCEUR': 'BTC/EUR', 'DAX': 'DAX:XETR', 'SAP': 'SAP:XETR',
-    'SIE': 'SIE:XETR', 'DBK': 'DBK:XETR', 'RHM': 'RHM:XETR' };
+    'SIE': 'SIE:XETR', 'DBK': 'DBK:XETR', 'RHM': 'RHM:XETR', 'AIXA': 'AIXA:XETR' };
   if (Object.hasOwn(aliases, text)) return aliases[text];
   return text === 'EUR/USD' || text === 'BTC/EUR' || /^[A-Z0-9][A-Z0-9.-]{0,13}(?::[A-Z0-9]{2,8})?$/.test(text)
     ? text : '';

@@ -1,4 +1,4 @@
-import { parseSymbol, snapshot } from './market-data.js?v=20261130.2';
+import { parseSymbol, snapshot } from './market-data.js?v=20261130.3';
 
 const checkKey = 'tradepilot-follow-checks-v1';
 
