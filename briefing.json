@@ -3,15 +3,28 @@
   "date": "2026-11-30",
   "session": "Tuesday, 1 December 2026",
   "kind": "Evening preparation for Tuesday",
-  "title": "Tuesday pre-market plan",
-  "summary": "At 07:45 Munich, compare the live DAX futures and defence sector with Monday’s close. Wait for a new structure before revisiting Rheinmetall. At 11:00, check euro-area inflation and how yields and EUR/USD react. Avoid using Monday’s Micron limit after the move. Reassess chips before the 16:00 JOLTS release and Micron’s 16:15 investor appearance.",
-  "market": [],
+  "title": "Europe pre-market plan",
+  "summary": "At 07:45 Munich, check DAX futures and overnight news. After 09:30, see whether STMicroelectronics in Paris and Aixtron on Xetra hold their gains. Recheck European banks and industrials after the 11:00 euro-area inflation release.",
+  "market": [
+    {
+      "symbol": "DAX:XETR",
+      "value": 25374,
+      "observedOn": "2026-11-30",
+      "source": "https://www.tradegatebsx.com/finanz-nachrichten-detail.php?id=20261130005730"
+    },
+    {
+      "symbol": "SXXP",
+      "value": 643.92,
+      "observedOn": "2026-11-30",
+      "source": "https://www.reuters.com/markets/europe/european-shares-gain-tech-boost-spain-election-optimism-2026-11-30/"
+    }
+  ],
   "checkpoints": [
     {
       "id": "germany-premarket-2026-12-01",
-      "name": "Germany pre-market check",
+      "name": "Europe pre-market check",
       "startsAt": "2026-12-01T06:45:00Z",
-      "impact": "Read the Tuesday note. Check overnight news, DAX futures and whether defence shares stabilise. The Monday Rheinmetall plan has ended.",
+      "impact": "Check the overnight headlines, DAX futures and European chip stocks. Reassess the opening move at 09:30 Munich and euro-area inflation at 11:00.",
       "reminderMinutes": 0
     },
     {
@@ -53,31 +66,27 @@
     }
   ],
   "next": [
-    "07:45 Munich: check DAX futures, oil and overnight policy news.",
-    "After the Xetra open: review defence stocks for new momentum before setting any trade limits.",
-    "11:00 Munich: check euro-area inflation and the reaction in German yields and EUR/USD.",
-    "15:15 Munich: check US pre-market. Review again after JOLTS at 16:00 and Micron at 16:15."
+    "07:45 Munich · Review DAX futures, oil and European headlines.",
+    "09:30 Munich · Check whether STMicroelectronics and Aixtron hold their opening gains.",
+    "11:00 Munich · Check euro-area inflation and the reaction in German yields and EUR/USD.",
+    "15:15 Munich · Review US pre-market. Reassess after JOLTS at 16:00 and Micron at 16:15."
   ],
   "sources": [
+    {
+      "name": "European market close · Reuters",
+      "url": "https://www.reuters.com/markets/europe/european-shares-gain-tech-boost-spain-election-optimism-2026-11-30/"
+    },
+    {
+      "name": "DAX close · Dow Jones via Tradegate",
+      "url": "https://www.tradegatebsx.com/finanz-nachrichten-detail.php?id=20261130005730"
+    },
     {
       "name": "Rheinmetall Xetra close · MarketScreener",
       "url": "https://de.marketscreener.com/kurs/aktie/RHEINMETALL-AG-436527/"
     },
     {
-      "name": "Rheinmetall Xetra range · finanzen.net",
-      "url": "https://www.finanzen.net/historische-kurse/rheinmetall?exchange=XETRA"
-    },
-    {
       "name": "German inflation · Destatis",
       "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/11/PD26_417_611.html"
-    },
-    {
-      "name": "German retail sales · Destatis",
-      "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/11/PD26_415_45212.html"
-    },
-    {
-      "name": "US tech trading · AP",
-      "url": "https://apnews.com/article/8957deb2d799308d1aeada9f4f2dd158"
     },
     {
       "name": "Monday pre-market chip prices · Market Desk",
@@ -90,12 +99,13 @@
   ],
   "caveat": "Evening preparation. Stock references are dated. No executable warrant quote is verified for Tuesday.",
   "sessionDate": "2026-12-01",
-  "observation": "Germany’s preliminary inflation eased to 2.6% year over year from 2.8%. October retail sales rose 0.5% in real terms from September. In the US, AP reported Micron and Broadcom led tech gains during Monday trading.",
-  "implication": "Germany: wait for a fresh setup. Watch euro-area inflation at 11:00 Munich. In the US, Micron’s investor event follows JOLTS.",
-  "geopolitics": "Check for confirmed developments in Ukraine diplomacy and Gulf shipping in the morning. Defence shares can react quickly to procurement or de-escalation headlines. A sustained rise in oil and yields could also blunt the equity reaction to softer inflation.",
+  "observation": "Monday’s STOXX Europe 600 finished nearly flat at 643.92 and the DAX fell 0.3%. STMicroelectronics and Aixtron both gained more than 3%, so the chip strength was stronger than the broader market. Germany’s preliminary inflation eased from 2.8% to 2.6%.",
+  "implication": "European chip stocks are the first watch. Check STMicroelectronics and Aixtron after 09:30 Munich. Euro-area inflation follows at 11:00.",
+  "geopolitics": "Watch Spanish coalition news for any material move in Spanish bank shares or government bond yields. Check confirmed developments in Ukraine diplomacy before revisiting defence names.",
   "updateNote": "Prepared Monday evening for Tuesday. Overnight news and live prices need a morning check.",
   "validThrough": "2026-12-01",
-  "publishedAt": "2026-11-30T19:30:14Z",
-  "review": "Rheinmetall did not reach Monday’s €814 CALL trigger. The stock closed at €774.40 on Xetra, down 2.11%. Micron was already above Monday’s $660 limit during pre-market. Reset both setups for Tuesday.",
-  "decisionNote": "No fresh warrant entry is verified. Start with the 07:45 Germany check and the 11:00 inflation release. Reassess Micron after the US data and investor event."
+  "publishedAt": "2026-11-30T19:46:15Z",
+  "review": "Rheinmetall missed Monday’s €814 trigger and closed at €774.40 on Xetra. Reassess after the German open.",
+  "decisionNote": "Watch STMicroelectronics and Aixtron after 09:30 Munich. Reassess a bullish setup if both reclaim the high of their first 30 minutes and hold it on a retest. Pass if the move fades or the entry has already run away. Warrant entry and spread still need verification.",
+  "usNote": "Review US pre-market at 15:15 Munich. Micron had already exceeded Monday’s $660 limit. Reassess after JOLTS at 16:00 and Micron’s investor event at 16:15 using fresh quotes."
 }

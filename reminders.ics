@@ -72,16 +72,17 @@ BEGIN:VEVENT
 UID:cfa4d479cdb7702f9e651523554b3a0e@udrr892pr.github.io
 DTSTAMP:20261130T000000Z
 DTSTART:20261201T064500Z
-SUMMARY:Germany pre-market check
-DESCRIPTION:Read the Tuesday note. Check overnight news\, DAX futures and w
- hether defence shares stabilise. The Monday Rheinmetall plan has ended.\nO
- pen TradePilot: https://udrr892pr.github.io/tradepilot-ai/#calendar
+SUMMARY:Europe pre-market check
+DESCRIPTION:Check the overnight headlines\, DAX futures and European chip s
+ tocks. Reassess the opening move at 09:30 Munich and euro-area inflation a
+ t 11:00.\nOpen TradePilot: https://udrr892pr.github.io/tradepilot-ai/#cale
+ ndar
 URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:PT0M
-DESCRIPTION:Germany pre-market check
+DESCRIPTION:Europe pre-market check
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT

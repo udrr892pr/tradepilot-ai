@@ -1,10 +1,10 @@
 import {
   instruments, overview, parseSymbol, instrument, chartLink, connectEquities, equitiesConnected,
   getHistory, priceText, pointTime, rangePoints, snapshot
-} from './market-data.js?v=20261129.5';
+} from './market-data.js?v=20261130.2';
 import { records, watches, addWatch, removeWatch, updateRecords, purchaseFee, saleFee, profit, downloadBackup, readBackup, restoreBackup } from './records.js';
 import { verifiedWarrant, brokerVerified, scenarioModel, entryRead, validIsin } from './warrants.js';
-import { followSymbol, followedSymbols, summarizeClose, followChecks, saveFollowChecks } from './follow.js?v=20261129.5';
+import { followSymbol, followedSymbols, summarizeClose, followChecks, saveFollowChecks } from './follow.js?v=20261130.2';
 import { releaseFeed, latestReleases } from './news.js';
 
 const $ = id => document.getElementById(id);
@@ -128,12 +128,28 @@ $('symbol-input').addEventListener('input', event => event.target.setCustomValid
 $('symbols').innerHTML = Object.entries(instruments).map(([symbol, info]) =>
   `<option value="${symbol}">${escapeHTML(info.name)}</option>`).join('');
 
+function publishedClose(symbol) {
+  return edition?.market?.find(item => {
+    if (item?.symbol !== symbol || !Number.isFinite(item.value) || item.value <= 0 || !safeLink(item.source) ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(item.observedOn ?? '') || item.observedOn > todayISO()) return false;
+    const time = Date.parse(item.observedOn);
+    return Number.isFinite(time) && new Date(time).toISOString().slice(0, 10) === item.observedOn;
+  });
+}
+
+const closeValue = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 2 });
+const closeLabel = close => `Close · ${editionDate(close.observedOn)}`;
+
 function quoteRow(symbol, compact = false) {
   const info = instrument(symbol);
   const data = prices.get(symbol);
+  const close = publishedClose(symbol);
   let value = 'Open chart';
   let metadata = info.venue;
-  if (data) {
+  if (close && (!data || Date.parse(close.observedOn) > data.points.at(-1).time)) {
+    value = `<strong>${closeValue.format(close.value)}</strong>`;
+    metadata = closeLabel(close);
+  } else if (data) {
     const { latest, change, stale } = snapshot(data);
     value = `<strong>${priceText(symbol, latest.price, data.currency)}</strong><small class="${change < 0 ? 'down' : 'up'}">${percent(change)}</small>`;
     metadata = (stale ? 'Older · ' : '') + (compact
@@ -149,9 +165,7 @@ function quoteRow(symbol, compact = false) {
 function renderOverview() {
   $('pulse').innerHTML = pulseSymbols.map(symbol => quoteRow(symbol, true)).join('');
   $('market-list').innerHTML = overview.map(symbol => quoteRow(symbol)).join('');
-  $('pulse-note').textContent = equitiesConnected()
-    ? 'Dated closes where available · choose a market for details'
-    : 'Benchmark charts open externally until an equity feed is connected';
+  $('pulse-note').textContent = 'Tap for the price source and chart';
 }
 
 async function refreshPulse(refresh = false) {
@@ -248,7 +262,7 @@ function renderFollowed() {
     const data = followResults.get(entry.symbol);
     const info = instrument(entry.symbol);
     const caption = entry.positions.size ? [...entry.positions].join(' / ') + ' position' : 'Watched idea';
-    const asset = ['DAX:XETR', 'SPX', 'NDX'].includes(entry.symbol) ? 'Index' : 'Stock';
+    const asset = ['DAX:XETR', 'SXXP', 'SPX', 'NDX'].includes(entry.symbol) ? 'Index' : 'Stock';
     const title = `<a href="${marketRoute(entry.symbol)}">${escapeHTML(info.name)}</a>`;
     const news = releases.get(entry.symbol);
     const headlines = news?.length
@@ -358,6 +372,8 @@ $('followed').addEventListener('click', event => {
   if (strategy !== button.dataset.viewStrategy) document.querySelector(`[data-strategy="${button.dataset.viewStrategy}"]`).click();
   const card = document.querySelector(`[data-idea="${CSS.escape(button.dataset.viewSetup)}"]`);
   if (!card) return;
+  const region = card.closest('.us-opportunities');
+  if (region) region.open = true;
   card.open = true;
   card.querySelector('summary').focus({ preventScroll: true });
   card.scrollIntoView({ block: 'start' });
@@ -450,6 +466,13 @@ async function renderChart(refresh = false, focusPeriod = false) {
   try { data = await getHistory(symbol, refresh); }
   catch { failed = true; }
   if (request !== chartRequest || currentPage !== 'markets') return;
+  const close = publishedClose(symbol);
+  const closeMarkup = close && (!data || Date.parse(close.observedOn) > data.points.at(-1).time)
+    ? `<div class="quote-hero">${closeValue.format(close.value)}</div><p class="note">${escapeHTML(closeLabel(close))} · ${external(close.source, 'Closing price source')}</p>` : '';
+  if (closeMarkup && !data) {
+    $('chart-body').innerHTML = closeMarkup + `<div class="chips">${link}</div>`;
+    return;
+  }
 
   if (!data) {
     if (symbol === 'BTC/EUR') {
@@ -465,7 +488,7 @@ async function renderChart(refresh = false, focusPeriod = false) {
   const { latest, change, stale } = snapshot(data);
   const periods = ['1W', '1M', '3M'];
   const label = (stale ? 'Older observation · ' : '') + data.label;
-  $('chart-body').innerHTML = `<div class="quote-hero">${priceText(symbol, latest.price, data.currency)}</div>
+  $('chart-body').innerHTML = closeMarkup + `<div class="${closeMarkup ? 'note' : 'quote-hero'}">${priceText(symbol, latest.price, data.currency)}</div>
     <p class="${change < 0 ? 'down' : 'up'}">${percent(change)} <small>vs previous observation</small></p>
     <p class="note">${label} · ${pointTime(latest, data.dated)} · ${data.source}</p>
     <div class="chips" role="group" aria-label="Chart period">${periods.map(option =>
@@ -630,7 +653,9 @@ function renderIdeas() {
     const { type } = ideaInfo(setup);
     return strategy === 'family' ? type === 'Shares' : type === 'CALL' || type === 'PUT';
   });
-  const cards = setups.map(setup => {
+  const entries = [];
+  const usEntries = [];
+  for (const setup of setups) {
     const { ticker, name, type } = ideaInfo(setup);
     const shares = type === 'Shares';
     const key = `${ticker}-${type}`;
@@ -640,7 +665,7 @@ function renderIdeas() {
     const product = shares ? null : verifiedWarrant(setup.product, type, ticker);
     const label = shares ? 'Shares · Long' : (product && Date.parse(product.expiresAt) > Date.now()
       ? type + ' Optionsschein' : 'Stock setup · ' + (type === 'CALL' ? 'Bullish' : 'Bearish'));
-    return `<details class="idea" data-idea="${escapeHTML(key)}"${expanded.has(key) ? ' open' : ''}><summary>
+    const card = `<details class="idea" data-idea="${escapeHTML(key)}"${expanded.has(key) ? ' open' : ''}><summary>
       <span class="idea-decision">${escapeHTML(status)}</span>
       <span><strong>${escapeHTML(name)}</strong><span class="ticker">${ticker}</span></span>
       <small class="idea-meta">${label}${lean ? ' · ' + lean : ''} · ${escapeHTML(setup.horizon)}</small>
@@ -667,13 +692,17 @@ function renderIdeas() {
       ${shares ? '<p class="note">Share price and executable entry have not been verified.</p>' : ''}
       ${ticker ? `<div class="chips"><a class="external" href="${marketRoute(ticker)}">View chart</a><button type="button" data-watch-idea="${ticker}">Watch</button></div>` : ''}
       <p class="note" role="status"></p></div></details>`;
-  }).join('');
+    (setup.region === 'US' ? usEntries : entries).push(card);
+  }
+  const cards = [...entries, ...usEntries].join('');
   if (archived) {
     ideas.innerHTML = '<p class="empty">No setups for the current session.</p>' + (cards ?
       `<details class="secondary previous-setups"><summary>Previous setups</summary>${cards}</details>` : '');
   } else {
     const empty = strategy === 'trading' && edition?.decisionNote ? edition.decisionNote : 'No published opportunities for this strategy.';
-    ideas.innerHTML = cards || `<p class="empty">${escapeHTML(empty)}</p>`;
+    const usOpen = ideas.querySelector('.us-opportunities')?.open || false;
+    ideas.innerHTML = (entries.join('') || `<p class="empty">${escapeHTML(empty)}</p>`) + (usEntries.length
+      ? `<details class="secondary us-opportunities"${usOpen ? ' open' : ''}><summary>US opportunities</summary>${usEntries.join('')}</details>` : '');
   }
 }
 
@@ -704,8 +733,11 @@ function renderEdition() {
       ${edition.observation ? `<p class="expanded-copy"><strong>Reported</strong> ${escapeHTML(edition.observation)}</p>` : ''}
       <p class="expanded-copy"><strong>Outlook</strong> ${escapeHTML(edition.summary)}</p>
       ${edition.geopolitics ? `<p class="expanded-copy"><strong>Geopolitics</strong> ${escapeHTML(edition.geopolitics)}</p>` : ''}
+      ${edition.usNote ? `<p class="expanded-copy"><strong>US afternoon</strong> ${escapeHTML(edition.usNote)}</p>` : ''}
       <div class="chips">${sources.map(item => external(item.url, item.name)).join('')}</div></details>`;
   renderIdeas();
+  renderOverview();
+  if (currentPage === 'markets' && pulseSymbols.includes(selectedSymbol)) renderChart();
   renderFollowed();
   renderEvents();
   $('next-plan').innerHTML = edition.next?.length
@@ -738,6 +770,7 @@ async function refreshEdition(refresh = false) {
     if (data?.schema !== 1 || !/^\d{4}-\d{2}-\d{2}$/.test(data.date) || !Number.isFinite(Date.parse(data.date)) ||
       typeof data.summary !== 'string' || !Array.isArray(data.setups) ||
       data.setups.some(setup => typeof setup?.name !== 'string') ||
+      (data.market != null && !Array.isArray(data.market)) ||
       (data.events != null && !Array.isArray(data.events)) ||
       (data.checkpoints != null && !Array.isArray(data.checkpoints))) throw new Error('Invalid edition');
 

@@ -192,7 +192,6 @@ dialog::backdrop { background: rgb(0 0 0 / .64); }
 @media (max-width: 759px) {
   .header-inner { min-height: 57px; }
   .today-grid { gap: 19px; }
-  .today-grid:has(.session-update) .pulse { order: 4; }
   #today { padding-top: 19px; }
   #today > .page-heading { gap: 6px; }
 }

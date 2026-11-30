@@ -9,6 +9,7 @@ let equityClient = new AbortController();
 export const instruments = {
   'EUR/USD': { name: 'EUR/USD', venue: 'ECB reference rate', tv: 'FX-EURUSD', provider: 'ecb' },
   'DAX:XETR': { name: 'DAX', venue: 'German benchmark', tv: 'XETR-DAX', currency: 'EUR' },
+  SXXP: { name: 'STOXX Europe 600', venue: 'European benchmark', tv: 'STOXX-SXXP' },
   NDX: { name: 'Nasdaq 100', venue: 'US benchmark', tv: 'NASDAQ-NDX' },
   SPX: { name: 'S&P 500', venue: 'US benchmark', tv: 'SP-SPX', currency: 'USD' },
   MU: { name: 'Micron Technology', venue: 'US equity', tv: 'NASDAQ-MU' },
@@ -22,7 +23,7 @@ export const instruments = {
   'DBK:XETR': { name: 'Deutsche Bank', venue: 'Xetra equity', tv: 'XETR-DBK' },
   'ASML:XAMS': { name: 'ASML', venue: 'Amsterdam equity', tv: 'EURONEXT-ASML' }
 };
-export const overview = ['DAX:XETR', 'SPX', 'NDX', 'NVDA', 'EUR/USD'];
+export const overview = ['DAX:XETR', 'SXXP', 'EUR/USD', 'SPX', 'NDX', 'NVDA'];
 
 export function parseSymbol(input) {
   const text = String(input ?? '').trim().toUpperCase();
@@ -156,7 +157,7 @@ export function priceText(symbol, amount, currency) {
   const places = symbol === 'EUR/USD' ? 4 : 2;
   return new Intl.NumberFormat('en-GB', {
     minimumFractionDigits: places, maximumFractionDigits: places,
-    ...(currency && symbol !== 'EUR/USD' && !['SPX', 'NDX', 'DAX:XETR'].includes(symbol)
+    ...(currency && symbol !== 'EUR/USD' && !['SPX', 'NDX', 'DAX:XETR', 'SXXP'].includes(symbol)
       ? { style: 'currency', currency, currencyDisplay: 'narrowSymbol' } : {})
   }).format(amount);
 }
