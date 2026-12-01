@@ -6,12 +6,13 @@ X-WR-CALNAME:TradePilot Reminders
 NAME:TradePilot Reminders
 BEGIN:VEVENT
 UID:44115a1d9bc05bb74042add39e55d21d@udrr892pr.github.io
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART:20261201T100000Z
 SUMMARY:Euro-area inflation flash estimate
-DESCRIPTION:Compare the flash estimate with consensus and check the respons
- e in EUR/USD and German yields before reassessing rate-sensitive shares.\n
- Open TradePilot: https://udrr892pr.github.io/tradepilot-ai/#calendar
+DESCRIPTION:October euro-area inflation was 4.0%. At 11:00 Munich\, check h
+ ow the new reading moves German yields and EUR/USD. After a hotter reading
+ \, wait for rate-sensitive shares to settle before reassessing a chip CALL
+ .\nOpen TradePilot: https://udrr892pr.github.io/tradepilot-ai/#calendar
 URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -22,7 +23,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e9804cf52846ec98d39884a57985256b@udrr892pr.github.io
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART:20261201T150000Z
 SUMMARY:US JOLTS job openings
 DESCRIPTION:Stronger data could lift rate expectations\; weaker data could 
@@ -38,7 +39,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:f69a530e4aa05f556e870656741f1fc3@udrr892pr.github.io
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART:20261201T151500Z
 SUMMARY:Micron investor conference
 DESCRIPTION:Updates on memory demand or supply can move Micron. Reassess a 
@@ -54,7 +55,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:63b0bd341f895472e37d8e96ae589e6f@udrr892pr.github.io
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART:20261204T133000Z
 SUMMARY:US employment report
 DESCRIPTION:Compare payrolls\, wages and unemployment with consensus. Watch
@@ -70,7 +71,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:cfa4d479cdb7702f9e651523554b3a0e@udrr892pr.github.io
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART:20261201T064500Z
 SUMMARY:Europe pre-market check
 DESCRIPTION:Review the Aixtron CALL setup and copy the product ISIN if you 
@@ -87,7 +88,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:fcdc167350426de2388f5b74e0a534f4@udrr892pr.github.io
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART:20261201T141500Z
 SUMMARY:US pre-market check
 DESCRIPTION:Check fresh chip prices and prepare for US JOLTS at 16:00 Munic

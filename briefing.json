@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "session": "Tuesday, 1 December 2026",
-  "kind": "Evening preparation for Tuesday",
-  "title": "Europe pre-market plan",
-  "summary": "At 07:45 Munich, check DAX futures and overnight news. Aixtron is the first European CALL candidate. STMicroelectronics is a cross-check for chip-sector strength. Recheck the setup after 11:00 euro-area inflation.",
+  "kind": "European pre-market briefing",
+  "title": "Tuesday European pre-market brief",
+  "summary": "Early European futures pointed higher. Watch Germany’s Aixtron and France’s STMicroelectronics for signs that the chip rebound is holding. Watch ASML in Amsterdam for any reaction to proposed US export curbs. Final manufacturing PMIs and the 11:00 euro-area inflation figure are the main European data releases.",
   "market": [
     {
       "symbol": "DAX:XETR",
@@ -43,14 +43,14 @@
       "status": "Developing",
       "horizon": "1–3 sessions",
       "recheckAt": "2026-12-01T08:30:00Z",
-      "shortReason": "Aixtron closed up 3.09% while the DAX fell. Check for follow-through above Monday’s €28.18 high.",
-      "why": "Aixtron closed Monday at €27.72 on Xetra, up 3.09%, and STMicroelectronics also gained more than 3%. Aixtron reported repeat Nokia orders for AI networking equipment on 24 November for delivery in 2027. Monday’s close below its €28.18 high leaves the breakout to be confirmed.",
-      "trigger": "After 09:30 Munich, wait for a 15-minute close above €28.18 on Xetra and a pullback that holds it. Consider the CALL only while the stock is in the €28.18–€28.35 zone and the broker quote is current.",
+      "shortReason": "Aixtron gained 3.09% as the DAX fell. See whether a firmer European futures tone carries through to the €28.18 stock trigger.",
+      "why": "Aixtron closed at €27.72 on Xetra Monday, up 3.09% against a 0.3% DAX decline. STMicroelectronics also gained more than 3%, and early European futures pointed higher Tuesday. Aixtron’s 24 November repeat Nokia orders support the medium-term story. Tuesday’s price and the rest of the chip sector still need to confirm the breakout.",
+      "trigger": "After 09:30 Munich, wait for a 15-minute Xetra close above €28.18 and a retest that holds. The stock entry zone is €28.18–€28.35. For a signal between 10:45 and 11:15 Munich, wait until after 11:15 and recheck the stock and broker quote.",
       "target": "Stock checkpoints are around €29.40, then €30.38, the 24 November Xetra high. From a €28.25 entry these are about +4% and +7.5% on the stock.",
-      "risk": "A 15-minute close below €27.67 after entry ends the setup. Monday’s lower reference is €27.24. Watch for a chip-sector reversal, US–China chip export headlines and the market reaction to euro-area inflation.",
+      "risk": "A 15-minute close below €27.67 after entry ends the setup. Monday’s low was €27.24. New chip export restrictions, a spike in yields after inflation, or a reversal in chip peers could invalidate the rebound.",
       "avoid": "Pass above €28.35 or if the retest fails. Check the exact listing, bid, ask and spread in Trade Republic before setting a warrant limit.",
       "confidence": 60,
-      "confidenceBasis": "Monday’s relative strength, supporting chip peers and Nokia orders favor a rebound. Aixtron closed below the trigger and is still below the area it traded before the 24 November sell-off. The score reflects conviction in the stock direction.",
+      "confidenceBasis": "Monday’s relative strength and Tuesday’s firmer index futures support a modest bullish bias. Aixtron still closed below the trigger. Inflation and export-policy headlines make the opening move less reliable. This score measures conviction in the stock direction.",
       "entryLevels": {
         "trigger": 28.18,
         "lastEntry": 28.35,
@@ -59,8 +59,8 @@
         "source": "https://in.marketscreener.com/quote/stock/AIXTRON-SE-3975874/quotes/"
       },
       "reference": {
-        "label": "€27.72 Xetra close · Mon 30 Nov · +3.09% · high €28.18",
-        "source": "https://in.marketscreener.com/quote/stock/AIXTRON-SE-3975874/quotes/"
+        "label": "€27.72 Xetra regular close · Mon 30 Nov, 17:35 Munich · high €28.18",
+        "source": "https://www.onvista.de/aktien/handelsplaetze/Aixtron-Aktie-DE000A0WMPJ6"
       },
       "source": "https://aixtron.com/en/investors/news/voting-rights/AIXTRON%20and%20Nokia%C2%A0expand%20collaboration%20to%20scale%C2%A0%20InP%C2%A0photonics%20for%20AI%20infrastructure_n8087995",
       "outlook": {
@@ -69,7 +69,7 @@
         "base": "€28.20–€29.00, roughly flat to +3%, if the stock consolidates above the breakout.",
         "adverse": "€27.67–€27.24, about −2% to −4%. Exit logic starts at €27.67. Gaps can worsen the result."
       },
-      "reassess": "Check at 09:30 Munich, after 11:00 euro-area inflation and at the Xetra close. If entered Tuesday, review the position daily through Thursday.",
+      "reassess": "Check at 09:30 Munich and again at 11:15 after euro-area inflation. If entered Tuesday, reassess at each Xetra close through Thursday.",
       "product": {
         "family": "Optionsschein",
         "underlying": "AIXA",
@@ -83,7 +83,7 @@
         "settlement": "EUR",
         "finalValuation": true,
         "expiresAt": "2027-06-18T00:00:00+02:00",
-        "checkedAt": "2026-11-30T20:04:05Z",
+        "checkedAt": "2026-12-01T06:35:09Z",
         "issuerSource": "https://www.sg-zertifikate.de/product-details/fg96sa"
       }
     }
@@ -93,8 +93,8 @@
       "id": "euro-area-inflation-2026-11",
       "name": "Euro-area inflation flash estimate",
       "startsAt": "2026-12-01T10:00:00Z",
-      "impact": "Compare the flash estimate with consensus and check the response in EUR/USD and German yields before reassessing rate-sensitive shares.",
-      "source": "https://ec.europa.eu/eurostat/web/main/news/release-calendar?start=1796079600000&theme=2&type=listMonth"
+      "impact": "October euro-area inflation was 4.0%. At 11:00 Munich, check how the new reading moves German yields and EUR/USD. After a hotter reading, wait for rate-sensitive shares to settle before reassessing a chip CALL.",
+      "source": "https://ec.europa.eu/eurostat/en/news/euro-indicators/release-calendar"
     },
     {
       "time": "Tue 1 Dec · 16:00 Munich",
@@ -118,23 +118,47 @@
     }
   ],
   "next": [
-    "07:45 Munich · Review DAX futures, oil and European headlines.",
-    "09:30 Munich · Check whether Aixtron can break and hold €28.18 on Xetra with support from other European chip stocks.",
-    "11:00 Munich · Check euro-area inflation and the reaction in German yields and EUR/USD.",
-    "15:15 Munich · Review US pre-market. Reassess after JOLTS at 16:00 and Micron at 16:15."
+    "07:45 Munich · Check European futures, overnight chip news and oil.",
+    "09:30 Munich · Check Aixtron at €28.18 on Xetra and compare with STMicroelectronics and ASML.",
+    "11:15 Munich · Review the 11:00 inflation release and the move in German yields and EUR/USD.",
+    "15:15 Munich · Check US pre-market and reassess after JOLTS and Micron."
   ],
   "sources": [
     {
+      "name": "European futures and morning events · Reuters",
+      "url": "https://www.reuters.com/markets/europe/global-markets-view-europe-2026-12-01/"
+    },
+    {
+      "name": "Asia and oil overnight · Reuters",
+      "url": "https://www.reuters.com/world/china/global-markets-wrapup-1-2026-12-01/"
+    },
+    {
+      "name": "ASML export-policy update · Reuters",
+      "url": "https://www.reuters.com/business/eu-joins-dutch-urging-us-not-impose-export-controls-law-2026-11-30/"
+    },
+    {
+      "name": "Aixtron Xetra trading history · onvista",
+      "url": "https://www.onvista.de/aktien/handelsplaetze/Aixtron-Aktie-DE000A0WMPJ6"
+    },
+    {
+      "name": "Euro-area release calendar · Eurostat",
+      "url": "https://ec.europa.eu/eurostat/en/news/euro-indicators/release-calendar"
+    },
+    {
+      "name": "October euro-area inflation · Eurostat",
+      "url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-18112026-ap?lang=en"
+    },
+    {
+      "name": "Monday US cash session · Reuters",
+      "url": "https://wealthinsights.metrobank.com.ph/news/us-stocks-wall-street-ends-up-led-by-rebounding-alphabet-other-ai-stocks"
+    },
+    {
+      "name": "Marvell earnings call · Marvell",
+      "url": "https://investor.marvell.com/news-events/press-releases/detail/1041/marvell-technology-inc-announces-conference-call-to-review-third-quarter-of-fiscal-year-2027-financial-results"
+    },
+    {
       "name": "European market close · Reuters",
       "url": "https://www.reuters.com/markets/europe/european-shares-gain-tech-boost-spain-election-optimism-2026-11-30/"
-    },
-    {
-      "name": "Aixtron Xetra close and levels · MarketScreener",
-      "url": "https://in.marketscreener.com/quote/stock/AIXTRON-SE-3975874/quotes/"
-    },
-    {
-      "name": "Aixtron Xetra historical prices · Investing.com",
-      "url": "https://fr.investing.com/equities/aixtron-historical-data"
     },
     {
       "name": "Nokia follow-on orders · Aixtron",
@@ -147,33 +171,17 @@
     {
       "name": "DAX close · Dow Jones via Tradegate",
       "url": "https://www.tradegatebsx.com/finanz-nachrichten-detail.php?id=20261130005730"
-    },
-    {
-      "name": "Rheinmetall Xetra close · MarketScreener",
-      "url": "https://de.marketscreener.com/kurs/aktie/RHEINMETALL-AG-436527/"
-    },
-    {
-      "name": "German inflation · Destatis",
-      "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/11/PD26_417_611.html"
-    },
-    {
-      "name": "Monday pre-market chip prices · Market Desk",
-      "url": "https://ndhorizon.com/research/2026-11-30-pre-market/"
-    },
-    {
-      "name": "Euro-area releases · Eurostat",
-      "url": "https://ec.europa.eu/eurostat/web/main/news/release-calendar?start=1796079600000&theme=2&type=listMonth"
     }
   ],
-  "caveat": "Evening preparation. Stock references are dated. No executable warrant quote is verified for Tuesday.",
+  "caveat": "The equity and index references are Monday’s cash closes. The CALL warrant terms are issuer-confirmed. Trade Republic availability, bid and ask are unverified.",
   "sessionDate": "2026-12-01",
-  "observation": "Monday’s STOXX Europe 600 finished nearly flat at 643.92 and the DAX fell 0.3%. STMicroelectronics and Aixtron both gained more than 3%, so the chip strength was stronger than the broader market. Germany’s preliminary inflation eased from 2.8% to 2.6%.",
-  "implication": "Aixtron CALL bias · 60/100 conviction. After 09:30 Munich, look for a break above €28.18 on Xetra and a retest. Pass above €28.35. Euro-area inflation follows at 11:00.",
-  "geopolitics": "Watch Spanish coalition news for any material move in Spanish bank shares or government bond yields. Check confirmed developments in Ukraine diplomacy before revisiting defence names.",
-  "updateNote": "Prepared Monday evening for Tuesday. Overnight news and live prices need a morning check.",
+  "observation": "Reuters reported firmer European index futures at 06:33 Munich. Asian markets began mixed before some tech shares gained. Monday’s cash closes were 25,374 for the DAX (−0.3%) and 643.92 for the STOXX Europe 600 (nearly flat). Aixtron closed at €27.72 on Xetra (+3.09%).",
+  "implication": "Aixtron is the first CALL watch at 60/100 conviction. Recheck after 09:30 Munich for a break and retest of €28.18 on Xetra. Pass above €28.35. Euro-area inflation follows at 11:00.",
+  "geopolitics": "The EU and Netherlands pushed back on proposed US rules that could restrict ASML’s China business. The proposal can move chip names before it becomes law. Watch Spanish coalition talks for a move in local banks or bond yields. Renewed Hormuz disruptions could lift oil and weigh on European rate-sensitive stocks.",
+  "updateNote": "Futures point higher, but the €28.18 Xetra trigger awaits regular trading.",
   "validThrough": "2026-12-01",
-  "publishedAt": "2026-11-30T20:04:05Z",
-  "review": "Rheinmetall missed Monday’s €814 trigger and closed at €774.40 on Xetra. Reassess after the German open.",
-  "decisionNote": "Watch STMicroelectronics and Aixtron after 09:30 Munich. Reassess a bullish setup if both reclaim the high of their first 30 minutes and hold it on a retest. Pass if the move fades or the entry has already run away. Warrant entry and spread still need verification.",
-  "usNote": "Review US pre-market at 15:15 Munich. Micron had already exceeded Monday’s $660 limit. Reassess after JOLTS at 16:00 and Micron’s investor event at 16:15 using fresh quotes."
+  "publishedAt": "2026-12-01T06:35:09Z",
+  "review": "Aixtron closed below €28.18 on Monday. The Tuesday entry still needs a fresh test after the open.",
+  "decisionNote": "Wait for Aixtron’s Xetra breakout and retest after 09:30 Munich. Stand aside if the stock is above €28.35.",
+  "usNote": "Monday’s US AI rebound is a tailwind for European chip stocks. At 15:15 Munich, check fresh US quotes. Reassess Micron after JOLTS at 16:00 and its investor appearance at 16:15. The old $660 Micron limit has expired. Marvell’s earnings call is at 22:30 Munich."
 }
