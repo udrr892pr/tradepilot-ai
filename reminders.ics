@@ -5,57 +5,57 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:TradePilot Reminders
 NAME:TradePilot Reminders
 BEGIN:VEVENT
-UID:44115a1d9bc05bb74042add39e55d21d@udrr892pr.github.io
-DTSTAMP:20261201T000000Z
-DTSTART:20261201T100000Z
-SUMMARY:Euro-area inflation flash estimate
-DESCRIPTION:October euro-area inflation was 4.0%. At 11:00 Munich\, check h
- ow the new reading moves German yields and EUR/USD. After a hotter reading
- \, wait for rate-sensitive shares to settle before reassessing a chip CALL
- .\nOpen TradePilot: https://udrr892pr.github.io/tradepilot-ai/#calendar
+UID:f03cb2bd1399e81eff3135412d5c3493@udrr892pr.github.io
+DTSTAMP:20261202T000000Z
+DTSTART:20261202T073000Z
+SUMMARY:Swiss consumer prices
+DESCRIPTION:Watch EUR/CHF and Swiss exporter shares if the inflation print 
+ shifts expectations for the SNB.\nOpen TradePilot: https://udrr892pr.githu
+ b.io/tradepilot-ai/#calendar
 URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Euro-area inflation flash estimate
+DESCRIPTION:Swiss consumer prices
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:e9804cf52846ec98d39884a57985256b@udrr892pr.github.io
-DTSTAMP:20261201T000000Z
-DTSTART:20261201T150000Z
-SUMMARY:US JOLTS job openings
-DESCRIPTION:Stronger data could lift rate expectations\; weaker data could 
- ease yields but raise growth concerns. Watch USD\, gold and technology.\nO
- pen TradePilot: https://udrr892pr.github.io/tradepilot-ai/#calendar
+UID:13d0c6908c6c02f7fa383cec4737063c@udrr892pr.github.io
+DTSTAMP:20261202T000000Z
+DTSTART:20261202T100000Z
+SUMMARY:Euro-area unemployment
+DESCRIPTION:September unemployment was 6.5%. The October release tests dema
+ nd after softer November inflation. Watch the euro and German yields if it
+  surprises.\nOpen TradePilot: https://udrr892pr.github.io/tradepilot-ai/#c
+ alendar
 URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:US JOLTS job openings
+DESCRIPTION:Euro-area unemployment
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:f69a530e4aa05f556e870656741f1fc3@udrr892pr.github.io
-DTSTAMP:20261201T000000Z
-DTSTART:20261201T151500Z
-SUMMARY:Micron investor conference
-DESCRIPTION:Updates on memory demand or supply can move Micron. Reassess a 
- short-term position before the event.\nOpen TradePilot: https://udrr892pr.
- github.io/tradepilot-ai/#calendar
+UID:f064be839d4e6aef083941f9fde8c75e@udrr892pr.github.io
+DTSTAMP:20261202T000000Z
+DTSTART:20261202T131500Z
+SUMMARY:US ADP private payrolls
+DESCRIPTION:Watch Treasury yields and rate-sensitive stocks. The official N
+ ovember employment report is Friday.\nOpen TradePilot: https://udrr892pr.g
+ ithub.io/tradepilot-ai/#calendar
 URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Micron investor conference
+DESCRIPTION:US ADP private payrolls
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:63b0bd341f895472e37d8e96ae589e6f@udrr892pr.github.io
-DTSTAMP:20261201T000000Z
+DTSTAMP:20261202T000000Z
 DTSTART:20261204T133000Z
 SUMMARY:US employment report
 DESCRIPTION:Compare payrolls\, wages and unemployment with consensus. Watch
@@ -70,14 +70,13 @@ DESCRIPTION:US employment report
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:cfa4d479cdb7702f9e651523554b3a0e@udrr892pr.github.io
-DTSTAMP:20261201T000000Z
-DTSTART:20261201T064500Z
+UID:6f2e0f703b966c5d6fc3da51f005d2e0@udrr892pr.github.io
+DTSTAMP:20261202T000000Z
+DTSTART:20261202T064500Z
 SUMMARY:Europe pre-market check
-DESCRIPTION:Review the Aixtron CALL setup and copy the product ISIN if you 
- want to check its listing. The stock trigger is €28.18 on Xetra after 09
- :30 Munich.\nOpen TradePilot: https://udrr892pr.github.io/tradepilot-ai/#c
- alendar
+DESCRIPTION:Read the Lufthansa PUT setup and verify the live Brent directio
+ n. Recheck the €8.46 Xetra trigger after 09:30 Munich.\nOpen TradePilot:
+  https://udrr892pr.github.io/tradepilot-ai/#calendar
 URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -87,13 +86,13 @@ DESCRIPTION:Europe pre-market check
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:fcdc167350426de2388f5b74e0a534f4@udrr892pr.github.io
-DTSTAMP:20261201T000000Z
-DTSTART:20261201T141500Z
+UID:3fc42b065870d653521febc64c307b9e@udrr892pr.github.io
+DTSTAMP:20261202T000000Z
+DTSTART:20261202T141500Z
 SUMMARY:US pre-market check
-DESCRIPTION:Check fresh chip prices and prepare for US JOLTS at 16:00 Munic
- h and the Micron investor appearance at 16:15.\nOpen TradePilot: https://u
- drr892pr.github.io/tradepilot-ai/#calendar
+DESCRIPTION:Check the market response to ADP and Marvell’s latest results
+  before reassessing technology names.\nOpen TradePilot: https://udrr892pr.
+ github.io/tradepilot-ai/#calendar
 URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
 TRANSP:TRANSPARENT
 BEGIN:VALARM

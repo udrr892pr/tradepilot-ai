@@ -1,113 +1,114 @@
 {
   "schema": 1,
-  "date": "2026-12-01",
-  "session": "Tuesday, 1 December 2026",
+  "date": "2026-12-02",
+  "session": "Wednesday, 2 December 2026",
   "kind": "European pre-market briefing",
-  "title": "Tuesday European pre-market brief",
-  "summary": "Early European futures pointed higher. Watch Germany’s Aixtron and France’s STMicroelectronics for signs that the chip rebound is holding. Watch ASML in Amsterdam for any reaction to proposed US export curbs. Final manufacturing PMIs and the 11:00 euro-area inflation figure are the main European data releases.",
+  "title": "Wednesday European pre-market brief",
+  "summary": "Tuesday’s German and European benchmarks rose, but Lufthansa underperformed after a downgrade. Overnight oil strength puts airlines back in focus. At the open, compare Lufthansa with IAG and Air France-KLM and check whether higher oil is lifting Shell, TotalEnergies and Eni. In Amsterdam, watch ASML for any follow-through from the overnight chip rebound.",
   "market": [
     {
       "symbol": "DAX:XETR",
-      "value": 25374,
-      "observedOn": "2026-11-30",
-      "source": "https://www.tradegatebsx.com/finanz-nachrichten-detail.php?id=20261130005730"
+      "value": 25558.8,
+      "observedOn": "2026-12-01",
+      "source": "https://www.comdirect.de/inf/news/detail.html?CIF_Check=true&ID_NEWS=1170354614"
     },
     {
       "symbol": "SXXP",
-      "value": 643.92,
-      "observedOn": "2026-11-30",
-      "source": "https://www.reuters.com/markets/europe/european-shares-gain-tech-boost-spain-election-optimism-2026-11-30/"
+      "value": 648.76,
+      "observedOn": "2026-12-01",
+      "source": "https://ch.marketscreener.com/kurs/index/STOXX-EUROPE-600-EUR-7477/kurse/"
     }
   ],
   "checkpoints": [
     {
-      "id": "germany-premarket-2026-12-01",
+      "id": "germany-premarket-2026-12-02",
       "name": "Europe pre-market check",
-      "startsAt": "2026-12-01T06:45:00Z",
-      "impact": "Review the Aixtron CALL setup and copy the product ISIN if you want to check its listing. The stock trigger is €28.18 on Xetra after 09:30 Munich.",
+      "startsAt": "2026-12-02T06:45:00Z",
+      "impact": "Read the Lufthansa PUT setup and verify the live Brent direction. Recheck the €8.46 Xetra trigger after 09:30 Munich.",
       "reminderMinutes": 0
     },
     {
-      "id": "us-premarket-2026-12-01",
+      "id": "us-premarket-2026-12-02",
       "name": "US pre-market check",
-      "startsAt": "2026-12-01T14:15:00Z",
-      "impact": "Check fresh chip prices and prepare for US JOLTS at 16:00 Munich and the Micron investor appearance at 16:15.",
+      "startsAt": "2026-12-02T14:15:00Z",
+      "impact": "Check the market response to ADP and Marvell’s latest results before reassessing technology names.",
       "reminderMinutes": 0
     }
   ],
   "setups": [
     {
-      "name": "Aixtron (AIXA)",
-      "instrument": "CALL Optionsschein candidate",
+      "name": "Lufthansa (LHA)",
+      "instrument": "PUT Optionsschein candidate",
       "region": "Europe",
       "status": "Developing",
       "horizon": "1–3 sessions",
-      "recheckAt": "2026-12-01T08:30:00Z",
-      "shortReason": "Aixtron gained 3.09% as the DAX fell. See whether a firmer European futures tone carries through to the €28.18 stock trigger.",
-      "why": "Aixtron closed at €27.72 on Xetra Monday, up 3.09% against a 0.3% DAX decline. STMicroelectronics also gained more than 3%, and early European futures pointed higher Tuesday. Aixtron’s 24 November repeat Nokia orders support the medium-term story. Tuesday’s price and the rest of the chip sector still need to confirm the breakout.",
-      "trigger": "After 09:30 Munich, wait for a 15-minute Xetra close above €28.18 and a retest that holds. The stock entry zone is €28.18–€28.35. For a signal between 10:45 and 11:15 Munich, wait until after 11:15 and recheck the stock and broker quote.",
-      "target": "Stock checkpoints are around €29.40, then €30.38, the 24 November Xetra high. From a €28.25 entry these are about +4% and +7.5% on the stock.",
-      "risk": "A 15-minute close below €27.67 after entry ends the setup. Monday’s low was €27.24. New chip export restrictions, a spike in yields after inflation, or a reversal in chip peers could invalidate the rebound.",
-      "avoid": "Pass above €28.35 or if the retest fails. Check the exact listing, bid, ask and spread in Trade Republic before setting a warrant limit.",
-      "confidence": 60,
-      "confidenceBasis": "Monday’s relative strength and Tuesday’s firmer index futures support a modest bullish bias. Aixtron still closed below the trigger. Inflation and export-policy headlines make the opening move less reliable. This score measures conviction in the stock direction.",
+      "recheckAt": "2026-12-02T08:30:00Z",
+      "shortReason": "Lufthansa fell 2.14% as the DAX rose. A downgrade and firmer oil put Tuesday’s low at €8.464 in focus.",
+      "why": "Lufthansa closed at €8.58 on Xetra, down 2.14% while the DAX rose 0.73%. JPMorgan cut it to Underweight, citing competition and execution risk. Brent rose overnight after renewed Hormuz disruption. Lufthansa’s fuel hedges can cushion the effect, which makes price confirmation important.",
+      "trigger": "Between 09:30 and 11:15 Munich, wait for a 15-minute Xetra close below €8.46 and a failed rebound at that level. Brent must still be above its previous settlement on the same contract. The stock entry zone is €8.39–€8.46.",
+      "target": "Risk-based stock checkpoints are €8.24 and €8.10. From a hypothetical €8.44 stock entry those are declines of about 2.4% and 4.0%.",
+      "risk": "A 15-minute Xetra close above €8.64 invalidates the setup. An oil reversal, stronger airline peers or a company-specific rebound can cause a squeeze above Tuesday’s high.",
+      "avoid": "Pass below €8.39, on a recovery above €8.46 before entry, or if Brent gives back its gains. Check the exact Trade Republic listing and current bid, ask and spread.",
+      "confidence": 62,
+      "confidenceBasis": "Tuesday’s relative weakness, the downgrade and the oil move support a modest bearish bias. The stock held above its session low at the close, and fuel hedging can soften the pressure. The score describes conviction in the stock direction.",
       "entryLevels": {
-        "trigger": 28.18,
-        "lastEntry": 28.35,
-        "invalidation": 27.67,
+        "trigger": 8.46,
+        "lastEntry": 8.39,
+        "invalidation": 8.64,
         "currency": "EUR",
-        "source": "https://in.marketscreener.com/quote/stock/AIXTRON-SE-3975874/quotes/"
+        "source": "https://de.marketscreener.com/kurs/aktie/LUFTHANSA-436827/kurse/?iSubCodezb=35806815"
       },
       "reference": {
-        "label": "€27.72 Xetra regular close · Mon 30 Nov, 17:35 Munich · high €28.18",
-        "source": "https://www.onvista.de/aktien/handelsplaetze/Aixtron-Aktie-DE000A0WMPJ6"
+        "label": "€8.58 Xetra auction close · Tue 1 Dec, 17:35 Munich · high €8.636 · low €8.464",
+        "source": "https://de.marketscreener.com/kurs/aktie/LUFTHANSA-436827/kurse/?iSubCodezb=35806815"
       },
-      "source": "https://aixtron.com/en/investors/news/voting-rights/AIXTRON%20and%20Nokia%C2%A0expand%20collaboration%20to%20scale%C2%A0%20InP%C2%A0photonics%20for%20AI%20infrastructure_n8087995",
+      "source": "https://www.finanznachrichten.de/nachrichten-2026-12/70267584-analyse-flash-jpmorgan-senkt-lufthansa-auf-underweight-und-ziel-auf-6-50-euro-016.htm",
       "outlook": {
         "days": 3,
-        "favorable": "€29.40–€30.38, about +4% to +8% from a €28.25 stock entry, if the breakout holds and European chips stay firm.",
-        "base": "€28.20–€29.00, roughly flat to +3%, if the stock consolidates above the breakout.",
-        "adverse": "€27.67–€27.24, about −2% to −4%. Exit logic starts at €27.67. Gaps can worsen the result."
+        "favorable": "The stock reaches €8.24–€8.10, about −2.4% to −4.0% from €8.44, if the breakdown holds and oil stays firm.",
+        "base": "The stock trades around €8.35–€8.46, roughly flat to −1%, if selling stalls below the breakdown level.",
+        "adverse": "The stock recovers toward €8.64–€8.77, about +2.4% to +3.9%. The setup is invalidated above €8.64 on a 15-minute close."
       },
-      "reassess": "Check at 09:30 Munich and again at 11:15 after euro-area inflation. If entered Tuesday, reassess at each Xetra close through Thursday.",
+      "reassess": "Check after 09:30 Munich. If there is no clean signal by 11:15, wait for a new plan. Reassess any open risk before Friday’s 14:30 Munich US payrolls.",
       "product": {
         "family": "Optionsschein",
-        "underlying": "AIXA",
-        "type": "CALL",
+        "underlying": "LHA",
+        "type": "PUT",
         "issuer": "Société Générale",
-        "isin": "DE000FG96SA1",
-        "wkn": "FG96SA",
-        "strike": 28,
-        "ratio": 0.1,
+        "isin": "DE000FH0CND8",
+        "wkn": "FH0CND",
+        "strike": 8,
+        "ratio": 1,
         "currency": "EUR",
         "settlement": "EUR",
         "finalValuation": true,
-        "expiresAt": "2027-06-18T00:00:00+02:00",
-        "checkedAt": "2026-12-01T06:35:09Z",
-        "issuerSource": "https://www.sg-zertifikate.de/product-details/fg96sa"
+        "expiresAt": "2027-12-17T00:00:00+01:00",
+        "checkedAt": "2026-12-02T06:29:46Z",
+        "issuerSource": "https://www.sg-zertifikate.de/product-details/fh0cnd"
       }
     }
   ],
   "events": [
     {
-      "id": "euro-area-inflation-2026-11",
-      "name": "Euro-area inflation flash estimate",
-      "startsAt": "2026-12-01T10:00:00Z",
-      "impact": "October euro-area inflation was 4.0%. At 11:00 Munich, check how the new reading moves German yields and EUR/USD. After a hotter reading, wait for rate-sensitive shares to settle before reassessing a chip CALL.",
+      "id": "swiss-cpi-2026-11",
+      "name": "Swiss consumer prices",
+      "startsAt": "2026-12-02T07:30:00Z",
+      "impact": "Watch EUR/CHF and Swiss exporter shares if the inflation print shifts expectations for the SNB.",
+      "source": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/36353838/master#page=2"
+    },
+    {
+      "id": "euro-area-unemployment-2026-10",
+      "name": "Euro-area unemployment",
+      "startsAt": "2026-12-02T10:00:00Z",
+      "impact": "September unemployment was 6.5%. The October release tests demand after softer November inflation. Watch the euro and German yields if it surprises.",
       "source": "https://ec.europa.eu/eurostat/en/news/euro-indicators/release-calendar"
     },
     {
-      "time": "Tue 1 Dec · 16:00 Munich",
-      "name": "US JOLTS job openings",
-      "impact": "Stronger data could lift rate expectations; weaker data could ease yields but raise growth concerns. Watch USD, gold and technology.",
-      "source": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
-      "startsAt": "2026-12-01T15:00:00Z"
-    },
-    {
-      "name": "Micron investor conference",
-      "startsAt": "2026-12-01T15:15:00Z",
-      "impact": "Updates on memory demand or supply can move Micron. Reassess a short-term position before the event.",
-      "source": "https://investors.micron.com/news/press-release/2026/Micron-Announces-Participation-in-Investor-Events/default.aspx"
+      "id": "us-adp-2026-11",
+      "name": "US ADP private payrolls",
+      "startsAt": "2026-12-02T13:15:00Z",
+      "impact": "Watch Treasury yields and rate-sensitive stocks. The official November employment report is Friday.",
+      "source": "https://mediacenter.adp.com/2026-11-04-ADP-National-Employment-Report-Private-Sector-Employment-Increased-by-86%2C000-Jobs-in-October"
     },
     {
       "time": "Fri 4 Dec · 14:30 Munich",
@@ -118,70 +119,71 @@
     }
   ],
   "next": [
-    "07:45 Munich · Check European futures, overnight chip news and oil.",
-    "09:30 Munich · Check Aixtron at €28.18 on Xetra and compare with STMicroelectronics and ASML.",
-    "11:15 Munich · Review the 11:00 inflation release and the move in German yields and EUR/USD.",
-    "15:15 Munich · Check US pre-market and reassess after JOLTS and Micron."
+    "07:45 Munich · Read the European briefing and check Brent and Eurex futures.",
+    "08:30 Munich · Watch Swiss inflation and EUR/CHF.",
+    "After 09:30 Munich · Check Lufthansa’s €8.46 Xetra threshold and whether Brent stays firm.",
+    "11:15 Munich · Review the 11:00 euro-area jobs release and pass on a stale entry.",
+    "15:15 Munich · Review US pre-market after ADP."
   ],
   "sources": [
     {
-      "name": "European futures and morning events · Reuters",
-      "url": "https://www.reuters.com/markets/europe/global-markets-view-europe-2026-12-01/"
+      "name": "Morning markets · Reuters",
+      "url": "https://www.reuters.com/world/china/global-markets-view-europe-2026-12-02/"
     },
     {
-      "name": "Asia and oil overnight · Reuters",
-      "url": "https://www.reuters.com/world/china/global-markets-wrapup-1-2026-12-01/"
+      "name": "Asia and Hormuz oil reaction · Reuters",
+      "url": "https://www.reuters.com/world/china/global-markets-global-markets-2026-12-02/"
     },
     {
-      "name": "ASML export-policy update · Reuters",
-      "url": "https://www.reuters.com/business/eu-joins-dutch-urging-us-not-impose-export-controls-law-2026-11-30/"
+      "name": "DAX cash close · dpa-AFX",
+      "url": "https://www.comdirect.de/inf/news/detail.html?CIF_Check=true&ID_NEWS=1170354614"
     },
     {
-      "name": "Aixtron Xetra trading history · onvista",
-      "url": "https://www.onvista.de/aktien/handelsplaetze/Aixtron-Aktie-DE000A0WMPJ6"
+      "name": "European share close · Reuters",
+      "url": "https://www.reuters.com/legal/legalindustry/european-shares-gain-strength-banks-commodity-shares-2026-12-01/"
     },
     {
-      "name": "Euro-area release calendar · Eurostat",
-      "url": "https://ec.europa.eu/eurostat/en/news/euro-indicators/release-calendar"
+      "name": "DAX futures · Eurex",
+      "url": "https://www.eurexgroup.com/ex-en/markets/idx/dax/DAX-Futures-139902"
     },
     {
-      "name": "October euro-area inflation · Eurostat",
-      "url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-18112026-ap?lang=en"
+      "name": "Aixtron Xetra trading range · finanzen.net",
+      "url": "https://www.finanzen.net/boersenplaetze/aixtron"
     },
     {
-      "name": "Monday US cash session · Reuters",
-      "url": "https://wealthinsights.metrobank.com.ph/news/us-stocks-wall-street-ends-up-led-by-rebounding-alphabet-other-ai-stocks"
+      "name": "Lufthansa Xetra trading range · MarketScreener",
+      "url": "https://de.marketscreener.com/kurs/aktie/LUFTHANSA-436827/kurse/?iSubCodezb=35806815"
     },
     {
-      "name": "Marvell earnings call · Marvell",
-      "url": "https://investor.marvell.com/news-events/press-releases/detail/1041/marvell-technology-inc-announces-conference-call-to-review-third-quarter-of-fiscal-year-2027-financial-results"
+      "name": "Lufthansa downgrade · dpa-AFX",
+      "url": "https://www.finanznachrichten.de/nachrichten-2026-12/70267584-analyse-flash-jpmorgan-senkt-lufthansa-auf-underweight-und-ziel-auf-6-50-euro-016.htm"
     },
     {
-      "name": "European market close · Reuters",
-      "url": "https://www.reuters.com/markets/europe/european-shares-gain-tech-boost-spain-election-optimism-2026-11-30/"
+      "name": "Lufthansa fuel hedge disclosure · Lufthansa Group",
+      "url": "https://investor-relations.lufthansagroup.com/fileadmin/downloads/en/presentations/3Q-26_Results_Presentation_update.pdf#page=30"
     },
     {
-      "name": "Nokia follow-on orders · Aixtron",
-      "url": "https://aixtron.com/en/investors/news/voting-rights/AIXTRON%20and%20Nokia%C2%A0expand%20collaboration%20to%20scale%C2%A0%20InP%C2%A0photonics%20for%20AI%20infrastructure_n8087995"
+      "name": "Lufthansa PUT terms · Société Générale",
+      "url": "https://www.sg-zertifikate.de/product-details/fh0cnd"
     },
     {
-      "name": "Aixtron CALL terms · Société Générale",
-      "url": "https://www.sg-zertifikate.de/product-details/fg96sa"
+      "name": "November flash inflation · Eurostat",
+      "url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-01122026-ap"
     },
     {
-      "name": "DAX close · Dow Jones via Tradegate",
-      "url": "https://www.tradegatebsx.com/finanz-nachrichten-detail.php?id=20261130005730"
+      "name": "Marvell earnings · SEC filing",
+      "url": "https://www.sec.gov/Archives/edgar/data/1835632/000110465926133339/tm2630963d1_ex99-1.htm"
     }
   ],
-  "caveat": "The equity and index references are Monday’s cash closes. The CALL warrant terms are issuer-confirmed. Trade Republic availability, bid and ask are unverified.",
-  "sessionDate": "2026-12-01",
-  "observation": "Reuters reported firmer European index futures at 06:33 Munich. Asian markets began mixed before some tech shares gained. Monday’s cash closes were 25,374 for the DAX (−0.3%) and 643.92 for the STOXX Europe 600 (nearly flat). Aixtron closed at €27.72 on Xetra (+3.09%).",
-  "implication": "Aixtron is the first CALL watch at 60/100 conviction. Recheck after 09:30 Munich for a break and retest of €28.18 on Xetra. Pass above €28.35. Euro-area inflation follows at 11:00.",
-  "geopolitics": "The EU and Netherlands pushed back on proposed US rules that could restrict ASML’s China business. The proposal can move chip names before it becomes law. Watch Spanish coalition talks for a move in local banks or bond yields. Renewed Hormuz disruptions could lift oil and weigh on European rate-sensitive stocks.",
-  "updateNote": "Futures point higher, but the €28.18 Xetra trigger awaits regular trading.",
-  "validThrough": "2026-12-01",
-  "publishedAt": "2026-12-01T06:35:09Z",
-  "review": "Aixtron closed below €28.18 on Monday. The Tuesday entry still needs a fresh test after the open.",
-  "decisionNote": "Wait for Aixtron’s Xetra breakout and retest after 09:30 Munich. Stand aside if the stock is above €28.35.",
-  "usNote": "Monday’s US AI rebound is a tailwind for European chip stocks. At 15:15 Munich, check fresh US quotes. Reassess Micron after JOLTS at 16:00 and its investor appearance at 16:15. The old $660 Micron limit has expired. Marvell’s earnings call is at 22:30 Munich."
+  "caveat": "Benchmarks and the stock reference are Tuesday cash closes. The warrant terms were issuer-confirmed. Wednesday broker availability and warrant bid/ask are unverified.",
+  "sessionDate": "2026-12-02",
+  "observation": "Tuesday cash closes: DAX 25,558.80 (+0.73%), STOXX Europe 600 648.76 (+0.75%). Eurostat’s November flash inflation eased from 4.0% to 3.7%. Wednesday’s early Asian session saw a chip rebound, while Reuters reported US equity futures weakening. A timestamped early Eurex quote was unavailable.",
+  "implication": "Lufthansa is the top PUT watch at 62/100 conviction. Recheck after 09:30 Munich for a break below €8.46 on Xetra while Brent stays firm. Pass below €8.39. Tuesday’s Aixtron entry window has ended.",
+  "geopolitics": "Reuters reported rising oil after attacks on shipping through the Strait of Hormuz. Follow the same Brent contract against its prior settlement. An oil reversal weakens the airline PUT thesis even if the stock approaches support.",
+  "updateNote": "The trigger requires Wednesday’s regular Xetra session. The warrant listing and spread in Trade Republic are unverified.",
+  "validThrough": "2026-12-02",
+  "publishedAt": "2026-12-02T06:29:46Z",
+  "review": "Aixtron traded above Tuesday’s €28.18 trigger and reached €28.85. The €28.62 Xetra close was beyond the €28.35 chase limit. The intraday retest is unconfirmed. Wait for a new entry range.",
+  "decisionNote": "Wait for a Lufthansa breakdown and a failed rebound at €8.46. Pass if the stock gaps below €8.39 or Brent reverses.",
+  "usNote": "US futures were weaker in early Asian trading. Marvell reported $3.155 billion quarterly revenue and raised its fiscal 2028 revenue outlook. At 15:15 Munich, check AI and memory names against current quotes and the 14:15 ADP release. Review Treasury yields again before any multi-day idea ahead of Friday payrolls."
 }
