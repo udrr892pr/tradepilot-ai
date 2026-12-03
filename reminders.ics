@@ -5,57 +5,57 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:TradePilot Reminders
 NAME:TradePilot Reminders
 BEGIN:VEVENT
-UID:f03cb2bd1399e81eff3135412d5c3493@udrr892pr.github.io
-DTSTAMP:20261202T000000Z
-DTSTART:20261202T073000Z
-SUMMARY:Swiss consumer prices
-DESCRIPTION:Watch EUR/CHF and Swiss exporter shares if the inflation print 
- shifts expectations for the SNB.\nOpen TradePilot: https://udrr892pr.githu
- b.io/tradepilot-ai/#calendar
+UID:b22fab9337d870220b63360a4271aa11@udrr892pr.github.io
+DTSTAMP:20261203T000000Z
+DTSTART:20261203T090000Z
+SUMMARY:Euro-area services PMI
+DESCRIPTION:A material revision can move the euro and consumer shares. Chec
+ k Inditex again after 10:15 Munich.\nOpen TradePilot: https://udrr892pr.gi
+ thub.io/tradepilot-ai/#calendar
 URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Swiss consumer prices
+DESCRIPTION:Euro-area services PMI
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:13d0c6908c6c02f7fa383cec4737063c@udrr892pr.github.io
-DTSTAMP:20261202T000000Z
-DTSTART:20261202T100000Z
-SUMMARY:Euro-area unemployment
-DESCRIPTION:September unemployment was 6.5%. The October release tests dema
- nd after softer November inflation. Watch the euro and German yields if it
-  surprises.\nOpen TradePilot: https://udrr892pr.github.io/tradepilot-ai/#c
- alendar
+UID:e5bc238598918d558519b6913aefc7fe@udrr892pr.github.io
+DTSTAMP:20261203T000000Z
+DTSTART:20261203T100000Z
+SUMMARY:Euro-area producer prices
+DESCRIPTION:Watch whether producer-price surprises move German yields or th
+ e euro\, especially after recent energy volatility.\nOpen TradePilot: http
+ s://udrr892pr.github.io/tradepilot-ai/#calendar
 URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Euro-area unemployment
+DESCRIPTION:Euro-area producer prices
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:f064be839d4e6aef083941f9fde8c75e@udrr892pr.github.io
-DTSTAMP:20261202T000000Z
-DTSTART:20261202T131500Z
-SUMMARY:US ADP private payrolls
-DESCRIPTION:Watch Treasury yields and rate-sensitive stocks. The official N
- ovember employment report is Friday.\nOpen TradePilot: https://udrr892pr.g
- ithub.io/tradepilot-ai/#calendar
+UID:94a2ec81aa27c30d570b0e34736f8f8f@udrr892pr.github.io
+DTSTAMP:20261203T000000Z
+DTSTART:20261203T150000Z
+SUMMARY:Nvidia CEO Senate hearing
+DESCRIPTION:Watch statements on export controls and check the reaction in N
+ vidia and European chip names. US ISM services is due at the same time and
+  can also move yields.\nOpen TradePilot: https://udrr892pr.github.io/trade
+ pilot-ai/#calendar
 URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:US ADP private payrolls
+DESCRIPTION:Nvidia CEO Senate hearing
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:63b0bd341f895472e37d8e96ae589e6f@udrr892pr.github.io
-DTSTAMP:20261202T000000Z
+DTSTAMP:20261203T000000Z
 DTSTART:20261204T133000Z
 SUMMARY:US employment report
 DESCRIPTION:Compare payrolls\, wages and unemployment with consensus. Watch
@@ -70,13 +70,13 @@ DESCRIPTION:US employment report
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:6f2e0f703b966c5d6fc3da51f005d2e0@udrr892pr.github.io
-DTSTAMP:20261202T000000Z
-DTSTART:20261202T064500Z
+UID:f3cd677b3531c975250911cf4b6eb26b@udrr892pr.github.io
+DTSTAMP:20261203T000000Z
+DTSTART:20261203T064500Z
 SUMMARY:Europe pre-market check
-DESCRIPTION:Read the Lufthansa PUT setup and verify the live Brent directio
- n. Recheck the €8.46 Xetra trigger after 09:30 Munich.\nOpen TradePilot:
-  https://udrr892pr.github.io/tradepilot-ai/#calendar
+DESCRIPTION:Review European futures and Inditex’s €59 stock trigger. Re
+ check Madrid after 10:15 Munich.\nOpen TradePilot: https://udrr892pr.githu
+ b.io/tradepilot-ai/#calendar
 URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -86,13 +86,13 @@ DESCRIPTION:Europe pre-market check
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:3fc42b065870d653521febc64c307b9e@udrr892pr.github.io
-DTSTAMP:20261202T000000Z
-DTSTART:20261202T141500Z
+UID:ce2637ed5d64891cc4acd1303985353b@udrr892pr.github.io
+DTSTAMP:20261203T000000Z
+DTSTART:20261203T141500Z
 SUMMARY:US pre-market check
-DESCRIPTION:Check the market response to ADP and Marvell’s latest results
-  before reassessing technology names.\nOpen TradePilot: https://udrr892pr.
- github.io/tradepilot-ai/#calendar
+DESCRIPTION:Check fresh Nvidia and chip quotes ahead of the 16:00 Munich Se
+ nate hearing and US ISM services report.\nOpen TradePilot: https://udrr892
+ pr.github.io/tradepilot-ai/#calendar
 URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
 TRANSP:TRANSPARENT
 BEGIN:VALARM

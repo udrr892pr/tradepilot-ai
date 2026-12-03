@@ -1,114 +1,114 @@
 {
   "schema": 1,
-  "date": "2026-12-02",
-  "session": "Wednesday, 2 December 2026",
+  "date": "2026-12-03",
+  "session": "Thursday, 3 December 2026",
   "kind": "European pre-market briefing",
-  "title": "Wednesday European pre-market brief",
-  "summary": "Tuesday’s German and European benchmarks rose, but Lufthansa underperformed after a downgrade. Overnight oil strength puts airlines back in focus. At the open, compare Lufthansa with IAG and Air France-KLM and check whether higher oil is lifting Shell, TotalEnergies and Eni. In Amsterdam, watch ASML for any follow-through from the overnight chip rebound.",
+  "title": "Thursday European pre-market brief",
+  "summary": "In Germany, watch Jenoptik’s Capital Markets Day after it published new medium-term targets. In France and the Netherlands, Safran and Amsterdam-listed Theon confirmed deal talks. Watch for defence follow-through after the rally. Spanish retailer Inditex offers a conditional recovery setup after its results.",
   "market": [
     {
       "symbol": "DAX:XETR",
-      "value": 25558.8,
-      "observedOn": "2026-12-01",
-      "source": "https://www.comdirect.de/inf/news/detail.html?CIF_Check=true&ID_NEWS=1170354614"
+      "value": 25801.24,
+      "observedOn": "2026-12-02",
+      "source": "https://www.tagesschau.de/wirtschaft/boersenkurse/204422780/"
     },
     {
       "symbol": "SXXP",
-      "value": 648.76,
-      "observedOn": "2026-12-01",
-      "source": "https://ch.marketscreener.com/kurs/index/STOXX-EUROPE-600-EUR-7477/kurse/"
+      "value": 656.02,
+      "observedOn": "2026-12-02",
+      "source": "https://www.investing.com/indices/stoxx-600-historical-data"
     }
   ],
   "checkpoints": [
     {
-      "id": "germany-premarket-2026-12-02",
+      "id": "germany-premarket-2026-12-03",
       "name": "Europe pre-market check",
-      "startsAt": "2026-12-02T06:45:00Z",
-      "impact": "Read the Lufthansa PUT setup and verify the live Brent direction. Recheck the €8.46 Xetra trigger after 09:30 Munich.",
+      "startsAt": "2026-12-03T06:45:00Z",
+      "impact": "Review European futures and Inditex’s €59 stock trigger. Recheck Madrid after 10:15 Munich.",
       "reminderMinutes": 0
     },
     {
-      "id": "us-premarket-2026-12-02",
+      "id": "us-premarket-2026-12-03",
       "name": "US pre-market check",
-      "startsAt": "2026-12-02T14:15:00Z",
-      "impact": "Check the market response to ADP and Marvell’s latest results before reassessing technology names.",
+      "startsAt": "2026-12-03T14:15:00Z",
+      "impact": "Check fresh Nvidia and chip quotes ahead of the 16:00 Munich Senate hearing and US ISM services report.",
       "reminderMinutes": 0
     }
   ],
   "setups": [
     {
-      "name": "Lufthansa (LHA)",
-      "instrument": "PUT Optionsschein candidate",
+      "name": "Inditex (ITX)",
+      "instrument": "CALL Optionsschein candidate",
       "region": "Europe",
       "status": "Developing",
       "horizon": "1–3 sessions",
-      "recheckAt": "2026-12-02T08:30:00Z",
-      "shortReason": "Lufthansa fell 2.14% as the DAX rose. A downgrade and firmer oil put Tuesday’s low at €8.464 in focus.",
-      "why": "Lufthansa closed at €8.58 on Xetra, down 2.14% while the DAX rose 0.73%. JPMorgan cut it to Underweight, citing competition and execution risk. Brent rose overnight after renewed Hormuz disruption. Lufthansa’s fuel hedges can cushion the effect, which makes price confirmation important.",
-      "trigger": "Between 09:30 and 11:15 Munich, wait for a 15-minute Xetra close below €8.46 and a failed rebound at that level. Brent must still be above its previous settlement on the same contract. The stock entry zone is €8.39–€8.46.",
-      "target": "Risk-based stock checkpoints are €8.24 and €8.10. From a hypothetical €8.44 stock entry those are declines of about 2.4% and 4.0%.",
-      "risk": "A 15-minute Xetra close above €8.64 invalidates the setup. An oil reversal, stronger airline peers or a company-specific rebound can cause a squeeze above Tuesday’s high.",
-      "avoid": "Pass below €8.39, on a recovery above €8.46 before entry, or if Brent gives back its gains. Check the exact Trade Republic listing and current bid, ask and spread.",
-      "confidence": 62,
-      "confidenceBasis": "Tuesday’s relative weakness, the downgrade and the oil move support a modest bearish bias. The stock held above its session low at the close, and fuel hedging can soften the pressure. The score describes conviction in the stock direction.",
+      "recheckAt": "2026-12-03T09:15:00Z",
+      "shortReason": "Inditex reported 8% November sales growth at constant currency through the 28th. Wednesday’s high did not hold.",
+      "why": "Inditex reported 8% constant-currency sales growth from 1–28 November and 9.6% growth in third-quarter gross profit. The shares gained 1.8% to €58.74 in Madrid, but fell back from €60.18. A reclaim of Wednesday’s €59 opening level would make a fresh test of the high plausible.",
+      "trigger": "From 10:15 Munich, wait for a 15-minute Madrid close above €59 and a pullback that holds €59. The stock entry zone is €59–€59.25. For a signal between 10:45 and 11:15 Munich, wait until after 11:15 and recheck.",
+      "target": "Stock checkpoints are €60.18 (Wednesday’s high) and €60.80 (the reported 52-week high). From a hypothetical €59.10 entry, they are about +1.8% and +2.9%.",
+      "risk": "A 15-minute Madrid close below €58.55 invalidates the setup. A weak services reading, stronger yields or another rejection of the earnings rally could bring the stock back toward the previous close.",
+      "avoid": "Pass above €59.25, on a failed €59 retest or a break below €58.55. Check the exact Trade Republic listing and its displayed bid, ask and spread before considering the warrant.",
+      "confidence": 59,
+      "confidenceBasis": "Reported November sales growth supports the bullish bias. The stock gave back much of its first reaction and closed below the trigger. The score measures conviction in the share direction.",
       "entryLevels": {
-        "trigger": 8.46,
-        "lastEntry": 8.39,
-        "invalidation": 8.64,
+        "trigger": 59,
+        "lastEntry": 59.25,
+        "invalidation": 58.55,
         "currency": "EUR",
-        "source": "https://de.marketscreener.com/kurs/aktie/LUFTHANSA-436827/kurse/?iSubCodezb=35806815"
+        "source": "https://ng.investing.com/equities/inditex-historical-data"
       },
       "reference": {
-        "label": "€8.58 Xetra auction close · Tue 1 Dec, 17:35 Munich · high €8.636 · low €8.464",
-        "source": "https://de.marketscreener.com/kurs/aktie/LUFTHANSA-436827/kurse/?iSubCodezb=35806815"
+        "label": "€58.74 Madrid cash close · Wed 2 Dec, 17:35 Munich · high €60.18 · low €58.56",
+        "source": "https://es.investing.com/equities/inditex?cid=32259"
       },
-      "source": "https://www.finanznachrichten.de/nachrichten-2026-12/70267584-analyse-flash-jpmorgan-senkt-lufthansa-auf-underweight-und-ziel-auf-6-50-euro-016.htm",
+      "source": "https://www.inditex.com/itxcomweb/us/en/press/news-detail/dffef46d-36a5-47d7-8058-f505302d3088/interim-nine-months-2026-results",
       "outlook": {
         "days": 3,
-        "favorable": "The stock reaches €8.24–€8.10, about −2.4% to −4.0% from €8.44, if the breakdown holds and oil stays firm.",
-        "base": "The stock trades around €8.35–€8.46, roughly flat to −1%, if selling stalls below the breakdown level.",
-        "adverse": "The stock recovers toward €8.64–€8.77, about +2.4% to +3.9%. The setup is invalidated above €8.64 on a 15-minute close."
+        "favorable": "The stock reaches €60.18–€60.80, about +1.8% to +2.9% from €59.10, if buyers defend the retest.",
+        "base": "The stock holds roughly €59–€59.70, about flat to +1%, if demand stabilises but follow-through is limited.",
+        "adverse": "The stock slips toward €58.55–€57.70, about −0.9% to −2.4%. A 15-minute close below €58.55 invalidates the setup."
       },
-      "reassess": "Check after 09:30 Munich. If there is no clean signal by 11:15, wait for a new plan. Reassess any open risk before Friday’s 14:30 Munich US payrolls.",
+      "reassess": "First check at 10:15 Munich, then after 11:15. Skip the morning plan if no clean entry by noon. Reassess open risk before Friday’s 14:30 payrolls.",
       "product": {
         "family": "Optionsschein",
-        "underlying": "LHA",
-        "type": "PUT",
+        "underlying": "ITX",
+        "type": "CALL",
         "issuer": "Société Générale",
-        "isin": "DE000FH0CND8",
-        "wkn": "FH0CND",
-        "strike": 8,
-        "ratio": 1,
+        "isin": "DE000FG9UV27",
+        "wkn": "FG9UV2",
+        "strike": 60,
+        "ratio": 0.1,
         "currency": "EUR",
         "settlement": "EUR",
         "finalValuation": true,
-        "expiresAt": "2027-12-17T00:00:00+01:00",
-        "checkedAt": "2026-12-02T06:29:46Z",
-        "issuerSource": "https://www.sg-zertifikate.de/product-details/fh0cnd"
+        "expiresAt": "2027-06-18T00:00:00+02:00",
+        "checkedAt": "2026-12-03T06:37:04Z",
+        "issuerSource": "https://www.sg-zertifikate.de/product-details/fg9uv2"
       }
     }
   ],
   "events": [
     {
-      "id": "swiss-cpi-2026-11",
-      "name": "Swiss consumer prices",
-      "startsAt": "2026-12-02T07:30:00Z",
-      "impact": "Watch EUR/CHF and Swiss exporter shares if the inflation print shifts expectations for the SNB.",
-      "source": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/36353838/master#page=2"
+      "id": "euro-area-services-pmi-2026-11",
+      "name": "Euro-area services PMI",
+      "startsAt": "2026-12-03T09:00:00Z",
+      "impact": "A material revision can move the euro and consumer shares. Check Inditex again after 10:15 Munich.",
+      "source": "https://www.pmi.spglobal.com/Public/Release/ReleaseDates"
     },
     {
-      "id": "euro-area-unemployment-2026-10",
-      "name": "Euro-area unemployment",
-      "startsAt": "2026-12-02T10:00:00Z",
-      "impact": "September unemployment was 6.5%. The October release tests demand after softer November inflation. Watch the euro and German yields if it surprises.",
-      "source": "https://ec.europa.eu/eurostat/en/news/euro-indicators/release-calendar"
+      "id": "euro-area-ppi-2026-10",
+      "name": "Euro-area producer prices",
+      "startsAt": "2026-12-03T10:00:00Z",
+      "impact": "Watch whether producer-price surprises move German yields or the euro, especially after recent energy volatility.",
+      "source": "https://ec.europa.eu/eurostat/web/main/news/euro-indicators/release-calendar?start=1797202800000&type=dayGridWeek"
     },
     {
-      "id": "us-adp-2026-11",
-      "name": "US ADP private payrolls",
-      "startsAt": "2026-12-02T13:15:00Z",
-      "impact": "Watch Treasury yields and rate-sensitive stocks. The official November employment report is Friday.",
-      "source": "https://mediacenter.adp.com/2026-11-04-ADP-National-Employment-Report-Private-Sector-Employment-Increased-by-86%2C000-Jobs-in-October"
+      "id": "us-chip-export-hearing-2026-12-03",
+      "name": "Nvidia CEO Senate hearing",
+      "startsAt": "2026-12-03T15:00:00Z",
+      "impact": "Watch statements on export controls and check the reaction in Nvidia and European chip names. US ISM services is due at the same time and can also move yields.",
+      "source": "https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls"
     },
     {
       "time": "Fri 4 Dec · 14:30 Munich",
@@ -119,71 +119,74 @@
     }
   ],
   "next": [
-    "07:45 Munich · Read the European briefing and check Brent and Eurex futures.",
-    "08:30 Munich · Watch Swiss inflation and EUR/CHF.",
-    "After 09:30 Munich · Check Lufthansa’s €8.46 Xetra threshold and whether Brent stays firm.",
-    "11:15 Munich · Review the 11:00 euro-area jobs release and pass on a stale entry.",
-    "15:15 Munich · Review US pre-market after ADP."
+    "07:45 Munich · Read the European briefing and check current futures.",
+    "At the open · Watch Jenoptik and defence follow-through. Compare Spain and Italy’s services readings with the broader euro-area release.",
+    "10:15 Munich · Check Inditex against €59 in Madrid and revisit after 11:15 if producer prices move rates.",
+    "15:15 Munich · Check US pre-market ahead of the 16:00 hearing and ISM release."
   ],
   "sources": [
     {
-      "name": "Morning markets · Reuters",
-      "url": "https://www.reuters.com/world/china/global-markets-view-europe-2026-12-02/"
+      "name": "Morning futures · Reuters",
+      "url": "https://www.reuters.com/world/americas/global-markets-view-europe-2026-12-03/"
     },
     {
-      "name": "Asia and Hormuz oil reaction · Reuters",
-      "url": "https://www.reuters.com/world/china/global-markets-global-markets-2026-12-02/"
+      "name": "Oil and Asian session · Reuters",
+      "url": "https://www.reuters.com/world/china/global-markets-wrapup-1-2026-12-03/"
     },
     {
-      "name": "DAX cash close · dpa-AFX",
-      "url": "https://www.comdirect.de/inf/news/detail.html?CIF_Check=true&ID_NEWS=1170354614"
+      "name": "DAX cash close · Tagesschau",
+      "url": "https://www.tagesschau.de/wirtschaft/boersenkurse/204422780/"
     },
     {
-      "name": "European share close · Reuters",
-      "url": "https://www.reuters.com/legal/legalindustry/european-shares-gain-strength-banks-commodity-shares-2026-12-01/"
+      "name": "European cash close and defence · Reuters",
+      "url": "https://www.marketscreener.com/news/european-shares-end-at-two-week-high-on-defence-boost-ce7851dcde8ef521"
     },
     {
-      "name": "DAX futures · Eurex",
-      "url": "https://www.eurexgroup.com/ex-en/markets/idx/dax/DAX-Futures-139902"
+      "name": "Lufthansa Xetra history · Investing.com",
+      "url": "https://de.investing.com/equities/dt-lufthansa-historical-data"
     },
     {
-      "name": "Aixtron Xetra trading range · finanzen.net",
-      "url": "https://www.finanzen.net/boersenplaetze/aixtron"
+      "name": "Inditex Madrid stock history · Investing.com",
+      "url": "https://ng.investing.com/equities/inditex-historical-data"
     },
     {
-      "name": "Lufthansa Xetra trading range · MarketScreener",
-      "url": "https://de.marketscreener.com/kurs/aktie/LUFTHANSA-436827/kurse/?iSubCodezb=35806815"
+      "name": "Inditex results · Company release",
+      "url": "https://www.inditex.com/itxcomweb/us/en/press/news-detail/dffef46d-36a5-47d7-8058-f505302d3088/interim-nine-months-2026-results"
     },
     {
-      "name": "Lufthansa downgrade · dpa-AFX",
-      "url": "https://www.finanznachrichten.de/nachrichten-2026-12/70267584-analyse-flash-jpmorgan-senkt-lufthansa-auf-underweight-und-ziel-auf-6-50-euro-016.htm"
+      "name": "Inditex CALL terms · Société Générale",
+      "url": "https://www.sg-zertifikate.de/product-details/fg9uv2"
     },
     {
-      "name": "Lufthansa fuel hedge disclosure · Lufthansa Group",
-      "url": "https://investor-relations.lufthansagroup.com/fileadmin/downloads/en/presentations/3Q-26_Results_Presentation_update.pdf#page=30"
+      "name": "Jenoptik targets · Company release",
+      "url": "https://www.jenoptik.com/news/pressreleases/2026/12/02/new-medium-term-targets"
     },
     {
-      "name": "Lufthansa PUT terms · Société Générale",
-      "url": "https://www.sg-zertifikate.de/product-details/fh0cnd"
+      "name": "Safran discussions · Theon",
+      "url": "https://media.theon.com/5behoedz/press-release-theon-safran_vff.pdf#page=1"
     },
     {
-      "name": "November flash inflation · Eurostat",
-      "url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-01122026-ap"
+      "name": "Euro-area unemployment · Eurostat",
+      "url": "https://ec.europa.eu/eurostat/en/web/products-euro-indicators/w/3-02122026-ap"
     },
     {
-      "name": "Marvell earnings · SEC filing",
-      "url": "https://www.sec.gov/Archives/edgar/data/1835632/000110465926133339/tm2630963d1_ex99-1.htm"
+      "name": "Private jobs · ADP",
+      "url": "https://mediacenter.adp.com/2026-12-02-ADP-National-Employment-Report-Private-Sector-Employment-Increased-by-76%2C000-Jobs-in-November"
+    },
+    {
+      "name": "US services report schedule · ISM",
+      "url": "https://www.ismworld.org/supply-management-news-and-reports/reports/ism-pmi-reports/services/october/"
     }
   ],
-  "caveat": "Benchmarks and the stock reference are Tuesday cash closes. The warrant terms were issuer-confirmed. Wednesday broker availability and warrant bid/ask are unverified.",
-  "sessionDate": "2026-12-02",
-  "observation": "Tuesday cash closes: DAX 25,558.80 (+0.73%), STOXX Europe 600 648.76 (+0.75%). Eurostat’s November flash inflation eased from 4.0% to 3.7%. Wednesday’s early Asian session saw a chip rebound, while Reuters reported US equity futures weakening. A timestamped early Eurex quote was unavailable.",
-  "implication": "Lufthansa is the top PUT watch at 62/100 conviction. Recheck after 09:30 Munich for a break below €8.46 on Xetra while Brent stays firm. Pass below €8.39. Tuesday’s Aixtron entry window has ended.",
-  "geopolitics": "Reuters reported rising oil after attacks on shipping through the Strait of Hormuz. Follow the same Brent contract against its prior settlement. An oil reversal weakens the airline PUT thesis even if the stock approaches support.",
-  "updateNote": "The trigger requires Wednesday’s regular Xetra session. The warrant listing and spread in Trade Republic are unverified.",
-  "validThrough": "2026-12-02",
-  "publishedAt": "2026-12-02T06:29:46Z",
-  "review": "Aixtron traded above Tuesday’s €28.18 trigger and reached €28.85. The €28.62 Xetra close was beyond the €28.35 chase limit. The intraday retest is unconfirmed. Wait for a new entry range.",
-  "decisionNote": "Wait for a Lufthansa breakdown and a failed rebound at €8.46. Pass if the stock gaps below €8.39 or Brent reverses.",
-  "usNote": "US futures were weaker in early Asian trading. Marvell reported $3.155 billion quarterly revenue and raised its fiscal 2028 revenue outlook. At 15:15 Munich, check AI and memory names against current quotes and the 14:15 ADP release. Review Treasury yields again before any multi-day idea ahead of Friday payrolls."
+  "caveat": "Index and share references are Wednesday cash closes. Futures are Thursday’s early snapshot. Live warrant bid, ask and Trade Republic availability are unverified.",
+  "sessionDate": "2026-12-03",
+  "observation": "Wednesday cash closes were 25,801.24 for the DAX (+0.95%) and 656.02 for the STOXX Europe 600 (+1.12%). Reuters reported early futures at 06:33 Munich with DAX flat, pan-European futures up 0.1% and FTSE futures down 0.2%. Euro-area unemployment rose from 6.5% to 6.6% in October.",
+  "implication": "DAX futures were flat early. Inditex is the top CALL watch at 59/100 conviction. After 10:15 Munich, look for a Madrid recovery above €59 and a retest. Pass above €59.25.",
+  "geopolitics": "Continued disruption in the Strait of Hormuz is a risk for fuel costs and inflation. Reuters reported Brent down 0.9% to $95.33 in early Asian trade after three days of gains. ASML remains sensitive to headlines on proposed US chip export controls.",
+  "updateNote": "The Madrid trigger awaits Thursday’s session. The issuer confirms the warrant terms. Trade Republic listing and spread still need checking.",
+  "validThrough": "2026-12-03",
+  "publishedAt": "2026-12-03T06:37:04Z",
+  "review": "Lufthansa’s Wednesday Xetra low was €8.588, above the €8.46 PUT trigger. It closed at €8.688, above the €8.64 invalidation level. The PUT never triggered.",
+  "decisionNote": "Wait for Inditex to reclaim €59 in Madrid after 10:15 Munich. If it passes €59.25 before confirmation, wait for a new setup.",
+  "usNote": "ADP reported 76,000 US private jobs in November. At 15:15 Munich, review fresh US chip quotes. Nvidia was weaker after hours and Jensen Huang’s Senate export-controls hearing starts at 16:00 Munich, alongside US ISM services. Review the reaction before using a chip setup. Official US payrolls follow Friday at 14:30 Munich."
 }
