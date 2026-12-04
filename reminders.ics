@@ -5,62 +5,31 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:TradePilot Reminders
 NAME:TradePilot Reminders
 BEGIN:VEVENT
-UID:b22fab9337d870220b63360a4271aa11@udrr892pr.github.io
-DTSTAMP:20261203T000000Z
-DTSTART:20261203T090000Z
-SUMMARY:Euro-area services PMI
-DESCRIPTION:A material revision can move the euro and consumer shares. Chec
- k Inditex again after 10:15 Munich.\nOpen TradePilot: https://udrr892pr.gi
- thub.io/tradepilot-ai/#calendar
+UID:d13dbed920ebbbcf7ac5a37f18d9993e@udrr892pr.github.io
+DTSTAMP:20261204T000000Z
+DTSTART:20261204T100000Z
+SUMMARY:Euro-area retail sales
+DESCRIPTION:October sales are a check on consumer demand. Watch retail shar
+ es and the euro\, then review Alstom after 11:15 if the release disrupts t
+ he setup.\nOpen TradePilot: https://udrr892pr.github.io/tradepilot-ai/#cal
+ endar
 URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Euro-area services PMI
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:e5bc238598918d558519b6913aefc7fe@udrr892pr.github.io
-DTSTAMP:20261203T000000Z
-DTSTART:20261203T100000Z
-SUMMARY:Euro-area producer prices
-DESCRIPTION:Watch whether producer-price surprises move German yields or th
- e euro\, especially after recent energy volatility.\nOpen TradePilot: http
- s://udrr892pr.github.io/tradepilot-ai/#calendar
-URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Euro-area producer prices
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:94a2ec81aa27c30d570b0e34736f8f8f@udrr892pr.github.io
-DTSTAMP:20261203T000000Z
-DTSTART:20261203T150000Z
-SUMMARY:Nvidia CEO Senate hearing
-DESCRIPTION:Watch statements on export controls and check the reaction in N
- vidia and European chip names. US ISM services is due at the same time and
-  can also move yields.\nOpen TradePilot: https://udrr892pr.github.io/trade
- pilot-ai/#calendar
-URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Nvidia CEO Senate hearing
+DESCRIPTION:Euro-area retail sales
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:63b0bd341f895472e37d8e96ae589e6f@udrr892pr.github.io
-DTSTAMP:20261203T000000Z
+DTSTAMP:20261204T000000Z
 DTSTART:20261204T133000Z
 SUMMARY:US employment report
-DESCRIPTION:Compare payrolls\, wages and unemployment with consensus. Watch
-  bond yields\, Nasdaq and gold.\nOpen TradePilot: https://udrr892pr.github
- .io/tradepilot-ai/#calendar
+DESCRIPTION:Compare payrolls\, wages and unemployment with expectations. Lo
+ ok at the first move in US Treasury yields\, EUR/USD and equity futures be
+ fore reassessing.\nOpen TradePilot: https://udrr892pr.github.io/tradepilot
+ -ai/#calendar
 URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -70,13 +39,13 @@ DESCRIPTION:US employment report
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:f3cd677b3531c975250911cf4b6eb26b@udrr892pr.github.io
-DTSTAMP:20261203T000000Z
-DTSTART:20261203T064500Z
+UID:886173c556274286075cba33517e9946@udrr892pr.github.io
+DTSTAMP:20261204T000000Z
+DTSTART:20261204T064500Z
 SUMMARY:Europe pre-market check
-DESCRIPTION:Review European futures and Inditex’s €59 stock trigger. Re
- check Madrid after 10:15 Munich.\nOpen TradePilot: https://udrr892pr.githu
- b.io/tradepilot-ai/#calendar
+DESCRIPTION:Check Eurex futures and review the Alstom CALL watch. Recheck t
+ he Paris share after 09:30 Munich.\nOpen TradePilot: https://udrr892pr.git
+ hub.io/tradepilot-ai/#calendar
 URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -86,13 +55,13 @@ DESCRIPTION:Europe pre-market check
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:ce2637ed5d64891cc4acd1303985353b@udrr892pr.github.io
-DTSTAMP:20261203T000000Z
-DTSTART:20261203T141500Z
+UID:b2d99fa6e50b019cf2f8e2d25b34bae5@udrr892pr.github.io
+DTSTAMP:20261204T000000Z
+DTSTART:20261204T141500Z
 SUMMARY:US pre-market check
-DESCRIPTION:Check fresh Nvidia and chip quotes ahead of the 16:00 Munich Se
- nate hearing and US ISM services report.\nOpen TradePilot: https://udrr892
- pr.github.io/tradepilot-ai/#calendar
+DESCRIPTION:Review the 14:30 Munich employment report and compare fresh fut
+ ures and Treasury yields.\nOpen TradePilot: https://udrr892pr.github.io/tr
+ adepilot-ai/#calendar
 URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
 TRANSP:TRANSPARENT
 BEGIN:VALARM

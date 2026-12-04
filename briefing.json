@@ -1,192 +1,174 @@
 {
   "schema": 1,
-  "date": "2026-12-03",
-  "session": "Thursday, 3 December 2026",
+  "date": "2026-12-04",
+  "session": "Friday, 4 December 2026",
   "kind": "European pre-market briefing",
-  "title": "Thursday European pre-market brief",
-  "summary": "In Germany, watch Jenoptik’s Capital Markets Day after it published new medium-term targets. In France and the Netherlands, Safran and Amsterdam-listed Theon confirmed deal talks. Watch for defence follow-through after the rally. Spanish retailer Inditex offers a conditional recovery setup after its results.",
+  "title": "Friday European pre-market brief",
+  "summary": "German and broader European indices barely moved Thursday. Alstom’s new UK rail order gives it a company-specific catalyst. In Amsterdam, follow Theon after Safran signed a memorandum on a proposed acquisition. Watch STMicroelectronics in Paris and Milan after its photonics deal announcement. Check euro-area retail sales at 11:00 Munich.",
   "market": [
     {
       "symbol": "DAX:XETR",
-      "value": 25801.24,
-      "observedOn": "2026-12-02",
-      "source": "https://www.tagesschau.de/wirtschaft/boersenkurse/204422780/"
+      "value": 25812.68,
+      "observedOn": "2026-12-03",
+      "source": "https://de.marketscreener.com/kurs/index/DAX-7395/kurse/"
     },
     {
       "symbol": "SXXP",
-      "value": 656.02,
-      "observedOn": "2026-12-02",
-      "source": "https://www.investing.com/indices/stoxx-600-historical-data"
+      "value": 656.67,
+      "observedOn": "2026-12-03",
+      "source": "https://www.finanznachrichten.de/nachrichten-2026-12/70300593-european-stocks-finish-choppy-trading-day-slightly-higher-020.htm"
     }
   ],
   "checkpoints": [
     {
-      "id": "germany-premarket-2026-12-03",
+      "id": "germany-premarket-2026-12-04",
       "name": "Europe pre-market check",
-      "startsAt": "2026-12-03T06:45:00Z",
-      "impact": "Review European futures and Inditex’s €59 stock trigger. Recheck Madrid after 10:15 Munich.",
+      "startsAt": "2026-12-04T06:45:00Z",
+      "impact": "Check Eurex futures and review the Alstom CALL watch. Recheck the Paris share after 09:30 Munich.",
       "reminderMinutes": 0
     },
     {
-      "id": "us-premarket-2026-12-03",
+      "id": "us-premarket-2026-12-04",
       "name": "US pre-market check",
-      "startsAt": "2026-12-03T14:15:00Z",
-      "impact": "Check fresh Nvidia and chip quotes ahead of the 16:00 Munich Senate hearing and US ISM services report.",
+      "startsAt": "2026-12-04T14:15:00Z",
+      "impact": "Review the 14:30 Munich employment report and compare fresh futures and Treasury yields.",
       "reminderMinutes": 0
     }
   ],
   "setups": [
     {
-      "name": "Inditex (ITX)",
+      "name": "Alstom (ALO)",
       "instrument": "CALL Optionsschein candidate",
       "region": "Europe",
       "status": "Developing",
       "horizon": "1–3 sessions",
-      "recheckAt": "2026-12-03T09:15:00Z",
-      "shortReason": "Inditex reported 8% November sales growth at constant currency through the 28th. Wednesday’s high did not hold.",
-      "why": "Inditex reported 8% constant-currency sales growth from 1–28 November and 9.6% growth in third-quarter gross profit. The shares gained 1.8% to €58.74 in Madrid, but fell back from €60.18. A reclaim of Wednesday’s €59 opening level would make a fresh test of the high plausible.",
-      "trigger": "From 10:15 Munich, wait for a 15-minute Madrid close above €59 and a pullback that holds €59. The stock entry zone is €59–€59.25. For a signal between 10:45 and 11:15 Munich, wait until after 11:15 and recheck.",
-      "target": "Stock checkpoints are €60.18 (Wednesday’s high) and €60.80 (the reported 52-week high). From a hypothetical €59.10 entry, they are about +1.8% and +2.9%.",
-      "risk": "A 15-minute Madrid close below €58.55 invalidates the setup. A weak services reading, stronger yields or another rejection of the earnings rally could bring the stock back toward the previous close.",
-      "avoid": "Pass above €59.25, on a failed €59 retest or a break below €58.55. Check the exact Trade Republic listing and its displayed bid, ask and spread before considering the warrant.",
-      "confidence": 59,
-      "confidenceBasis": "Reported November sales growth supports the bullish bias. The stock gave back much of its first reaction and closed below the trigger. The score measures conviction in the share direction.",
+      "recheckAt": "2026-12-04T08:30:00Z",
+      "shortReason": "Alstom gained 3.37% after confirming £1.7 billion in UK train contracts. Watch whether €9.50 holds on a retest.",
+      "why": "The Southeastern Metro contracts cover 149 new trains and are worth approximately £1.7 billion. Alstom gained 3.37% to €9.50 on Euronext Paris while the STOXX Europe 600 rose only 0.10%. It pulled back from €9.648, so Friday needs fresh buying.",
+      "trigger": "From 09:30 Munich, wait for a 15-minute Paris close above €9.50 and a pullback that holds €9.50. The stock entry zone is €9.50–€9.54. For a signal between 10:45 and 11:15, wait until after retail sales and recheck.",
+      "target": "Thursday’s €9.648 high is the first barrier. The stock targets are €9.70 near the 18 November high and €9.90 if the breakout extends. From a hypothetical €9.52 entry, these are about +1.9% and +4.0%.",
+      "risk": "A 15-minute Paris close below €9.37 invalidates the setup. That is just below Wednesday’s €9.38 high. A reversal in industrials or a jump in yields after US payrolls can reverse the move.",
+      "avoid": "Pass if the stock trades above €9.54 before entry, fails the €9.50 retest or closes below €9.37. Check the exact Trade Republic listing, bid, ask and spread before considering the warrant.",
+      "confidence": 60,
+      "confidenceBasis": "The confirmed order and Thursday’s relative strength support a modest bullish bias. Much of the news is already reflected in the share price, and the stock faded from its high. The score describes conviction in the underlying direction.",
       "entryLevels": {
-        "trigger": 59,
-        "lastEntry": 59.25,
-        "invalidation": 58.55,
+        "trigger": 9.5,
+        "lastEntry": 9.54,
+        "invalidation": 9.37,
         "currency": "EUR",
-        "source": "https://ng.investing.com/equities/inditex-historical-data"
+        "source": "https://www.boursedirect.fr/fr/marche/euronext-paris/alstom-FR0010220475-ALO-EUR-XPAR/graphiques"
       },
       "reference": {
-        "label": "€58.74 Madrid cash close · Wed 2 Dec, 17:35 Munich · high €60.18 · low €58.56",
-        "source": "https://es.investing.com/equities/inditex?cid=32259"
+        "label": "€9.50 Euronext Paris cash close · Thu 3 Dec, 17:35 Munich · high €9.648 · low €9.310",
+        "source": "https://uk.marketscreener.com/quote/stock/ALSTOM-4607/quotes/"
       },
-      "source": "https://www.inditex.com/itxcomweb/us/en/press/news-detail/dffef46d-36a5-47d7-8058-f505302d3088/interim-nine-months-2026-results",
+      "source": "https://www.alstom.com/press-releases-news/2026/12/alstom-secures-ps17-billion-eur19-billion-contracts-transformation-southeasterns-metro-fleet-united-kingdom",
       "outlook": {
         "days": 3,
-        "favorable": "The stock reaches €60.18–€60.80, about +1.8% to +2.9% from €59.10, if buyers defend the retest.",
-        "base": "The stock holds roughly €59–€59.70, about flat to +1%, if demand stabilises but follow-through is limited.",
-        "adverse": "The stock slips toward €58.55–€57.70, about −0.9% to −2.4%. A 15-minute close below €58.55 invalidates the setup."
+        "favorable": "Alstom reaches €9.70–€9.90, about +1.9% to +4.0% from €9.52, if the stock clears Thursday’s high.",
+        "base": "Alstom trades around €9.50–€9.62, roughly flat to +1%, if buyers hold the entry level but cannot clear resistance.",
+        "adverse": "The share moves toward €9.37–€9.19, about −1.6% to −3.5%. A 15-minute close below €9.37 invalidates the plan."
       },
-      "reassess": "First check at 10:15 Munich, then after 11:15. Skip the morning plan if no clean entry by noon. Reassess open risk before Friday’s 14:30 payrolls.",
+      "reassess": "Check at 09:30 Munich and again at 11:15 if needed. If there is no clean signal by noon, wait for a fresh plan after 14:45. Review risk before payrolls and before the weekend.",
       "product": {
         "family": "Optionsschein",
-        "underlying": "ITX",
+        "underlying": "ALO",
         "type": "CALL",
-        "issuer": "Société Générale",
-        "isin": "DE000FG9UV27",
-        "wkn": "FG9UV2",
-        "strike": 60,
-        "ratio": 0.1,
+        "issuer": "Vontobel",
+        "isin": "DE000BE55910",
+        "wkn": "BE5591",
+        "strike": 8.5,
+        "ratio": 1,
         "currency": "EUR",
         "settlement": "EUR",
-        "finalValuation": true,
-        "expiresAt": "2027-06-18T00:00:00+02:00",
-        "checkedAt": "2026-12-03T06:37:04Z",
-        "issuerSource": "https://www.sg-zertifikate.de/product-details/fg9uv2"
+        "lastTradingDate": "2027-03-19",
+        "expiresAt": "2027-03-19T00:00:00+01:00",
+        "checkedAt": "2026-12-04T06:34:25Z",
+        "issuerSource": "https://markets.vontobel.com/de-de/produkte/hebel/optionsscheine/DE000BE55910"
       }
     }
   ],
   "events": [
     {
-      "id": "euro-area-services-pmi-2026-11",
-      "name": "Euro-area services PMI",
-      "startsAt": "2026-12-03T09:00:00Z",
-      "impact": "A material revision can move the euro and consumer shares. Check Inditex again after 10:15 Munich.",
-      "source": "https://www.pmi.spglobal.com/Public/Release/ReleaseDates"
-    },
-    {
-      "id": "euro-area-ppi-2026-10",
-      "name": "Euro-area producer prices",
-      "startsAt": "2026-12-03T10:00:00Z",
-      "impact": "Watch whether producer-price surprises move German yields or the euro, especially after recent energy volatility.",
-      "source": "https://ec.europa.eu/eurostat/web/main/news/euro-indicators/release-calendar?start=1797202800000&type=dayGridWeek"
-    },
-    {
-      "id": "us-chip-export-hearing-2026-12-03",
-      "name": "Nvidia CEO Senate hearing",
-      "startsAt": "2026-12-03T15:00:00Z",
-      "impact": "Watch statements on export controls and check the reaction in Nvidia and European chip names. US ISM services is due at the same time and can also move yields.",
-      "source": "https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls"
+      "id": "euro-area-retail-trade-2026-10",
+      "name": "Euro-area retail sales",
+      "startsAt": "2026-12-04T10:00:00Z",
+      "impact": "October sales are a check on consumer demand. Watch retail shares and the euro, then review Alstom after 11:15 if the release disrupts the setup.",
+      "source": "https://ec.europa.eu/eurostat/web/main/news/euro-indicators/release-calendar?start=1796598000000&type=dayGridWeek"
     },
     {
       "time": "Fri 4 Dec · 14:30 Munich",
       "name": "US employment report",
-      "impact": "Compare payrolls, wages and unemployment with consensus. Watch bond yields, Nasdaq and gold.",
+      "impact": "Compare payrolls, wages and unemployment with expectations. Look at the first move in US Treasury yields, EUR/USD and equity futures before reassessing.",
       "source": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
       "startsAt": "2026-12-04T13:30:00Z"
     }
   ],
   "next": [
-    "07:45 Munich · Read the European briefing and check current futures.",
-    "At the open · Watch Jenoptik and defence follow-through. Compare Spain and Italy’s services readings with the broader euro-area release.",
-    "10:15 Munich · Check Inditex against €59 in Madrid and revisit after 11:15 if producer prices move rates.",
-    "15:15 Munich · Check US pre-market ahead of the 16:00 hearing and ISM release."
+    "07:45 Munich · Review European futures and overnight context.",
+    "09:30 Munich · Check whether Alstom reclaims €9.50 in Paris.",
+    "11:15 Munich · Reassess after euro-area retail sales. Pass if there is no clean morning setup by noon.",
+    "14:30 Munich · Watch payrolls and the yield reaction. Recheck US pre-market at 15:15."
   ],
   "sources": [
     {
-      "name": "Morning futures · Reuters",
-      "url": "https://www.reuters.com/world/americas/global-markets-view-europe-2026-12-03/"
+      "name": "DAX cash close · MarketScreener",
+      "url": "https://de.marketscreener.com/kurs/index/DAX-7395/kurse/"
     },
     {
-      "name": "Oil and Asian session · Reuters",
-      "url": "https://www.reuters.com/world/china/global-markets-wrapup-1-2026-12-03/"
+      "name": "STOXX 600 cash close · dpa-AFX",
+      "url": "https://www.finanznachrichten.de/nachrichten-2026-12/70300593-european-stocks-finish-choppy-trading-day-slightly-higher-020.htm"
     },
     {
-      "name": "DAX cash close · Tagesschau",
-      "url": "https://www.tagesschau.de/wirtschaft/boersenkurse/204422780/"
+      "name": "European sectors on Thursday · Reuters",
+      "url": "https://ca.marketscreener.com/news/europe-s-stoxx-600-ends-slightly-higher-as-defence-tech-offset-financials-slide-ce7851ddde88ff25"
     },
     {
-      "name": "European cash close and defence · Reuters",
-      "url": "https://www.marketscreener.com/news/european-shares-end-at-two-week-high-on-defence-boost-ce7851dcde8ef521"
+      "name": "DAX futures · Eurex",
+      "url": "https://www.eurexgroup.com/ex-en/markets/idx/dax/DAX-Futures-139902"
     },
     {
-      "name": "Lufthansa Xetra history · Investing.com",
-      "url": "https://de.investing.com/equities/dt-lufthansa-historical-data"
+      "name": "Asia, oil and US overnight · AP",
+      "url": "https://apnews.com/article/241e864d287230b0b68d809d508db46d"
     },
     {
-      "name": "Inditex Madrid stock history · Investing.com",
-      "url": "https://ng.investing.com/equities/inditex-historical-data"
+      "name": "Inditex Madrid closes · Cinco Días",
+      "url": "https://cincodias.elpais.com/mercados/empresas/inditex/historico/"
     },
     {
-      "name": "Inditex results · Company release",
-      "url": "https://www.inditex.com/itxcomweb/us/en/press/news-detail/dffef46d-36a5-47d7-8058-f505302d3088/interim-nine-months-2026-results"
+      "name": "Alstom Paris trading range · Bourse Direct",
+      "url": "https://www.boursedirect.fr/fr/marche/euronext-paris/alstom-FR0010220475-ALO-EUR-XPAR/graphiques"
     },
     {
-      "name": "Inditex CALL terms · Société Générale",
-      "url": "https://www.sg-zertifikate.de/product-details/fg9uv2"
+      "name": "Alstom UK contracts · Company release",
+      "url": "https://www.alstom.com/press-releases-news/2026/12/alstom-secures-ps17-billion-eur19-billion-contracts-transformation-southeasterns-metro-fleet-united-kingdom"
     },
     {
-      "name": "Jenoptik targets · Company release",
-      "url": "https://www.jenoptik.com/news/pressreleases/2026/12/02/new-medium-term-targets"
+      "name": "Alstom CALL terms · Vontobel",
+      "url": "https://markets.vontobel.com/de-de/produkte/hebel/optionsscheine/DE000BE55910"
     },
     {
-      "name": "Safran discussions · Theon",
-      "url": "https://media.theon.com/5behoedz/press-release-theon-safran_vff.pdf#page=1"
+      "name": "Theon proposal · Safran",
+      "url": "https://www.safran-group.com/pressroom/safran-acquire-701-stake-theon-intention-acquire-full-ownership-2026-12-03"
     },
     {
-      "name": "Euro-area unemployment · Eurostat",
-      "url": "https://ec.europa.eu/eurostat/en/web/products-euro-indicators/w/3-02122026-ap"
+      "name": "STMicroelectronics acquisition · SEC filing",
+      "url": "https://www.sec.gov/Archives/edgar/data/932787/000094787126001078/ss7129141_6k.htm"
     },
     {
-      "name": "Private jobs · ADP",
-      "url": "https://mediacenter.adp.com/2026-12-02-ADP-National-Employment-Report-Private-Sector-Employment-Increased-by-76%2C000-Jobs-in-November"
-    },
-    {
-      "name": "US services report schedule · ISM",
-      "url": "https://www.ismworld.org/supply-management-news-and-reports/reports/ism-pmi-reports/services/october/"
+      "name": "Producer prices · Eurostat",
+      "url": "https://ec.europa.eu/eurostat/en/web/products-euro-indicators/w/4-03122026-ap"
     }
   ],
-  "caveat": "Index and share references are Wednesday cash closes. Futures are Thursday’s early snapshot. Live warrant bid, ask and Trade Republic availability are unverified.",
-  "sessionDate": "2026-12-03",
-  "observation": "Wednesday cash closes were 25,801.24 for the DAX (+0.95%) and 656.02 for the STOXX Europe 600 (+1.12%). Reuters reported early futures at 06:33 Munich with DAX flat, pan-European futures up 0.1% and FTSE futures down 0.2%. Euro-area unemployment rose from 6.5% to 6.6% in October.",
-  "implication": "DAX futures were flat early. Inditex is the top CALL watch at 59/100 conviction. After 10:15 Munich, look for a Madrid recovery above €59 and a retest. Pass above €59.25.",
-  "geopolitics": "Continued disruption in the Strait of Hormuz is a risk for fuel costs and inflation. Reuters reported Brent down 0.9% to $95.33 in early Asian trade after three days of gains. ASML remains sensitive to headlines on proposed US chip export controls.",
-  "updateNote": "The Madrid trigger awaits Thursday’s session. The issuer confirms the warrant terms. Trade Republic listing and spread still need checking.",
-  "validThrough": "2026-12-03",
-  "publishedAt": "2026-12-03T06:37:04Z",
-  "review": "Lufthansa’s Wednesday Xetra low was €8.588, above the €8.46 PUT trigger. It closed at €8.688, above the €8.64 invalidation level. The PUT never triggered.",
-  "decisionNote": "Wait for Inditex to reclaim €59 in Madrid after 10:15 Munich. If it passes €59.25 before confirmation, wait for a new setup.",
-  "usNote": "ADP reported 76,000 US private jobs in November. At 15:15 Munich, review fresh US chip quotes. Nvidia was weaker after hours and Jensen Huang’s Senate export-controls hearing starts at 16:00 Munich, alongside US ISM services. Review the reaction before using a chip setup. Official US payrolls follow Friday at 14:30 Munich."
+  "caveat": "Equity levels are Thursday cash observations. Friday Eurex and Trade Republic quotes are unverified. The stock scenarios do not estimate warrant returns.",
+  "sessionDate": "2026-12-04",
+  "observation": "Thursday cash closes: DAX 25,812.68 (+0.04%), STOXX Europe 600 656.67 (+0.10%). Euro-area producer prices rose 1.7% in October from September. AP reported softer Asian equities and US futures at 06:36 Munich. A timestamped Friday Eurex quote was unavailable.",
+  "implication": "The DAX closed nearly flat. Alstom is the top CALL watch at 60/100 conviction. After 09:30 Munich, look for a Paris reclaim of €9.50 and a retest. Pass above €9.54.",
+  "geopolitics": "Brent was down 1% to $92.06 in AP’s 06:36 Munich report. Hormuz shipping disruptions still leave oil-sensitive stocks vulnerable to sudden reversals. US chip-export policy remains important for Dutch and Franco-Italian chip shares after Thursday’s Senate hearing.",
+  "updateNote": "The Paris trigger requires Friday trading. The issuer confirms the warrant terms. Trade Republic availability and bid and ask remain unverified.",
+  "validThrough": "2026-12-04",
+  "publishedAt": "2026-12-04T06:34:25Z",
+  "review": "Inditex traded €59.02–€60.00 Thursday and closed at €59.66 in Madrid. The daily range touched the old entry zone, but the timed retest is unverified. The close was above the €59.25 chase cap. Use a fresh setup.",
+  "decisionNote": "Reassess Alstom from 09:30 Munich. Wait for a confirmed retest of €9.50. Skip if the price has already moved above €9.54 or no clean signal appears by noon.",
+  "usNote": "US futures were lower in AP’s early report following a choppy session during the Nvidia hearing. At 14:30 Munich, check US payrolls, wages and unemployment together. Reassess at 15:15 after Treasury yields and fresh futures have reacted. The report is the main Friday risk for European trades still open."
 }
