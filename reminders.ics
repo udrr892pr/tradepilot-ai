@@ -5,47 +5,45 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:TradePilot Reminders
 NAME:TradePilot Reminders
 BEGIN:VEVENT
-UID:d13dbed920ebbbcf7ac5a37f18d9993e@udrr892pr.github.io
-DTSTAMP:20261204T000000Z
-DTSTART:20261204T100000Z
-SUMMARY:Euro-area retail sales
-DESCRIPTION:October sales are a check on consumer demand. Watch retail shar
- es and the euro\, then review Alstom after 11:15 if the release disrupts t
- he setup.\nOpen TradePilot: https://udrr892pr.github.io/tradepilot-ai/#cal
- endar
+UID:1f789e7efdfac49741bb3b60ae37b0e3@udrr892pr.github.io
+DTSTAMP:20261207T000000Z
+DTSTART:20261207T070000Z
+SUMMARY:German factory orders
+DESCRIPTION:Watch whether German yields and industrial shares respond befor
+ e judging the cash open.\nOpen TradePilot: https://udrr892pr.github.io/tra
+ depilot-ai/#calendar
 URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Euro-area retail sales
+DESCRIPTION:German factory orders
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:63b0bd341f895472e37d8e96ae589e6f@udrr892pr.github.io
-DTSTAMP:20261204T000000Z
-DTSTART:20261204T133000Z
-SUMMARY:US employment report
-DESCRIPTION:Compare payrolls\, wages and unemployment with expectations. Lo
- ok at the first move in US Treasury yields\, EUR/USD and equity futures be
- fore reassessing.\nOpen TradePilot: https://udrr892pr.github.io/tradepilot
- -ai/#calendar
+UID:c94b16a6557d96f695898834b6d05112@udrr892pr.github.io
+DTSTAMP:20261207T000000Z
+DTSTART:20261207T100000Z
+SUMMARY:Euro-area GDP and employment
+DESCRIPTION:Watch EUR/USD and German yields if GDP or employment is revised
+  materially.\nOpen TradePilot: https://udrr892pr.github.io/tradepilot-ai/#
+ calendar
 URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:US employment report
+DESCRIPTION:Euro-area GDP and employment
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:886173c556274286075cba33517e9946@udrr892pr.github.io
-DTSTAMP:20261204T000000Z
-DTSTART:20261204T064500Z
+UID:57d77cb9bf37d042032f4afe5ce083eb@udrr892pr.github.io
+DTSTAMP:20261207T000000Z
+DTSTART:20261207T064500Z
 SUMMARY:Europe pre-market check
-DESCRIPTION:Check Eurex futures and review the Alstom CALL watch. Recheck t
- he Paris share after 09:30 Munich.\nOpen TradePilot: https://udrr892pr.git
- hub.io/tradepilot-ai/#calendar
+DESCRIPTION:Check factory orders at 08:00 Munich. After 09:30\, look for an
+  ASML break and failed retest at €1\,218.60.\nOpen TradePilot: https://u
+ drr892pr.github.io/tradepilot-ai/#calendar
 URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -55,13 +53,13 @@ DESCRIPTION:Europe pre-market check
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:b2d99fa6e50b019cf2f8e2d25b34bae5@udrr892pr.github.io
-DTSTAMP:20261204T000000Z
-DTSTART:20261204T141500Z
+UID:1e0576996137576a6bef5fdec2776130@udrr892pr.github.io
+DTSTAMP:20261207T000000Z
+DTSTART:20261207T141500Z
 SUMMARY:US pre-market check
-DESCRIPTION:Review the 14:30 Munich employment report and compare fresh fut
- ures and Treasury yields.\nOpen TradePilot: https://udrr892pr.github.io/tr
- adepilot-ai/#calendar
+DESCRIPTION:Review any new Nvidia filing and fresh prices after Friday’s 
+ late notice.\nOpen TradePilot: https://udrr892pr.github.io/tradepilot-ai/#
+ calendar
 URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
 TRANSP:TRANSPARENT
 BEGIN:VALARM

@@ -1,174 +1,163 @@
 {
   "schema": 1,
-  "date": "2026-12-04",
-  "session": "Friday, 4 December 2026",
+  "date": "2026-12-07",
+  "session": "Monday, 7 December 2026",
   "kind": "European pre-market briefing",
-  "title": "Friday European pre-market brief",
-  "summary": "German and broader European indices barely moved Thursday. Alstom’s new UK rail order gives it a company-specific catalyst. In Amsterdam, follow Theon after Safran signed a memorandum on a proposed acquisition. Watch STMicroelectronics in Paris and Milan after its photonics deal announcement. Check euro-area retail sales at 11:00 Munich.",
+  "title": "Monday European pre-market brief",
+  "summary": "German factory orders are due at 08:00 Munich. Watch whether Infineon and STMicroelectronics confirm weakness in Amsterdam-listed ASML. Euro-area GDP and employment are due at 11:00 Munich.",
   "market": [
     {
       "symbol": "DAX:XETR",
-      "value": 25812.68,
-      "observedOn": "2026-12-03",
-      "source": "https://de.marketscreener.com/kurs/index/DAX-7395/kurse/"
+      "value": 25917.05,
+      "observedOn": "2026-12-04",
+      "source": "https://finance.yahoo.com/quote/%5EGDAXI/history/"
     },
     {
       "symbol": "SXXP",
-      "value": 656.67,
-      "observedOn": "2026-12-03",
-      "source": "https://www.finanznachrichten.de/nachrichten-2026-12/70300593-european-stocks-finish-choppy-trading-day-slightly-higher-020.htm"
+      "value": 656.6,
+      "observedOn": "2026-12-04",
+      "source": "https://www.investing.com/indices/stoxx-600-historical-data"
     }
   ],
   "checkpoints": [
     {
-      "id": "germany-premarket-2026-12-04",
+      "id": "germany-premarket-2026-12-07",
       "name": "Europe pre-market check",
-      "startsAt": "2026-12-04T06:45:00Z",
-      "impact": "Check Eurex futures and review the Alstom CALL watch. Recheck the Paris share after 09:30 Munich.",
+      "startsAt": "2026-12-07T06:45:00Z",
+      "impact": "Check factory orders at 08:00 Munich. After 09:30, look for an ASML break and failed retest at €1,218.60.",
       "reminderMinutes": 0
     },
     {
-      "id": "us-premarket-2026-12-04",
+      "id": "us-premarket-2026-12-07",
       "name": "US pre-market check",
-      "startsAt": "2026-12-04T14:15:00Z",
-      "impact": "Review the 14:30 Munich employment report and compare fresh futures and Treasury yields.",
+      "startsAt": "2026-12-07T14:15:00Z",
+      "impact": "Review any new Nvidia filing and fresh prices after Friday’s late notice.",
       "reminderMinutes": 0
     }
   ],
   "setups": [
     {
-      "name": "Alstom (ALO)",
-      "instrument": "CALL Optionsschein candidate",
+      "name": "ASML (ASML)",
+      "instrument": "PUT underlying-stock setup",
       "region": "Europe",
       "status": "Developing",
       "horizon": "1–3 sessions",
-      "recheckAt": "2026-12-04T08:30:00Z",
-      "shortReason": "Alstom gained 3.37% after confirming £1.7 billion in UK train contracts. Watch whether €9.50 holds on a retest.",
-      "why": "The Southeastern Metro contracts cover 149 new trains and are worth approximately £1.7 billion. Alstom gained 3.37% to €9.50 on Euronext Paris while the STOXX Europe 600 rose only 0.10%. It pulled back from €9.648, so Friday needs fresh buying.",
-      "trigger": "From 09:30 Munich, wait for a 15-minute Paris close above €9.50 and a pullback that holds €9.50. The stock entry zone is €9.50–€9.54. For a signal between 10:45 and 11:15, wait until after retail sales and recheck.",
-      "target": "Thursday’s €9.648 high is the first barrier. The stock targets are €9.70 near the 18 November high and €9.90 if the breakout extends. From a hypothetical €9.52 entry, these are about +1.9% and +4.0%.",
-      "risk": "A 15-minute Paris close below €9.37 invalidates the setup. That is just below Wednesday’s €9.38 high. A reversal in industrials or a jump in yields after US payrolls can reverse the move.",
-      "avoid": "Pass if the stock trades above €9.54 before entry, fails the €9.50 retest or closes below €9.37. Check the exact Trade Republic listing, bid, ask and spread before considering the warrant.",
-      "confidence": 60,
-      "confidenceBasis": "The confirmed order and Thursday’s relative strength support a modest bullish bias. Much of the news is already reflected in the share price, and the stock faded from its high. The score describes conviction in the underlying direction.",
+      "recheckAt": "2026-12-07T08:30:00Z",
+      "shortReason": "ASML fell 2.28% on Friday and closed below its opening rebound high. Watch for a break of €1,218.60.",
+      "why": "ASML closed at €1,235 in Amsterdam on Friday, down 2.28%, after trading as high as €1,258.60. Infineon fell about 1.73% and STMicroelectronics fell about 3.47%. Early European futures were weaker Monday, and the Nvidia filing adds risk to the sector. ASML recovered substantially from Friday’s low, so the new break must hold.",
+      "trigger": "After 09:30 Munich, wait for a 15-minute Euronext Amsterdam close below €1,218.60 and a failed reclaim of that 2 December high. Look for weak trading in Infineon or STMicroelectronics as confirmation. The stock entry zone is €1,212–€1,218.60. Reassess after 11:15 if the signal appears from 10:45 to 11:15.",
+      "target": "Stock checkpoints are €1,196.80, Friday’s low, and €1,179.60, the 27 November low. From a hypothetical €1,216 stock entry, these are declines of about 1.6% and 3.0%.",
+      "risk": "A 15-minute Amsterdam close above €1,235 invalidates the setup. A recovery in chip peers or a favourable export-policy update can reverse the bearish move.",
+      "avoid": "Pass below €1,212 or if the price reclaims €1,218.60 before entry. The bias is conditional and a warrant listing and current spread would need separate checks.",
+      "confidence": 61,
+      "confidenceBasis": "Friday’s weakness across several chip names and softer European futures support a modest bearish bias. ASML’s recovery from €1,196.80 and headline risk argue for waiting on confirmation. The score describes conviction in the share direction.",
       "entryLevels": {
-        "trigger": 9.5,
-        "lastEntry": 9.54,
-        "invalidation": 9.37,
+        "trigger": 1218.6,
+        "lastEntry": 1212,
+        "invalidation": 1235,
         "currency": "EUR",
-        "source": "https://www.boursedirect.fr/fr/marche/euronext-paris/alstom-FR0010220475-ALO-EUR-XPAR/graphiques"
+        "source": "https://finance.yahoo.com/quote/ASML.AS/history/"
       },
       "reference": {
-        "label": "€9.50 Euronext Paris cash close · Thu 3 Dec, 17:35 Munich · high €9.648 · low €9.310",
-        "source": "https://uk.marketscreener.com/quote/stock/ALSTOM-4607/quotes/"
+        "label": "€1,235 Euronext Amsterdam regular close · Fri 4 Dec, 17:39 Munich vendor snapshot · low €1,196.80",
+        "source": "https://finance.yahoo.com/quote/ASML.AS/history/"
       },
-      "source": "https://www.alstom.com/press-releases-news/2026/12/alstom-secures-ps17-billion-eur19-billion-contracts-transformation-southeasterns-metro-fleet-united-kingdom",
+      "source": "https://www.nasdaq.com/articles/european-shares-seen-lower-open-ai-worries-deepen",
       "outlook": {
         "days": 3,
-        "favorable": "Alstom reaches €9.70–€9.90, about +1.9% to +4.0% from €9.52, if the stock clears Thursday’s high.",
-        "base": "Alstom trades around €9.50–€9.62, roughly flat to +1%, if buyers hold the entry level but cannot clear resistance.",
-        "adverse": "The share moves toward €9.37–€9.19, about −1.6% to −3.5%. A 15-minute close below €9.37 invalidates the plan."
+        "favorable": "€1,196.80–€1,179.60, roughly −1.6% to −3.0% from €1,216, if the break holds and chip peers remain weak.",
+        "base": "Around €1,205–€1,220, about −0.9% to +0.3%, if selling stalls around the breakdown.",
+        "adverse": "€1,235–€1,258.60, around +1.6% to +3.5%, if the sector rebounds. A 15-minute close above €1,235 invalidates the setup."
       },
-      "reassess": "Check at 09:30 Munich and again at 11:15 if needed. If there is no clean signal by noon, wait for a fresh plan after 14:45. Review risk before payrolls and before the weekend.",
-      "product": {
-        "family": "Optionsschein",
-        "underlying": "ALO",
-        "type": "CALL",
-        "issuer": "Vontobel",
-        "isin": "DE000BE55910",
-        "wkn": "BE5591",
-        "strike": 8.5,
-        "ratio": 1,
-        "currency": "EUR",
-        "settlement": "EUR",
-        "lastTradingDate": "2027-03-19",
-        "expiresAt": "2027-03-19T00:00:00+01:00",
-        "checkedAt": "2026-12-04T06:34:25Z",
-        "issuerSource": "https://markets.vontobel.com/de-de/produkte/hebel/optionsscheine/DE000BE55910"
-      }
+      "reassess": "Check at 09:30 Munich and again after 11:15. Pass if no clean morning setup appears by noon. Reassess open exposure when US chip trading starts."
     }
   ],
   "events": [
     {
-      "id": "euro-area-retail-trade-2026-10",
-      "name": "Euro-area retail sales",
-      "startsAt": "2026-12-04T10:00:00Z",
-      "impact": "October sales are a check on consumer demand. Watch retail shares and the euro, then review Alstom after 11:15 if the release disrupts the setup.",
-      "source": "https://ec.europa.eu/eurostat/web/main/news/euro-indicators/release-calendar?start=1796598000000&type=dayGridWeek"
+      "id": "german-factory-orders-2026-10",
+      "name": "German factory orders",
+      "startsAt": "2026-12-07T07:00:00Z",
+      "impact": "Watch whether German yields and industrial shares respond before judging the cash open.",
+      "source": "https://www.destatis.de/EN/Press/Dates/Weekly-Preview-Rebrush/_inhalt.html"
     },
     {
-      "time": "Fri 4 Dec · 14:30 Munich",
-      "name": "US employment report",
-      "impact": "Compare payrolls, wages and unemployment with expectations. Look at the first move in US Treasury yields, EUR/USD and equity futures before reassessing.",
-      "source": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
-      "startsAt": "2026-12-04T13:30:00Z"
+      "id": "euro-area-gdp-final-2026-q3",
+      "name": "Euro-area GDP and employment",
+      "startsAt": "2026-12-07T10:00:00Z",
+      "impact": "Watch EUR/USD and German yields if GDP or employment is revised materially.",
+      "source": "https://www.investing.com/economic-calendar/gdp-120"
     }
   ],
   "next": [
-    "07:45 Munich · Review European futures and overnight context.",
-    "09:30 Munich · Check whether Alstom reclaims €9.50 in Paris.",
-    "11:15 Munich · Reassess after euro-area retail sales. Pass if there is no clean morning setup by noon.",
-    "14:30 Munich · Watch payrolls and the yield reaction. Recheck US pre-market at 15:15."
+    "07:45 Munich · Review early European futures and chip headlines.",
+    "08:00 Munich · Check German factory orders and the move in Bund yields.",
+    "09:30 Munich · Recheck ASML and chip peers. Pass below €1,212.",
+    "11:15 Munich · Reassess after euro-area GDP and employment.",
+    "15:15 Munich · Review US pre-market and any new Nvidia filing."
   ],
   "sources": [
     {
-      "name": "DAX cash close · MarketScreener",
-      "url": "https://de.marketscreener.com/kurs/index/DAX-7395/kurse/"
+      "name": "DAX history · Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/%5EGDAXI/history/"
     },
     {
-      "name": "STOXX 600 cash close · dpa-AFX",
-      "url": "https://www.finanznachrichten.de/nachrichten-2026-12/70300593-european-stocks-finish-choppy-trading-day-slightly-higher-020.htm"
+      "name": "STOXX Europe 600 history · Investing.com",
+      "url": "https://www.investing.com/indices/stoxx-600-historical-data"
     },
     {
-      "name": "European sectors on Thursday · Reuters",
-      "url": "https://ca.marketscreener.com/news/europe-s-stoxx-600-ends-slightly-higher-as-defence-tech-offset-financials-slide-ce7851ddde88ff25"
+      "name": "December DAX futures · Investing.com",
+      "url": "https://www.investing.com/indices/germany-30-futures?cid=40717"
     },
     {
-      "name": "DAX futures · Eurex",
-      "url": "https://www.eurexgroup.com/ex-en/markets/idx/dax/DAX-Futures-139902"
+      "name": "December Euro STOXX 50 futures · Investing.com",
+      "url": "https://www.investing.com/indices/eu-stocks-50-futures?cid=40715"
     },
     {
-      "name": "Asia, oil and US overnight · AP",
-      "url": "https://apnews.com/article/241e864d287230b0b68d809d508db46d"
+      "name": "Alstom Paris history · Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/ALO.PA/history/"
     },
     {
-      "name": "Inditex Madrid closes · Cinco Días",
-      "url": "https://cincodias.elpais.com/mercados/empresas/inditex/historico/"
+      "name": "ASML Amsterdam history · Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/ASML.AS/history/"
     },
     {
-      "name": "Alstom Paris trading range · Bourse Direct",
-      "url": "https://www.boursedirect.fr/fr/marche/euronext-paris/alstom-FR0010220475-ALO-EUR-XPAR/graphiques"
+      "name": "Infineon Xetra history · Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/IFX.DE/history/"
     },
     {
-      "name": "Alstom UK contracts · Company release",
-      "url": "https://www.alstom.com/press-releases-news/2026/12/alstom-secures-ps17-billion-eur19-billion-contracts-transformation-southeasterns-metro-fleet-united-kingdom"
+      "name": "STMicroelectronics Paris history · Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/STMPA.PA/history/"
     },
     {
-      "name": "Alstom CALL terms · Vontobel",
-      "url": "https://markets.vontobel.com/de-de/produkte/hebel/optionsscheine/DE000BE55910"
+      "name": "European market preview · RTTNews via Nasdaq",
+      "url": "https://www.nasdaq.com/articles/european-shares-seen-lower-open-ai-worries-deepen"
     },
     {
-      "name": "Theon proposal · Safran",
-      "url": "https://www.safran-group.com/pressroom/safran-acquire-701-stake-theon-intention-acquire-full-ownership-2026-12-03"
+      "name": "Nvidia late-filing notice · SEC",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm"
     },
     {
-      "name": "STMicroelectronics acquisition · SEC filing",
-      "url": "https://www.sec.gov/Archives/edgar/data/932787/000094787126001078/ss7129141_6k.htm"
+      "name": "Nvidia stock history · Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/NVDA/history/"
     },
     {
-      "name": "Producer prices · Eurostat",
-      "url": "https://ec.europa.eu/eurostat/en/web/products-euro-indicators/w/4-03122026-ap"
+      "name": "GDP release date · Eurostat",
+      "url": "https://ec.europa.eu/eurostat/en/web/products-euro-indicators/w/2-13112026-ap"
+    },
+    {
+      "name": "Fed meeting calendar · Federal Reserve",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
     }
   ],
-  "caveat": "Equity levels are Thursday cash observations. Friday Eurex and Trade Republic quotes are unverified. The stock scenarios do not estimate warrant returns.",
-  "sessionDate": "2026-12-04",
-  "observation": "Thursday cash closes: DAX 25,812.68 (+0.04%), STOXX Europe 600 656.67 (+0.10%). Euro-area producer prices rose 1.7% in October from September. AP reported softer Asian equities and US futures at 06:36 Munich. A timestamped Friday Eurex quote was unavailable.",
-  "implication": "The DAX closed nearly flat. Alstom is the top CALL watch at 60/100 conviction. After 09:30 Munich, look for a Paris reclaim of €9.50 and a retest. Pass above €9.54.",
-  "geopolitics": "Brent was down 1% to $92.06 in AP’s 06:36 Munich report. Hormuz shipping disruptions still leave oil-sensitive stocks vulnerable to sudden reversals. US chip-export policy remains important for Dutch and Franco-Italian chip shares after Thursday’s Senate hearing.",
-  "updateNote": "The Paris trigger requires Friday trading. The issuer confirms the warrant terms. Trade Republic availability and bid and ask remain unverified.",
-  "validThrough": "2026-12-04",
-  "publishedAt": "2026-12-04T06:34:25Z",
-  "review": "Inditex traded €59.02–€60.00 Thursday and closed at €59.66 in Madrid. The daily range touched the old entry zone, but the timed retest is unverified. The close was above the €59.25 chase cap. Use a fresh setup.",
-  "decisionNote": "Reassess Alstom from 09:30 Munich. Wait for a confirmed retest of €9.50. Skip if the price has already moved above €9.54 or no clean signal appears by noon.",
-  "usNote": "US futures were lower in AP’s early report following a choppy session during the Nvidia hearing. At 14:30 Munich, check US payrolls, wages and unemployment together. Reassess at 15:15 after Treasury yields and fresh futures have reacted. The report is the main Friday risk for European trades still open."
+  "caveat": "Index and equity reference prices are Friday closes. Monday futures quotes are delayed. The ASML scenarios describe the shares.",
+  "sessionDate": "2026-12-07",
+  "observation": "Friday cash closes were 25,917.05 for the DAX (+0.40%) and 656.60 for the STOXX Europe 600 (−0.01%). Delayed December Eurex futures early Monday were DAX 25,751 (−0.73%) at 07:20 Munich and Euro STOXX 50 at 6,175 (−0.53%) at 07:18.",
+  "implication": "Early Eurex futures point lower. ASML is the top bearish stock watch at 61/100 conviction. After 09:30 Munich, look for a break below €1,218.60 and a failed retest. Pass below €1,212.",
+  "geopolitics": "Nvidia’s late-filing notice confirmed that its board investigation includes a review of possible export-control violations. Watch for confirmed policy or company updates affecting European chip-equipment makers. Export-policy headlines can reverse sector momentum in either direction.",
+  "updateNote": "The ASML trigger awaits the Amsterdam cash session. A suitable exact warrant and a live broker quote remain unverified.",
+  "validThrough": "2026-12-07",
+  "publishedAt": "2026-12-07T06:40:04Z",
+  "review": "Alstom touched Friday’s earlier entry zone, with a €9.54 high, and closed at €9.314 below the €9.37 invalidation level. The timed retest is unconfirmed. Friday’s setup has ended.",
+  "decisionNote": "Watch ASML for an Amsterdam break and failed retest at €1,218.60. Pass if the stock is already below €1,212 or if Monday’s sector weakness reverses.",
+  "usNote": "Nvidia closed Friday at $138.81. Its late-filing notice, accepted after the close, disclosed material weaknesses in financial-reporting controls. Nvidia said those weaknesses did not result in a misstatement of its previously issued historical consolidated financial statements. At 15:15 Munich, check EDGAR and fresh prices. After 16:00, watch whether Nvidia holds Friday’s $136.51 low or can reclaim $141.18. Keep policy and filing updates in view ahead of this week’s Fed decision."
 }
