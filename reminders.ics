@@ -5,45 +5,30 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:TradePilot Reminders
 NAME:TradePilot Reminders
 BEGIN:VEVENT
-UID:1f789e7efdfac49741bb3b60ae37b0e3@udrr892pr.github.io
-DTSTAMP:20261207T000000Z
-DTSTART:20261207T070000Z
-SUMMARY:German factory orders
-DESCRIPTION:Watch whether German yields and industrial shares respond befor
- e judging the cash open.\nOpen TradePilot: https://udrr892pr.github.io/tra
- depilot-ai/#calendar
+UID:1116156d7b2f7ea00151a46a6d01f56e@udrr892pr.github.io
+DTSTAMP:20261208T000000Z
+DTSTART:20261208T070000Z
+SUMMARY:German industrial production
+DESCRIPTION:October factory orders fell 3.1% month on month. A weak output 
+ release matters for the open if it also weighs on German industrials. Chec
+ k the price reaction before entering.\nOpen TradePilot: https://udrr892pr.
+ github.io/tradepilot-ai/#calendar
 URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:German factory orders
+DESCRIPTION:German industrial production
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:c94b16a6557d96f695898834b6d05112@udrr892pr.github.io
-DTSTAMP:20261207T000000Z
-DTSTART:20261207T100000Z
-SUMMARY:Euro-area GDP and employment
-DESCRIPTION:Watch EUR/USD and German yields if GDP or employment is revised
-  materially.\nOpen TradePilot: https://udrr892pr.github.io/tradepilot-ai/#
- calendar
-URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Euro-area GDP and employment
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:57d77cb9bf37d042032f4afe5ce083eb@udrr892pr.github.io
-DTSTAMP:20261207T000000Z
-DTSTART:20261207T064500Z
+UID:d7135ba9ab1477c41824418c49a97284@udrr892pr.github.io
+DTSTAMP:20261208T000000Z
+DTSTART:20261208T064500Z
 SUMMARY:Europe pre-market check
-DESCRIPTION:Check factory orders at 08:00 Munich. After 09:30\, look for an
-  ASML break and failed retest at €1\,218.60.\nOpen TradePilot: https://u
- drr892pr.github.io/tradepilot-ai/#calendar
+DESCRIPTION:Check German industrial production at 08:00 Munich. From 09:45\
+ , watch for an Infineon break below €44.77 and a failed reclaim.\nOpen T
+ radePilot: https://udrr892pr.github.io/tradepilot-ai/#calendar
 URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -53,13 +38,13 @@ DESCRIPTION:Europe pre-market check
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:1e0576996137576a6bef5fdec2776130@udrr892pr.github.io
-DTSTAMP:20261207T000000Z
-DTSTART:20261207T141500Z
+UID:3aeaf7e896e9fcedb055153f597d1f99@udrr892pr.github.io
+DTSTAMP:20261208T000000Z
+DTSTART:20261208T141500Z
 SUMMARY:US pre-market check
-DESCRIPTION:Review any new Nvidia filing and fresh prices after Friday’s 
- late notice.\nOpen TradePilot: https://udrr892pr.github.io/tradepilot-ai/#
- calendar
+DESCRIPTION:Check EDGAR and fresh Nvidia prices. Use $126.54 and $132.46 as
+  Monday reference levels.\nOpen TradePilot: https://udrr892pr.github.io/tr
+ adepilot-ai/#calendar
 URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
 TRANSP:TRANSPARENT
 BEGIN:VALARM

@@ -1,108 +1,119 @@
 {
   "schema": 1,
-  "date": "2026-12-07",
-  "session": "Monday, 7 December 2026",
+  "date": "2026-12-08",
+  "session": "Tuesday, 8 December 2026",
   "kind": "European pre-market briefing",
-  "title": "Monday European pre-market brief",
-  "summary": "German factory orders are due at 08:00 Munich. Watch whether Infineon and STMicroelectronics confirm weakness in Amsterdam-listed ASML. Euro-area GDP and employment are due at 11:00 Munich.",
+  "title": "Tuesday European pre-market brief",
+  "summary": "German industrial production is due at 08:00 Munich. European futures are higher after a weak Monday for chip stocks. Infineon is the first PUT watch. Give the Xetra open time to settle and wait for a failed rebound.",
   "market": [
     {
       "symbol": "DAX:XETR",
-      "value": 25917.05,
-      "observedOn": "2026-12-04",
-      "source": "https://finance.yahoo.com/quote/%5EGDAXI/history/"
+      "value": 25799.36,
+      "observedOn": "2026-12-07",
+      "source": "https://www.tagesschau.de/wirtschaft/boersenkurse/204422780/"
     },
     {
       "symbol": "SXXP",
-      "value": 656.6,
-      "observedOn": "2026-12-04",
-      "source": "https://www.investing.com/indices/stoxx-600-historical-data"
+      "value": 654.99,
+      "observedOn": "2026-12-07",
+      "source": "https://www.investing.com/indices/stoxx-600-historical-data?cid=1096538"
     }
   ],
   "checkpoints": [
     {
-      "id": "germany-premarket-2026-12-07",
+      "id": "germany-premarket-2026-12-08",
       "name": "Europe pre-market check",
-      "startsAt": "2026-12-07T06:45:00Z",
-      "impact": "Check factory orders at 08:00 Munich. After 09:30, look for an ASML break and failed retest at €1,218.60.",
+      "startsAt": "2026-12-08T06:45:00Z",
+      "impact": "Check German industrial production at 08:00 Munich. From 09:45, watch for an Infineon break below €44.77 and a failed reclaim.",
       "reminderMinutes": 0
     },
     {
-      "id": "us-premarket-2026-12-07",
+      "id": "us-premarket-2026-12-08",
       "name": "US pre-market check",
-      "startsAt": "2026-12-07T14:15:00Z",
-      "impact": "Review any new Nvidia filing and fresh prices after Friday’s late notice.",
+      "startsAt": "2026-12-08T14:15:00Z",
+      "impact": "Check EDGAR and fresh Nvidia prices. Use $126.54 and $132.46 as Monday reference levels.",
       "reminderMinutes": 0
     }
   ],
   "setups": [
     {
-      "name": "ASML (ASML)",
-      "instrument": "PUT underlying-stock setup",
+      "name": "Infineon (IFX)",
+      "instrument": "PUT Optionsschein",
       "region": "Europe",
       "status": "Developing",
-      "horizon": "1–3 sessions",
-      "recheckAt": "2026-12-07T08:30:00Z",
-      "shortReason": "ASML fell 2.28% on Friday and closed below its opening rebound high. Watch for a break of €1,218.60.",
-      "why": "ASML closed at €1,235 in Amsterdam on Friday, down 2.28%, after trading as high as €1,258.60. Infineon fell about 1.73% and STMicroelectronics fell about 3.47%. Early European futures were weaker Monday, and the Nvidia filing adds risk to the sector. ASML recovered substantially from Friday’s low, so the new break must hold.",
-      "trigger": "After 09:30 Munich, wait for a 15-minute Euronext Amsterdam close below €1,218.60 and a failed reclaim of that 2 December high. Look for weak trading in Infineon or STMicroelectronics as confirmation. The stock entry zone is €1,212–€1,218.60. Reassess after 11:15 if the signal appears from 10:45 to 11:15.",
-      "target": "Stock checkpoints are €1,196.80, Friday’s low, and €1,179.60, the 27 November low. From a hypothetical €1,216 stock entry, these are declines of about 1.6% and 3.0%.",
-      "risk": "A 15-minute Amsterdam close above €1,235 invalidates the setup. A recovery in chip peers or a favourable export-policy update can reverse the bearish move.",
-      "avoid": "Pass below €1,212 or if the price reclaims €1,218.60 before entry. The bias is conditional and a warrant listing and current spread would need separate checks.",
-      "confidence": 61,
-      "confidenceBasis": "Friday’s weakness across several chip names and softer European futures support a modest bearish bias. ASML’s recovery from €1,196.80 and headline risk argue for waiting on confirmation. The score describes conviction in the share direction.",
+      "horizon": "3 sessions",
+      "recheckAt": "2026-12-08T08:45:00Z",
+      "shortReason": "The stock fell 3.5% on Monday alongside STMicro. Look for a failed reclaim of €44.77 after the Xetra open.",
+      "why": "Infineon was €45.395 on Xetra at 17:39 Munich Monday, down 3.5% from Friday’s €47.03 close. Its €44.765 low retested the 2 December low of €44.77. STMicro fell 4.9% in Paris and ASML also weakened in Amsterdam. Positive European futures raise the risk of a rebound.",
+      "trigger": "From 09:45 Munich, require a 15-minute Xetra close below €44.77 and a failed reclaim on the next completed 15-minute bar. Look for STMicro to stay below its Monday €38.80 open. Consider the PUT only if IFX is still between €44.55 and €44.77 and a fresh Trade Republic quote has an acceptable spread.",
+      "target": "Underlying stock checkpoints are €44.09 (30 Nov low), €43.44 (24 Nov low) and €42.99 (27 Nov low). From an illustrative stock entry of €44.65 these are declines of about 1.3%, 2.7% and 3.7%.",
+      "risk": "A 15-minute Xetra close at or above €45.40 invalidates the bearish setup. A semiconductor rebound or a change in export-policy news can reverse the move. The warrant can lose the full stake. Its spread, time decay and implied volatility can offset a favorable move in the stock.",
+      "avoid": "Pass if the stock is below €44.55 before entry, if it reclaims €44.77, or if STMicro stabilizes above €38.80. Pass if the warrant is unavailable or the fresh bid and ask imply an unattractive spread.",
+      "confidence": 60,
+      "confidenceBasis": "Two sessions tested the same support area and weakness spread across European chip peers. Higher Tuesday futures and the untested opening reaction limit conviction. This is a judgment about direction, separate from any probability of profit.",
       "entryLevels": {
-        "trigger": 1218.6,
-        "lastEntry": 1212,
-        "invalidation": 1235,
+        "trigger": 44.77,
+        "lastEntry": 44.55,
+        "invalidation": 45.4,
         "currency": "EUR",
-        "source": "https://finance.yahoo.com/quote/ASML.AS/history/"
+        "source": "https://finance.yahoo.com/quote/IFX.DE/history/"
       },
       "reference": {
-        "label": "€1,235 Euronext Amsterdam regular close · Fri 4 Dec, 17:39 Munich vendor snapshot · low €1,196.80",
-        "source": "https://finance.yahoo.com/quote/ASML.AS/history/"
+        "label": "€45.395 Xetra vendor observation · Mon 7 Dec, 17:39 Munich · session low €44.765",
+        "source": "https://finance.yahoo.com/quote/IFX.DE/history/"
       },
-      "source": "https://www.nasdaq.com/articles/european-shares-seen-lower-open-ai-worries-deepen",
+      "source": "https://www.businesstimes.com.sg/companies-markets/capital-markets-currencies/european-shares-retreat-investors-await-us-feds-rate-decision",
       "outlook": {
         "days": 3,
-        "favorable": "€1,196.80–€1,179.60, roughly −1.6% to −3.0% from €1,216, if the break holds and chip peers remain weak.",
-        "base": "Around €1,205–€1,220, about −0.9% to +0.3%, if selling stalls around the breakdown.",
-        "adverse": "€1,235–€1,258.60, around +1.6% to +3.5%, if the sector rebounds. A 15-minute close above €1,235 invalidates the setup."
+        "favorable": "€43.44–€42.99 for the stock (−2.7% to −3.7% from €44.65) if the breakdown holds and peers remain weak.",
+        "base": "€44.10–€45.10 for the stock (−1.2% to +1.0%) if the early break stalls.",
+        "adverse": "€45.40–€46.38 for the stock (+1.7% to +3.9%) if the sector rebounds. Invalidate on a 15-minute close at or above €45.40."
       },
-      "reassess": "Check at 09:30 Munich and again after 11:15. Pass if no clean morning setup appears by noon. Reassess open exposure when US chip trading starts."
+      "reassess": "At 09:45 Munich, check the first eligible close and wait for the next 15-minute bar to confirm a failed reclaim. Recheck at 10:15 and pass for the morning if the pattern is absent by noon. Review the thesis again at 15:15, before the US cash open.",
+      "product": {
+        "family": "Optionsschein",
+        "type": "PUT",
+        "underlying": "IFX",
+        "name": "BNP Paribas INFINEON TECHNOLOGIES Put | 48,00 EUR | 18.06.2027",
+        "isin": "DE000PK0PDC6",
+        "wkn": "PK0PDC",
+        "issuer": "BNP Paribas Emissions- und Handelsgesellschaft mbH",
+        "issuerSource": "https://derivate.bnpparibas.com/product-details/DE000PK0PDC6",
+        "checkedAt": "2026-12-08T06:38:12Z",
+        "strike": 48,
+        "currency": "EUR",
+        "ratio": 0.1,
+        "expiresAt": "2027-06-18T16:00:00+02:00",
+        "finalValuation": true,
+        "lastTradingDate": "2027-06-18",
+        "settlement": "EUR"
+      }
     }
   ],
   "events": [
     {
-      "id": "german-factory-orders-2026-10",
-      "name": "German factory orders",
-      "startsAt": "2026-12-07T07:00:00Z",
-      "impact": "Watch whether German yields and industrial shares respond before judging the cash open.",
+      "id": "german-industrial-production-2026-10",
+      "name": "German industrial production",
+      "startsAt": "2026-12-08T07:00:00Z",
+      "impact": "October factory orders fell 3.1% month on month. A weak output release matters for the open if it also weighs on German industrials. Check the price reaction before entering.",
       "source": "https://www.destatis.de/EN/Press/Dates/Weekly-Preview-Rebrush/_inhalt.html"
-    },
-    {
-      "id": "euro-area-gdp-final-2026-q3",
-      "name": "Euro-area GDP and employment",
-      "startsAt": "2026-12-07T10:00:00Z",
-      "impact": "Watch EUR/USD and German yields if GDP or employment is revised materially.",
-      "source": "https://www.investing.com/economic-calendar/gdp-120"
     }
   ],
   "next": [
-    "07:45 Munich · Review early European futures and chip headlines.",
-    "08:00 Munich · Check German factory orders and the move in Bund yields.",
-    "09:30 Munich · Recheck ASML and chip peers. Pass below €1,212.",
-    "11:15 Munich · Reassess after euro-area GDP and employment.",
-    "15:15 Munich · Review US pre-market and any new Nvidia filing."
+    "07:45 Munich · Review delayed Eurex futures and overnight sector moves.",
+    "08:00 Munich · Check German industrial production.",
+    "09:45 Munich · Check Infineon and STMicro. Wait for the failed retest and pass below €44.55.",
+    "10:15 Munich · Review confirmation and the warrant spread if the stock enters the zone.",
+    "15:15 Munich · Review US pre-market and Nvidia filings."
   ],
   "sources": [
     {
-      "name": "DAX history · Yahoo Finance",
-      "url": "https://finance.yahoo.com/quote/%5EGDAXI/history/"
+      "name": "DAX cash close · ARD Tagesschau",
+      "url": "https://www.tagesschau.de/wirtschaft/boersenkurse/204422780/"
     },
     {
-      "name": "STOXX Europe 600 history · Investing.com",
-      "url": "https://www.investing.com/indices/stoxx-600-historical-data"
+      "name": "STOXX Europe 600 cash close · Investing.com",
+      "url": "https://www.investing.com/indices/stoxx-600-historical-data?cid=1096538"
     },
     {
       "name": "December DAX futures · Investing.com",
@@ -113,51 +124,91 @@
       "url": "https://www.investing.com/indices/eu-stocks-50-futures?cid=40715"
     },
     {
-      "name": "Alstom Paris history · Yahoo Finance",
-      "url": "https://finance.yahoo.com/quote/ALO.PA/history/"
+      "name": "Amsterdam AEX close · Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/%5EAEX/history/"
     },
     {
-      "name": "ASML Amsterdam history · Yahoo Finance",
-      "url": "https://finance.yahoo.com/quote/ASML.AS/history/"
+      "name": "Paris CAC 40 close · Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/%5EFCHI/history/"
+    },
+    {
+      "name": "Madrid IBEX 35 close · Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/%5EIBEX/history/"
+    },
+    {
+      "name": "Milan FTSE MIB close · Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/FTSEMIB.MI/history/"
+    },
+    {
+      "name": "London FTSE 100 close · Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/%5EFTSE/history/"
+    },
+    {
+      "name": "Zurich SMI close · Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/%5ESSMI/history/"
+    },
+    {
+      "name": "European close and sector catalysts · Reuters via The Business Times",
+      "url": "https://www.businesstimes.com.sg/companies-markets/capital-markets-currencies/european-shares-retreat-investors-await-us-feds-rate-decision"
+    },
+    {
+      "name": "German factory orders · Destatis",
+      "url": "https://www.destatis.de/EN/Press/2026/12/PE26_423_421.html"
+    },
+    {
+      "name": "German release calendar · Destatis",
+      "url": "https://www.destatis.de/EN/Press/Dates/Weekly-Preview-Rebrush/_inhalt.html"
     },
     {
       "name": "Infineon Xetra history · Yahoo Finance",
       "url": "https://finance.yahoo.com/quote/IFX.DE/history/"
     },
     {
-      "name": "STMicroelectronics Paris history · Yahoo Finance",
+      "name": "ASML Amsterdam history · Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/ASML.AS/history/"
+    },
+    {
+      "name": "STMicro Paris history · Yahoo Finance",
       "url": "https://finance.yahoo.com/quote/STMPA.PA/history/"
     },
     {
-      "name": "European market preview · RTTNews via Nasdaq",
-      "url": "https://www.nasdaq.com/articles/european-shares-seen-lower-open-ai-worries-deepen"
+      "name": "BNP Paribas warrant terms",
+      "url": "https://derivate.bnpparibas.com/product-details/DE000PK0PDC6"
+    },
+    {
+      "name": "BNP Paribas key information document",
+      "url": "https://kid.bnpparibas.com/DE000PK0PDC6_DE.pdf"
+    },
+    {
+      "name": "Prior BNP Paribas warrant quote · onvista",
+      "url": "https://www.onvista.de/derivate/Optionsscheine/310440442-PK0PDC-DE000PK0PDC6"
     },
     {
       "name": "Nvidia late-filing notice · SEC",
       "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm"
     },
     {
+      "name": "Nvidia filings · SEC EDGAR",
+      "url": "https://www.sec.gov/edgar/browse/?CIK=1045810&owner=exclude"
+    },
+    {
       "name": "Nvidia stock history · Yahoo Finance",
       "url": "https://finance.yahoo.com/quote/NVDA/history/"
     },
     {
-      "name": "GDP release date · Eurostat",
-      "url": "https://ec.europa.eu/eurostat/en/web/products-euro-indicators/w/2-13112026-ap"
-    },
-    {
-      "name": "Fed meeting calendar · Federal Reserve",
-      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+      "name": "December Fed calendar · Federal Reserve",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
     }
   ],
-  "caveat": "Index and equity reference prices are Friday closes. Monday futures quotes are delayed. The ASML scenarios describe the shares.",
-  "sessionDate": "2026-12-07",
-  "observation": "Friday cash closes were 25,917.05 for the DAX (+0.40%) and 656.60 for the STOXX Europe 600 (−0.01%). Delayed December Eurex futures early Monday were DAX 25,751 (−0.73%) at 07:20 Munich and Euro STOXX 50 at 6,175 (−0.53%) at 07:18.",
-  "implication": "Early Eurex futures point lower. ASML is the top bearish stock watch at 61/100 conviction. After 09:30 Munich, look for a break below €1,218.60 and a failed retest. Pass below €1,212.",
-  "geopolitics": "Nvidia’s late-filing notice confirmed that its board investigation includes a review of possible export-control violations. Watch for confirmed policy or company updates affecting European chip-equipment makers. Export-policy headlines can reverse sector momentum in either direction.",
-  "updateNote": "The ASML trigger awaits the Amsterdam cash session. A suitable exact warrant and a live broker quote remain unverified.",
-  "validThrough": "2026-12-07",
-  "publishedAt": "2026-12-07T06:40:04Z",
-  "review": "Alstom touched Friday’s earlier entry zone, with a €9.54 high, and closed at €9.314 below the €9.37 invalidation level. The timed retest is unconfirmed. Friday’s setup has ended.",
-  "decisionNote": "Watch ASML for an Amsterdam break and failed retest at €1,218.60. Pass if the stock is already below €1,212 or if Monday’s sector weakness reverses.",
-  "usNote": "Nvidia closed Friday at $138.81. Its late-filing notice, accepted after the close, disclosed material weaknesses in financial-reporting controls. Nvidia said those weaknesses did not result in a misstatement of its previously issued historical consolidated financial statements. At 15:15 Munich, check EDGAR and fresh prices. After 16:00, watch whether Nvidia holds Friday’s $136.51 low or can reclaim $141.18. Keep policy and filing updates in view ahead of this week’s Fed decision."
+  "caveat": "European cash benchmarks are Monday closes. Tuesday Eurex futures are delayed. The three-session ranges describe the Infineon share. A fresh warrant quote and Trade Republic availability still need checking.",
+  "sessionDate": "2026-12-08",
+  "observation": "Monday cash closes were DAX 25,799.36 (−0.45%) and STOXX Europe 600 654.99 (−0.25%). Paris and London were flat, Amsterdam gained 0.41%, Madrid gained 0.16%, and Milan and Zurich fell about 0.26% and 0.21%. At 07:17 Munich, delayed December Eurex futures were DAX 25,964 (+0.57%) and Euro STOXX 50 6,243 (+0.79%).",
+  "implication": "First watch is Infineon PUT, 60/100 directional conviction. Wait for a verified break and failed reclaim at €44.77. Higher index futures make a rebound plausible. RENK fell after a downgrade and Vestas after a blade incident at a Dutch wind park. Wait for their prices to stabilize before considering either.",
+  "geopolitics": "Nvidia’s board review includes possible export-control violations. A confirmed policy or company update could move European chip suppliers quickly. RENK fell after a downgrade citing a softer outlook for armoured-vehicle demand. A policy or procurement announcement could change that read independently of the broader defence sector.",
+  "updateNote": "BNP Paribas confirms PUT Optionsschein DE000PK0PDC6. Monday’s BNP Paribas OTC quote via onvista at 19:48 Munich was €0.82 bid and €0.83 ask, a €0.01 spread. Those are warrant prices from the prior session. Fresh pricing inputs and Trade Republic availability remain unverified, so no warrant P&L projection is published.",
+  "validThrough": "2026-12-08",
+  "publishedAt": "2026-12-08T06:38:12Z",
+  "review": "Monday’s ASML 09:30–09:45 bar closed below €1,218.60, then the next bar reclaimed it. The 13:30–13:45 retest closed back below the level at €1,216.40, in the entry zone. ASML later broke the €1,212 chase floor before recovering to €1,222.60 at 17:38 Munich. The €1,196.80 first target and €1,235 invalidation were untouched. Monday’s setup has expired.",
+  "decisionNote": "Wait for Infineon below €44.77 and a failed reclaim after 09:45 Munich. Pass below €44.55 or if the warrant quote cannot be verified.",
+  "usNote": "Nvidia closed Monday at $130.87 (−5.72%). The SEC had the 4 December NT 10-Q and no subsequently filed quarterly report as of this check. At 15:15 Munich, review EDGAR and fresh quotes. After 16:00, $126.54 is Monday’s low and $132.46 its high. A hold above the low and a sustained reclaim of the high would strengthen the rebound case. The Fed meets 8–9 December, with its decision scheduled for Wednesday at 20:00 Munich."
 }
