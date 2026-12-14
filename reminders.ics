@@ -5,30 +5,46 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:TradePilot Reminders
 NAME:TradePilot Reminders
 BEGIN:VEVENT
-UID:1116156d7b2f7ea00151a46a6d01f56e@udrr892pr.github.io
-DTSTAMP:20261208T000000Z
-DTSTART:20261208T070000Z
-SUMMARY:German industrial production
-DESCRIPTION:October factory orders fell 3.1% month on month. A weak output 
- release matters for the open if it also weighs on German industrials. Chec
- k the price reaction before entering.\nOpen TradePilot: https://udrr892pr.
- github.io/tradepilot-ai/#calendar
+UID:9e791c92a77a833c154c42e0e1e3b0d7@udrr892pr.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20261214T141500Z
+SUMMARY:EU Foreign Affairs Council press conference
+DESCRIPTION:Estimated EU Council schedule. Watch for confirmed updates on U
+ kraine support\, sanctions or the Middle East that could affect European d
+ efense and energy stocks.\nOpen TradePilot: https://udrr892pr.github.io/tr
+ adepilot-ai/#calendar
 URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:German industrial production
+DESCRIPTION:EU Foreign Affairs Council press conference
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:d7135ba9ab1477c41824418c49a97284@udrr892pr.github.io
-DTSTAMP:20261208T000000Z
-DTSTART:20261208T064500Z
+UID:1dc125272b0531ff64c01885cfd4b4b7@udrr892pr.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20261217T131500Z
+SUMMARY:ECB rate decision (Thursday)
+DESCRIPTION:Watch the euro and German yields for the market reaction. The p
+ ress conference follows at 14:45 Munich.\nOpen TradePilot: https://udrr892
+ pr.github.io/tradepilot-ai/#calendar
+URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:ECB rate decision (Thursday)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ceb347489f4a14a7d775514db131f622@udrr892pr.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20261214T064500Z
 SUMMARY:Europe pre-market check
-DESCRIPTION:Check German industrial production at 08:00 Munich. From 09:45\
- , watch for an Infineon break below €44.77 and a failed reclaim.\nOpen T
- radePilot: https://udrr892pr.github.io/tradepilot-ai/#calendar
+DESCRIPTION:Compare Eurex futures with Friday’s cash closes. Reassess ASM
+ L at 09:45 Munich for a sustained break above €1\,216.\nOpen TradePilot:
+  https://udrr892pr.github.io/tradepilot-ai/#calendar
 URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -38,13 +54,13 @@ DESCRIPTION:Europe pre-market check
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:3aeaf7e896e9fcedb055153f597d1f99@udrr892pr.github.io
-DTSTAMP:20261208T000000Z
-DTSTART:20261208T141500Z
+UID:eeb2982fa88f33345ab4fe5a0c44dab4@udrr892pr.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20261214T140000Z
 SUMMARY:US pre-market check
-DESCRIPTION:Check EDGAR and fresh Nvidia prices. Use $126.54 and $132.46 as
-  Monday reference levels.\nOpen TradePilot: https://udrr892pr.github.io/tr
- adepilot-ai/#calendar
+DESCRIPTION:Review fresh Nvidia prices and semiconductor breadth ahead of t
+ he US cash open.\nOpen TradePilot: https://udrr892pr.github.io/tradepilot-
+ ai/#calendar
 URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
 TRANSP:TRANSPARENT
 BEGIN:VALARM
