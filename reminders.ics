@@ -5,30 +5,48 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:TradePilot Reminders
 NAME:TradePilot Reminders
 BEGIN:VEVENT
-UID:9e791c92a77a833c154c42e0e1e3b0d7@udrr892pr.github.io
-DTSTAMP:20261214T000000Z
-DTSTART:20261214T141500Z
-SUMMARY:EU Foreign Affairs Council press conference
-DESCRIPTION:Estimated EU Council schedule. Watch for confirmed updates on U
- kraine support\, sanctions or the Middle East that could affect European d
- efense and energy stocks.\nOpen TradePilot: https://udrr892pr.github.io/tr
- adepilot-ai/#calendar
+UID:b69841fd64f9aa14ebf9bdf7ed8a4e72@udrr892pr.github.io
+DTSTAMP:20261216T000000Z
+DTSTART:20261216T070000Z
+SUMMARY:UK consumer inflation
+DESCRIPTION:The ONS releases November CPI. Investing.com lists consensus at
+  3.7% year on year\, after 3.6%. Watch sterling and UK rate-sensitive shar
+ es ahead of Thursday’s Bank of England decision.\nOpen TradePilot: https
+ ://udrr892pr.github.io/tradepilot-ai/#calendar
 URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:EU Foreign Affairs Council press conference
+DESCRIPTION:UK consumer inflation
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d335d9eb6974e79eb0818ea2fc0ebc7d@udrr892pr.github.io
+DTSTAMP:20261216T000000Z
+DTSTART:20261216T083000Z
+SUMMARY:German flash PMI
+DESCRIPTION:France releases at 09:15 Munich\, Germany at 09:30 and the euro
+ zone at 10:00. Investing.com lists German manufacturing consensus at 54.8 
+ after 55.1. Watch DAX reaction and wait for the eurozone release before th
+ e Rheinmetall retest.\nOpen TradePilot: https://udrr892pr.github.io/tradep
+ ilot-ai/#calendar
+URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:German flash PMI
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:1dc125272b0531ff64c01885cfd4b4b7@udrr892pr.github.io
-DTSTAMP:20261214T000000Z
+DTSTAMP:20261216T000000Z
 DTSTART:20261217T131500Z
 SUMMARY:ECB rate decision (Thursday)
-DESCRIPTION:Watch the euro and German yields for the market reaction. The p
- ress conference follows at 14:45 Munich.\nOpen TradePilot: https://udrr892
- pr.github.io/tradepilot-ai/#calendar
+DESCRIPTION:Watch the euro\, German yields and bank shares after the decisi
+ on. The ECB press conference follows at 14:45 Munich.\nOpen TradePilot: ht
+ tps://udrr892pr.github.io/tradepilot-ai/#calendar
 URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -38,13 +56,13 @@ DESCRIPTION:ECB rate decision (Thursday)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:ceb347489f4a14a7d775514db131f622@udrr892pr.github.io
-DTSTAMP:20261214T000000Z
-DTSTART:20261214T064500Z
+UID:c720c905ed8bfcbed98844c8cbeb85d2@udrr892pr.github.io
+DTSTAMP:20261216T000000Z
+DTSTART:20261216T064500Z
 SUMMARY:Europe pre-market check
-DESCRIPTION:Compare Eurex futures with Friday’s cash closes. Reassess ASM
- L at 09:45 Munich for a sustained break above €1\,216.\nOpen TradePilot:
-  https://udrr892pr.github.io/tradepilot-ai/#calendar
+DESCRIPTION:UK CPI at 08:00 Munich\, German flash PMI at 09:30 and eurozone
+  flash PMI at 10:00. Reassess Rheinmetall at 10:15.\nOpen TradePilot: http
+ s://udrr892pr.github.io/tradepilot-ai/#calendar
 URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -54,13 +72,13 @@ DESCRIPTION:Europe pre-market check
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:eeb2982fa88f33345ab4fe5a0c44dab4@udrr892pr.github.io
-DTSTAMP:20261214T000000Z
-DTSTART:20261214T140000Z
+UID:a0d00470fb2a34ad08d2455414f3c9cf@udrr892pr.github.io
+DTSTAMP:20261216T000000Z
+DTSTART:20261216T134500Z
 SUMMARY:US pre-market check
-DESCRIPTION:Review fresh Nvidia prices and semiconductor breadth ahead of t
- he US cash open.\nOpen TradePilot: https://udrr892pr.github.io/tradepilot-
- ai/#calendar
+DESCRIPTION:Review the reaction to US retail sales and check fresh Nvidia p
+ rices before the cash open.\nOpen TradePilot: https://udrr892pr.github.io/
+ tradepilot-ai/#calendar
 URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
 TRANSP:TRANSPARENT
 BEGIN:VALARM

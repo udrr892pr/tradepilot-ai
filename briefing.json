@@ -1,86 +1,86 @@
 {
   "schema": 1,
-  "date": "2026-12-14",
-  "session": "Monday, 14 December 2026",
+  "date": "2026-12-16",
+  "session": "Wednesday, 16 December 2026",
   "kind": "European pre-market briefing",
-  "title": "Monday European pre-market brief",
-  "summary": "Germany and Europe enter Monday after a weak Friday for equities. Overnight, Japanese and Korean stocks rose. ASML is the leading conditional CALL watch after it rallied against the broader market. Check the €1,216 level after Amsterdam opens.",
+  "title": "Wednesday European pre-market brief",
+  "summary": "European futures point lower after Tuesday’s cash selloff. Rheinmetall gained 4.1% against a falling DAX and is the first CALL watch. Wait until after the German and eurozone PMI releases for a confirmed break above €842.60.",
   "market": [
     {
       "symbol": "DAX:XETR",
-      "value": 25315.6,
-      "observedOn": "2026-12-11",
+      "value": 25141.77,
+      "observedOn": "2026-12-15",
       "source": "https://www.tagesschau.de/wirtschaft/boersenkurse/204422780/"
     },
     {
       "symbol": "SXXP",
-      "value": 643.67,
-      "observedOn": "2026-12-11",
+      "value": 634.71,
+      "observedOn": "2026-12-15",
       "source": "https://www.investing.com/indices/stoxx-600-historical-data?cid=1096538"
     }
   ],
   "checkpoints": [
     {
-      "id": "germany-premarket-2026-12-14",
+      "id": "germany-premarket-2026-12-16",
       "name": "Europe pre-market check",
-      "startsAt": "2026-12-14T06:45:00Z",
-      "impact": "Compare Eurex futures with Friday’s cash closes. Reassess ASML at 09:45 Munich for a sustained break above €1,216.",
+      "startsAt": "2026-12-16T06:45:00Z",
+      "impact": "UK CPI at 08:00 Munich, German flash PMI at 09:30 and eurozone flash PMI at 10:00. Reassess Rheinmetall at 10:15.",
       "reminderMinutes": 0
     },
     {
-      "id": "us-premarket-2026-12-14",
+      "id": "us-premarket-2026-12-16",
       "name": "US pre-market check",
-      "startsAt": "2026-12-14T14:00:00Z",
-      "impact": "Review fresh Nvidia prices and semiconductor breadth ahead of the US cash open.",
+      "startsAt": "2026-12-16T13:45:00Z",
+      "impact": "Review the reaction to US retail sales and check fresh Nvidia prices before the cash open.",
       "reminderMinutes": 0
     }
   ],
   "setups": [
     {
-      "name": "ASML (ASML)",
+      "name": "Rheinmetall (RHM)",
       "instrument": "CALL Optionsschein",
       "region": "Europe",
       "status": "Developing",
       "horizon": "3 sessions",
-      "recheckAt": "2026-12-14T08:45:00Z",
-      "shortReason": "ASML rose 2.5% on Friday while the STOXX 600 fell. A sustained break of €1,216 would help confirm the rebound.",
-      "why": "ASML rallied from €1,144 to finish at €1,214.80 (+2.51%) on Euronext Amsterdam on Friday, close to Thursday’s €1,216 high. STMicro gained 1.91% in Paris to €38.17. Japan and Korea traded higher early Monday. ASML still needs follow-through because Friday’s move followed two losing sessions and European futures were near flat.",
-      "trigger": "At 09:45 Munich or later, look for a completed 15-minute Euronext Amsterdam bar above €1,216. Wait for the next completed bar to retest and hold that level. Look for STMicro to hold at or above Friday’s €38.17 close. The underlying entry zone is €1,216–€1,224. Verify the warrant listing and fresh bid and ask before setting a limit.",
-      "target": "Stock checkpoints are €1,233.40 (7 Dec high) and €1,257 (8 Dec high). From an illustrative €1,220 stock entry, these are gains of roughly 1.1% and 3.0%.",
-      "risk": "Invalidate on a 15-minute Amsterdam close below €1,209.40, the 9 Dec high. A broad reversal or an export-control headline can quickly reverse a chip rebound. The warrant can lose the full stake. Its spread, time decay and implied volatility can offset gains in the stock.",
-      "avoid": "Pass if the stock is already above €1,224, if it closes back below €1,216 before entry, or if STMicro is below €38.17. Pass if the broker listing is unavailable or the fresh warrant spread exceeds 3% of the ask.",
+      "recheckAt": "2026-12-16T09:15:00Z",
+      "shortReason": "The strongest DAX stock on Tuesday finished up 4.1%. Wait for a confirmed break and retest of €842.60 after PMI.",
+      "why": "Rheinmetall reached €834.30 (+4.11%) at 17:38 Munich on Xetra Tuesday while the DAX lost 0.85%. It traded up to €842.60, above the €826.30 high from 10 December. RENK gained just under 1%, so defense shares offered some confirmation. EU leaders discuss Ukraine support tonight. Weak futures increase the chance of an opening reversal.",
+      "trigger": "After the 10:00 Munich eurozone PMI, require a completed 15-minute Xetra close above €842.60. Wait for the next completed 15-minute bar to test and defend that level. The stock entry range is €842.60–€845.40. Look for RENK to hold Tuesday’s €36.945 late Xetra price. Check the warrant listing and fresh bid and ask before setting a limit.",
+      "target": "Stock checkpoints are €853.30 (10 Nov low) and €865.00 (11 Nov high). From an illustrative €844 stock entry these imply gains of about 1.1% and 2.5%.",
+      "risk": "A 15-minute Xetra close at or below €834.30 invalidates the setup. A broad selloff or an unexpected policy headline can unwind the move. Warrant spread, time decay and implied volatility affect returns and the full stake can be lost.",
+      "avoid": "Pass above €845.40, if the retest loses €842.60, or if RENK is below €36.945. Pass if Trade Republic availability stays unconfirmed or the current warrant spread exceeds 3% of the ask.",
       "confidence": 62,
-      "confidenceBasis": "ASML’s recovery to the session high, positive STMicro breadth and early Asian gains support a modest bullish lean. The stock still faces resistance and Europe’s broad market was weak Friday. The score is a directional judgment and an indication of how much confirmation is still needed.",
+      "confidenceBasis": "A gain of almost five percentage points relative to the DAX, a higher high and a positive defense peer support the bullish bias. Softer futures and the pending policy meeting call for confirmation. The score expresses directional conviction.",
       "entryLevels": {
-        "trigger": 1216.0,
-        "lastEntry": 1224.0,
-        "invalidation": 1209.4,
+        "trigger": 842.6,
+        "lastEntry": 845.4,
+        "invalidation": 834.3,
         "currency": "EUR",
-        "source": "https://finance.yahoo.com/quote/ASML.AS/history/"
+        "source": "https://finance.yahoo.com/quote/RHM.DE/history/"
       },
       "reference": {
-        "label": "€1,214.80 Euronext Amsterdam Friday regular close · vendor timestamp 17:39 Munich, 11 Dec · low €1,144.00",
-        "source": "https://finance.yahoo.com/quote/ASML.AS/history/"
+        "label": "€834.30 Xetra late regular-session observation · Tue 15 Dec, 17:38 Munich · high €842.60",
+        "source": "https://finance.yahoo.com/quote/RHM.DE/history/"
       },
-      "source": "https://finance.yahoo.com/quote/ASML.AS/history/",
+      "source": "https://www.consilium.europa.eu/en/meetings/european-council/2026/12/16/",
       "outlook": {
         "days": 3,
-        "favorable": "€1,233.40–€1,257 for the stock (+1.1% to +3.0% from €1,220) if the breakout holds and chip peers confirm.",
-        "base": "€1,209.40–€1,230 for the stock (−0.9% to +0.8%) if momentum fades into a range.",
-        "adverse": "€1,185–€1,144 for the stock (−2.9% to −6.2%) if the rebound unwinds. A 15-minute close below €1,209.40 ends the setup first."
+        "favorable": "€853.30–€865 for the stock (+1.1% to +2.5% from €844) if the breakout holds and defense peers confirm.",
+        "base": "€834.30–€850 for the stock (about −1.1% to +0.7%) if the breakout quickly stalls.",
+        "adverse": "€824.20–€800 for the stock (−2.3% to −5.2%) if the move unwinds. The setup ends first on a 15-minute close at or below €834.30."
       },
-      "reassess": "Check at 09:45 Munich and again at 10:15. Pass for the morning if the stock and peer have not confirmed by noon. Recheck fresh sector prices at 15:00 and again after the US open.",
+      "reassess": "Check the first eligible bar at 10:15 Munich and the retest from 10:30. Pass if there is no valid signal by noon. Reassess before holding through the evening EU meeting and again before Thursday’s ECB decision.",
       "product": {
         "family": "Optionsschein",
         "type": "CALL",
-        "underlying": "ASML",
-        "name": "Vontobel ASML Holding NV Optionsschein Call | €1,200 | 18 June 2027",
-        "isin": "DE000VJ5TD01",
-        "wkn": "VJ5TD0",
+        "underlying": "RHM",
+        "name": "Vontobel Rheinmetall AG Optionsschein Call | €840 | 18 June 2027",
+        "isin": "DE000BE3DSJ3",
+        "wkn": "BE3DSJ",
         "issuer": "Vontobel Financial Products GmbH",
-        "issuerSource": "https://markets.vontobel.com/de-de/produkte/hebel/optionsscheine/DE000VJ5TD01",
-        "checkedAt": "2026-12-14T06:32:37Z",
-        "strike": 1200,
+        "issuerSource": "https://markets.vontobel.com/de-de/produkte/hebel/optionsscheine/DE000BE3DSJ3",
+        "checkedAt": "2026-12-16T06:36:05Z",
+        "strike": 840,
         "currency": "EUR",
         "ratio": 0.01,
         "expiresAt": "2027-06-18T12:00:00+02:00",
@@ -92,30 +92,37 @@
   ],
   "events": [
     {
-      "id": "eu-foreign-affairs-council-press-2026-12-14",
-      "name": "EU Foreign Affairs Council press conference",
-      "startsAt": "2026-12-14T14:15:00Z",
-      "impact": "Estimated EU Council schedule. Watch for confirmed updates on Ukraine support, sanctions or the Middle East that could affect European defense and energy stocks.",
-      "source": "https://www.consilium.europa.eu/en/meetings/fac/2026/12/14/"
+      "id": "uk-cpi-2026-11",
+      "name": "UK consumer inflation",
+      "startsAt": "2026-12-16T07:00:00Z",
+      "impact": "The ONS releases November CPI. Investing.com lists consensus at 3.7% year on year, after 3.6%. Watch sterling and UK rate-sensitive shares ahead of Thursday’s Bank of England decision.",
+      "source": "https://www.ons.gov.uk/releases/consumerpriceinflationuknovember2026"
+    },
+    {
+      "id": "german-flash-pmi-2026-12",
+      "name": "German flash PMI",
+      "startsAt": "2026-12-16T08:30:00Z",
+      "impact": "France releases at 09:15 Munich, Germany at 09:30 and the eurozone at 10:00. Investing.com lists German manufacturing consensus at 54.8 after 55.1. Watch DAX reaction and wait for the eurozone release before the Rheinmetall retest.",
+      "source": "https://www.investing.com/economic-calendar/german-manufacturing-pmi-136"
     },
     {
       "id": "ecb-rate-decision-2026-12-17",
       "name": "ECB rate decision (Thursday)",
       "startsAt": "2026-12-17T13:15:00Z",
-      "impact": "Watch the euro and German yields for the market reaction. The press conference follows at 14:45 Munich.",
+      "impact": "Watch the euro, German yields and bank shares after the decision. The ECB press conference follows at 14:45 Munich.",
       "source": "https://www.ecb.europa.eu/press/calendars/weekly/html/index.en.html"
     }
   ],
   "next": [
-    "07:45 Munich · Compare delayed Eurex futures with Friday’s cash closes.",
-    "09:45 Munich · Check ASML at €1,216 and look for STMicro confirmation.",
-    "10:15 Munich · Reassess the retest. Pass if ASML is already above €1,224.",
-    "15:00 Munich · Review US pre-market and chip-sector breadth.",
-    "15:15 Munich · EU Foreign Affairs Council press conference, estimated time."
+    "08:00 Munich · Check UK CPI and the reaction in sterling.",
+    "09:15–10:00 Munich · French, German and eurozone flash PMIs in sequence.",
+    "10:15 Munich · Check Rheinmetall above €842.60. Wait for the 10:30 retest and pass above €845.40.",
+    "14:45 Munich · Review the US retail sales reaction before the cash open.",
+    "21:45 Munich · European Council meeting on Ukraine support and other agenda items. Time is indicative."
   ],
   "sources": [
     {
-      "name": "DAX cash close · ARD Tagesschau",
+      "name": "DAX cash close and stocks · ARD Tagesschau",
       "url": "https://www.tagesschau.de/wirtschaft/boersenkurse/204422780/"
     },
     {
@@ -155,20 +162,36 @@
       "url": "https://finance.yahoo.com/quote/%5ESSMI/history/"
     },
     {
+      "name": "BNP Paribas Paris history · Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/BNP.PA/history/"
+    },
+    {
+      "name": "Santander Madrid history · Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/SAN.MC/history/"
+    },
+    {
+      "name": "UniCredit Milan history · Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/UCG.MI/history/"
+    },
+    {
+      "name": "UBS Zurich history · Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/UBSG.SW/history/"
+    },
+    {
+      "name": "Rheinmetall Xetra history · Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/RHM.DE/history/"
+    },
+    {
+      "name": "RENK Xetra history · Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/R3NK.DE/history/"
+    },
+    {
       "name": "ASML Amsterdam history · Yahoo Finance",
       "url": "https://finance.yahoo.com/quote/ASML.AS/history/"
     },
     {
       "name": "STMicro Paris history · Yahoo Finance",
       "url": "https://finance.yahoo.com/quote/STMPA.PA/history/"
-    },
-    {
-      "name": "Infineon Xetra history · Yahoo Finance",
-      "url": "https://finance.yahoo.com/quote/IFX.DE/history/"
-    },
-    {
-      "name": "Japan Tankan release · Bank of Japan",
-      "url": "https://www.boj.or.jp/en/statistics/tk/gaiyo/2026/tka2612.pdf"
     },
     {
       "name": "Nikkei 225 snapshot · Yahoo Finance",
@@ -179,55 +202,83 @@
       "url": "https://finance.yahoo.com/quote/%5EKS11/"
     },
     {
-      "name": "G20 summit agenda · European Council",
-      "url": "https://www.consilium.europa.eu/en/meetings/international-summit/2026/12/14-15/"
+      "name": "Hang Seng snapshot · Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/%5EHSI/"
     },
     {
-      "name": "EU Foreign Affairs Council agenda",
-      "url": "https://www.consilium.europa.eu/en/meetings/fac/2026/12/14/"
+      "name": "Brent futures snapshot · Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/BZ%3DF/"
+    },
+    {
+      "name": "UK CPI release calendar · ONS",
+      "url": "https://www.ons.gov.uk/releases/consumerpriceinflationuknovember2026"
+    },
+    {
+      "name": "UK CPI consensus · Investing.com",
+      "url": "https://www.investing.com/economic-calendar/cpi-67"
+    },
+    {
+      "name": "French flash PMI calendar · Investing.com",
+      "url": "https://www.investing.com/economic-calendar/french-manufacturing-pmi-340"
+    },
+    {
+      "name": "German flash PMI calendar · Investing.com",
+      "url": "https://www.investing.com/economic-calendar/german-manufacturing-pmi-136"
+    },
+    {
+      "name": "Eurozone flash PMI calendar · Investing.com",
+      "url": "https://www.investing.com/economic-calendar/s-p-global-composite-pmi-1491"
     },
     {
       "name": "ECB weekly calendar",
       "url": "https://www.ecb.europa.eu/press/calendars/weekly/html/index.en.html"
     },
     {
-      "name": "Bank of England meeting dates",
+      "name": "Bank of England MPC dates",
       "url": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates"
     },
     {
-      "name": "ASML warrant terms · Vontobel",
-      "url": "https://markets.vontobel.com/de-de/produkte/hebel/optionsscheine/DE000VJ5TD01"
+      "name": "European Council agenda and timing",
+      "url": "https://www.consilium.europa.eu/en/meetings/european-council/2026/12/16/"
+    },
+    {
+      "name": "G20 summit and Doral declaration · European Council",
+      "url": "https://www.consilium.europa.eu/en/meetings/international-summit/2026/12/14-15/"
+    },
+    {
+      "name": "Rheinmetall medical facilities contract · Issuer",
+      "url": "https://www.rheinmetall.com/en/media/news-watch/news/2026/12/2026-12-07-the-bundeswehr-orders-mobile-medical-facilities-from-rheinmetall"
+    },
+    {
+      "name": "Rheinmetall warrant terms · Vontobel",
+      "url": "https://markets.vontobel.com/de-de/produkte/hebel/optionsscheine/DE000BE3DSJ3"
     },
     {
       "name": "Prior Vontobel warrant quote · onvista",
-      "url": "https://www.onvista.de/derivate/Optionsscheine/320898955-VJ5TD0-DE000VJ5TD01"
+      "url": "https://www.onvista.de/derivate/Optionsscheine/346486130-BE3DSJ-DE000BE3DSJ3"
     },
     {
-      "name": "Nvidia 10-Q · SEC",
-      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm"
-    },
-    {
-      "name": "Nvidia stock history · Yahoo Finance",
+      "name": "Nvidia Nasdaq history · Yahoo Finance",
       "url": "https://finance.yahoo.com/quote/NVDA/history/"
     },
     {
-      "name": "US semiconductor ETF history · Yahoo Finance",
-      "url": "https://finance.yahoo.com/quote/SOXX/history/"
+      "name": "Oracle NYSE history · Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/ORCL/history/"
     },
     {
-      "name": "Federal Reserve decision",
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+      "name": "US retail sales calendar · Investing.com",
+      "url": "https://www.investing.com/economic-calendar/retail-sales-256"
     }
   ],
-  "caveat": "Cash benchmarks are Friday closing observations. Eurex futures and Asian indices are early Monday snapshots. Three-session ranges describe the ASML stock. Trade Republic availability and a fresh warrant quote remain unverified.",
-  "sessionDate": "2026-12-14",
-  "observation": "Friday cash closes were DAX 25,315.60 (−1.13%) and STOXX Europe 600 643.67 (−0.64%). Madrid and Milan lost about 1%, London 0.79%, Amsterdam 0.61%, Paris 0.37% and Zurich 0.33%. Delayed December Eurex futures were DAX 25,288 (+0.04%) at 07:16 Munich and Euro STOXX 50 6,067 (−0.03%) at 07:17. The Nikkei was up 1.96% at 07:13 and the KOSPI up 1.44% at 07:08. Japan’s Tankan survey showed large manufacturers’ sentiment rising from 24 to 27.",
-  "implication": "First watch is ASML CALL at 62/100 directional conviction. Friday’s chip rebound justifies watching a break above €1,216. Flat European futures and the previous cash selloff argue for waiting on the retest. Track European banks into Thursday’s ECB and Bank of England decisions.",
-  "geopolitics": "The G20 summit starts in Miami today with growth, innovation and energy on its agenda. EU foreign ministers discuss Ukraine, pressure on Russia and the Middle East in Brussels. Watch for announcements on trade or export policy before treating the chip rebound as durable.",
-  "updateNote": "Issuer-verified warrant DE000VJ5TD01 had a Vontobel OTC bid of €1.69 and ask of €1.74 via onvista on Friday at 21:59 Munich. The €0.05 spread was about 2.9% of the ask and vendor-model effective leverage was about 4.1× that evening. These are historical warrant observations. Fresh pricing inputs and Trade Republic availability still need checking. Warrant projections are unavailable.",
-  "validThrough": "2026-12-14",
-  "publishedAt": "2026-12-14T06:32:37Z",
-  "review": "Tuesday’s Infineon PUT never reached the €44.77 trigger. Xetra’s €45.515 session low was already above the €45.40 invalidation level and it closed at €45.765. Friday’s later drop to €43.16 occurred after the setup expired.",
-  "decisionNote": "Watch ASML for a break above €1,216 and a successful retest after 09:45 Munich. Pass above €1,224 or if STMicro or the warrant quote fails to confirm.",
-  "usNote": "Nvidia rose 1.56% to $127.53 on Nasdaq on Friday at 22:00 Munich. The SOXX semiconductor ETF rose 3.89%. Nvidia filed its delayed 10-Q on 9 December and disclosed that the export-control investigation remains open. At 15:00 Munich, check fresh prices and filings. After the US open, watch whether Nvidia holds Friday’s $123.88 low and can reclaim the $128.92 high. The Fed raised its target to 4.00–4.25% last Wednesday."
+  "caveat": "Index values are Tuesday cash closes. Futures and Asian markets are early Wednesday observations. The scenarios are for Rheinmetall shares. A fresh warrant quote and Trade Republic availability still need checking.",
+  "sessionDate": "2026-12-16",
+  "observation": "Tuesday cash closes were DAX 25,141.77 (−0.85%) and STOXX Europe 600 634.71 (−1.16%). Amsterdam and London lost about 1.4%, Milan 1.2%, Paris 1.1%, Madrid 0.7% and Zurich 0.5%. Delayed December Eurex futures were DAX 25,003 (−0.69%) at 07:19 Munich and Euro STOXX 50 5,990 (−0.53%) at 07:20. Early Asia was mixed, with Nikkei −0.38%, Hang Seng −0.80% and KOSPI +0.67% at 07:12–07:17 Munich. Brent futures were $82.20 (−1.17%) at 07:20 Munich.",
+  "implication": "First watch is Rheinmetall CALL at 62/100 directional conviction. Wait for a move above €842.60 after PMI and a retest, then check the warrant. BNP Paribas, Santander, UniCredit and UBS all fell more than their home indices. Wait for PMI reactions and see whether bank shares stabilize before looking for a reversal.",
+  "geopolitics": "The G20 adopted its Doral declaration on Tuesday. Today’s European Council meeting in Brussels is scheduled for 21:45 Munich, subject to change, with Ukraine support and pressure on Russia on the agenda. A Rheinmetall announcement on 7 December confirmed an additional Bundeswehr medical-facilities order. New funding or procurement headlines could move defense stocks.",
+  "updateNote": "Issuer-verified warrant DE000BE3DSJ3 had a Vontobel OTC bid of €1.08 and ask of €1.10 via onvista Tuesday at 21:58 Munich. Its €0.02 spread was about 1.8% of the ask. The vendor’s modeled effective leverage was about 4.3× that evening. The quote is historical and current Trade Republic pricing inputs are unverified. Warrant projections are unavailable.",
+  "validThrough": "2026-12-16",
+  "publishedAt": "2026-12-16T06:36:05Z",
+  "review": "At Monday’s 09:45 decision, ASML’s latest 15-minute bar closed at €1,228, above the €1,224 chase ceiling. It later reached €1,234, touching the first target without a qualifying morning retest. Tuesday’s €1,197.40 Amsterdam observation was below Monday’s invalidation level after the setup had expired.",
+  "decisionNote": "After 10:15 Munich, wait for Rheinmetall to break above €842.60 and hold it on the next 15-minute bar. Pass above €845.40 or if the sector and warrant checks fail.",
+  "usNote": "Nvidia was $119.22 (−3.56%) on Nasdaq at 22:00 Munich Tuesday and Oracle was $108.32 (+9.86%) in the 22:04 NYSE vendor snapshot. The chip rebound remains uneven. At 14:45 Munich, check the reaction to the scheduled 14:30 US retail sales release and fresh prices. For Nvidia, price below Tuesday’s $119.11 low signals renewed weakness. A sustained reclaim of $123.57, Tuesday’s rounded high, would support a rebound."
 }
