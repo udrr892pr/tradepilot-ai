@@ -5,64 +5,64 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:TradePilot Reminders
 NAME:TradePilot Reminders
 BEGIN:VEVENT
-UID:b69841fd64f9aa14ebf9bdf7ed8a4e72@udrr892pr.github.io
-DTSTAMP:20261216T000000Z
-DTSTART:20261216T070000Z
-SUMMARY:UK consumer inflation
-DESCRIPTION:The ONS releases November CPI. Investing.com lists consensus at
-  3.7% year on year\, after 3.6%. Watch sterling and UK rate-sensitive shar
- es ahead of Thursday’s Bank of England decision.\nOpen TradePilot: https
- ://udrr892pr.github.io/tradepilot-ai/#calendar
+UID:83c56e2760354bdc94e47a50e8c11f52@udrr892pr.github.io
+DTSTAMP:20261217T000000Z
+DTSTART:20261217T100000Z
+SUMMARY:Eurozone final inflation
+DESCRIPTION:The November flash estimate was 3.7% year on year. Watch the eu
+ ro and Bund yields if the final reading is revised before the ECB decision
+ .\nOpen TradePilot: https://udrr892pr.github.io/tradepilot-ai/#calendar
 URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:UK consumer inflation
+DESCRIPTION:Eurozone final inflation
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:d335d9eb6974e79eb0818ea2fc0ebc7d@udrr892pr.github.io
-DTSTAMP:20261216T000000Z
-DTSTART:20261216T083000Z
-SUMMARY:German flash PMI
-DESCRIPTION:France releases at 09:15 Munich\, Germany at 09:30 and the euro
- zone at 10:00. Investing.com lists German manufacturing consensus at 54.8 
- after 55.1. Watch DAX reaction and wait for the eurozone release before th
- e Rheinmetall retest.\nOpen TradePilot: https://udrr892pr.github.io/tradep
- ilot-ai/#calendar
+UID:d4d5d61b467fba3322f91d5bd3efca70@udrr892pr.github.io
+DTSTAMP:20261217T000000Z
+DTSTART:20261217T120000Z
+SUMMARY:Bank of England rate decision
+DESCRIPTION:Bank Rate enters the decision at 4.00%. Investing.com lists con
+ sensus at 4.25%. November UK CPI held at 3.6% year on year. Watch sterling
+  and gilt yields for the response.\nOpen TradePilot: https://udrr892pr.git
+ hub.io/tradepilot-ai/#calendar
 URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:German flash PMI
+DESCRIPTION:Bank of England rate decision
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:1dc125272b0531ff64c01885cfd4b4b7@udrr892pr.github.io
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART:20261217T131500Z
-SUMMARY:ECB rate decision (Thursday)
-DESCRIPTION:Watch the euro\, German yields and bank shares after the decisi
- on. The ECB press conference follows at 14:45 Munich.\nOpen TradePilot: ht
- tps://udrr892pr.github.io/tradepilot-ai/#calendar
+SUMMARY:ECB rate decision
+DESCRIPTION:The ECB deposit rate enters the decision at 2.50%. Investing.co
+ m lists consensus at 2.75%. The press conference starts at 14:45 Munich. W
+ atch whether yields and DAX futures keep their initial direction through b
+ oth events.\nOpen TradePilot: https://udrr892pr.github.io/tradepilot-ai/#c
+ alendar
 URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:ECB rate decision (Thursday)
+DESCRIPTION:ECB rate decision
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:c720c905ed8bfcbed98844c8cbeb85d2@udrr892pr.github.io
-DTSTAMP:20261216T000000Z
-DTSTART:20261216T064500Z
+UID:c462ceaf7dc491b088499e251a233587@udrr892pr.github.io
+DTSTAMP:20261217T000000Z
+DTSTART:20261217T064500Z
 SUMMARY:Europe pre-market check
-DESCRIPTION:UK CPI at 08:00 Munich\, German flash PMI at 09:30 and eurozone
-  flash PMI at 10:00. Reassess Rheinmetall at 10:15.\nOpen TradePilot: http
- s://udrr892pr.github.io/tradepilot-ai/#calendar
+DESCRIPTION:Check DAX futures and the 11:00 Munich inflation release. Reass
+ ess STMicroelectronics at 15:45 after the ECB press conference and US open
+ .\nOpen TradePilot: https://udrr892pr.github.io/tradepilot-ai/#calendar
 URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -72,13 +72,13 @@ DESCRIPTION:Europe pre-market check
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:a0d00470fb2a34ad08d2455414f3c9cf@udrr892pr.github.io
-DTSTAMP:20261216T000000Z
-DTSTART:20261216T134500Z
+UID:4d630a8880a6a724ae67084843966401@udrr892pr.github.io
+DTSTAMP:20261217T000000Z
+DTSTART:20261217T141000Z
 SUMMARY:US pre-market check
-DESCRIPTION:Review the reaction to US retail sales and check fresh Nvidia p
- rices before the cash open.\nOpen TradePilot: https://udrr892pr.github.io/
- tradepilot-ai/#calendar
+DESCRIPTION:Check the 14:30 Munich US data reaction and fresh Nvidia quotes
+  ahead of the cash open.\nOpen TradePilot: https://udrr892pr.github.io/tra
+ depilot-ai/#calendar
 URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
 TRANSP:TRANSPARENT
 BEGIN:VALARM
