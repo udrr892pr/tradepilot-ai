@@ -1,122 +1,115 @@
 {
   "schema": 1,
-  "date": "2026-12-17",
-  "session": "Thursday, 17 December 2026",
+  "date": "2026-12-18",
+  "session": "Friday, 18 December 2026",
   "kind": "European pre-market briefing",
-  "title": "Thursday European pre-market brief",
-  "summary": "European futures rose after Wednesday’s cash selloff. The ECB decision at 14:15 Munich is today’s main catalyst. STMicroelectronics leads the conditional CALL watch after a 6.2% rise, with entry dependent on a confirmed break above €40.91 after the announcements.",
+  "title": "Friday European pre-market brief",
+  "summary": "The DAX and STOXX 600 rebounded Thursday after the ECB raised rates. March futures point to a quieter start. German data are due at 08:00 Munich. Deutsche Bank is the first conditional CALL watch above €29.105, provided bank shares hold their gains after the open.",
   "market": [
     {
       "symbol": "DAX:XETR",
-      "value": 24823.37,
-      "observedOn": "2026-12-16",
+      "value": 25175.51,
+      "observedOn": "2026-12-17",
       "source": "https://www.tagesschau.de/wirtschaft/boersenkurse/204422780/"
     },
     {
       "symbol": "SXXP",
-      "value": 629.03,
-      "observedOn": "2026-12-16",
+      "value": 636.55,
+      "observedOn": "2026-12-17",
       "source": "https://www.investing.com/indices/stoxx-600-historical-data?cid=1096538"
     }
   ],
   "checkpoints": [
     {
-      "id": "germany-premarket-2026-12-17",
+      "id": "germany-premarket-2026-12-18",
       "name": "Europe pre-market check",
-      "startsAt": "2026-12-17T06:45:00Z",
-      "impact": "Check DAX futures and the 11:00 Munich inflation release. Reassess STMicroelectronics at 15:45 after the ECB press conference and US open.",
+      "startsAt": "2026-12-18T06:45:00Z",
+      "impact": "German producer prices and consumer climate are due at 08:00 Munich. Reassess Deutsche Bank at 09:45 and watch DAX futures expiry at 13:00.",
       "reminderMinutes": 0
     },
     {
-      "id": "us-premarket-2026-12-17",
+      "id": "us-premarket-2026-12-18",
       "name": "US pre-market check",
-      "startsAt": "2026-12-17T14:10:00Z",
-      "impact": "Check the 14:30 Munich US data reaction and fresh Nvidia quotes ahead of the cash open.",
+      "startsAt": "2026-12-18T14:15:00Z",
+      "impact": "Check fresh Nvidia, Micron and semiconductor prices after the prior session rally and Micron earnings.",
       "reminderMinutes": 0
     }
   ],
   "setups": [
     {
-      "name": "STMicroelectronics Paris (STM)",
+      "name": "Deutsche Bank (DBK)",
       "instrument": "CALL Optionsschein",
       "region": "Europe",
       "status": "Developing",
       "horizon": "3 sessions",
-      "recheckAt": "2026-12-17T14:45:00Z",
-      "shortReason": "STMicroelectronics rose 6.2% on Wednesday while the STOXX 600 fell. Watch €40.91 once the ECB and US opening moves settle.",
-      "why": "STMicroelectronics was €39.705 (+6.23%) on Euronext Paris at 17:35 Munich Wednesday, with a €40.91 high. ASML gained 2.39% in Amsterdam and Infineon gained 1.20% on Xetra. Higher Eurex futures favor a firmer open, but the stock finished well below its high and the ECB can reverse the move.",
-      "trigger": "Reassess at 15:45 Munich after the ECB press conference has ended and the first 15 minutes of US cash trading are complete. Require a completed 15-minute Euronext Paris close above €40.91 and the next completed bar to test and hold it. ASML should hold its Wednesday €1,226 reference. Consider the warrant only with STM in €40.91–€41.10 and a fresh broker quote.",
-      "target": "Underlying checkpoints are €41.35 (3 Dec high), €42.30 (11 Nov high rounded to cents) and €42.71 (19 Nov high). From an illustrative €41.00 entry these are gains of about 0.9%, 3.2% and 4.2%.",
-      "risk": "A 15-minute Paris close at or below €40.525 invalidates the setup. Rising yields or a retreat across chip stocks can unwind the move. Time decay, implied volatility and spread affect the warrant, and the full stake can be lost.",
-      "avoid": "Pass if the share is above €41.10, the retest fails, or ASML loses €1,226. Pass if Trade Republic availability remains unverified or the fresh warrant spread exceeds 3% of the ask.",
-      "confidence": 62,
-      "confidenceBasis": "Thursday futures and positive moves across three European chip shares support a bullish lean. Wednesday’s pullback from the session high and central-bank risk call for confirmation. The score describes directional conviction.",
+      "recheckAt": "2026-12-18T08:45:00Z",
+      "shortReason": "Deutsche Bank rose 3.6% on Thursday. Watch whether it clears €29.105 after the German releases and the Xetra open.",
+      "why": "Deutsche Bank was €29.105 (+3.56%) on Xetra at 17:39 Munich Thursday, also the session high. It outperformed the DAX by about 2.1 percentage points. UniCredit rose 3.0% in Milan and Commerzbank gained 1.1% on Xetra. The ECB raised its deposit rate by 25 basis points. The continuation still needs a fresh test after the German data.",
+      "trigger": "At 09:45 Munich, look for a completed 15-minute Xetra bar above €29.105. Wait for the next completed 15-minute bar to retest and hold that level. Look for Commerzbank to hold its Thursday €31.71 reference and for Deutsche Bank to stay between €29.105 and €29.25. Check the warrant listing and fresh bid and ask before setting a limit.",
+      "target": "Underlying stock checkpoints are €29.54 (11 Dec high), €29.97 (14 Dec high) and €30.53 (7 Dec high). From an illustrative €29.15 stock entry, those are gains of about 1.3%, 2.8% and 4.7%.",
+      "risk": "A 15-minute Xetra close at or below €28.77, Wednesday’s high, invalidates the setup. An abrupt rise in yields, weak growth news or an expiry reversal can pressure bank shares. Weekend gaps can cross an exit level. Time decay, implied volatility and spread affect the warrant, and the full stake can be lost.",
+      "avoid": "Pass if the stock is above €29.25, the retest fails or Commerzbank is below €31.71. Pass if Trade Republic availability remains unverified or the fresh warrant spread is wider than 3% of the ask.",
+      "confidence": 61,
+      "confidenceBasis": "Measured outperformance against the DAX and gains among European bank peers support the CALL bias. Friday’s German data, the futures expiry and the untested breakout limit conviction. This is a directional judgment.",
       "entryLevels": {
-        "trigger": 40.91,
-        "lastEntry": 41.1,
-        "invalidation": 40.525,
+        "trigger": 29.105,
+        "lastEntry": 29.25,
+        "invalidation": 28.77,
         "currency": "EUR",
-        "source": "https://finance.yahoo.com/quote/STMPA.PA/history/"
+        "source": "https://finance.yahoo.com/quote/DBK.DE/history/"
       },
       "reference": {
-        "label": "€39.705 Euronext Paris late observation · Wed 16 Dec, 17:35 Munich · high €40.91",
-        "source": "https://finance.yahoo.com/quote/STMPA.PA/history/"
+        "label": "€29.105 Xetra late observation · Thu 17 Dec, 17:39 Munich · session high €29.105",
+        "source": "https://finance.yahoo.com/quote/DBK.DE/history/"
       },
-      "source": "https://finance.yahoo.com/quote/STMPA.PA/history/",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html",
       "outlook": {
         "days": 3,
-        "favorable": "€42.30–€42.71 for the stock (+3.2% to +4.2% from €41.00) if the breakout holds and peers stay firm.",
-        "base": "€40.525–€41.35 for the stock (−1.2% to +0.9%) if follow-through stalls.",
-        "adverse": "€39.705–€38.59 for the stock (−3.2% to −5.9%) if Wednesday’s rally unwinds. The setup ends first at €40.525 on a 15-minute close."
+        "favorable": "€29.97–€30.53 for the stock (+2.8% to +4.7% from €29.15) if the breakout holds and bank peers follow.",
+        "base": "€28.77–€29.54 for the stock (about −1.3% to +1.3%) if the rebound stalls.",
+        "adverse": "€28.475–€27.99 for the stock (−2.3% to −4.0%) if Thursday’s rebound unwinds. A 15-minute close at or below €28.77 ends the setup first."
       },
-      "reassess": "At 15:45 Munich check the first eligible close and wait for a second bar. If the ECB press conference is still in progress, reassess after it ends. Pass for today if either condition is still missing at 16:30.",
+      "reassess": "At 09:45 Munich check the first eligible close and wait for the next bar. Pass for the morning if the setup is absent by noon. Reassess any valid exposure at 13:15 after the expiry auction and before the weekend.",
       "product": {
         "family": "Optionsschein",
         "type": "CALL",
-        "underlying": "STM",
-        "name": "Morgan Stanley Call Optionsschein on STMicroelectronics (Paris Listing), €40 strike, 18 June 2027",
-        "isin": "DE000MN3KYT1",
-        "wkn": "MN3KYT",
-        "issuer": "Morgan Stanley & Co. International plc",
-        "issuerSource": "https://zertifikate.morganstanley.com/produktdetails/de000mn3kyt1",
-        "checkedAt": "2026-12-17T06:38:57Z",
-        "strike": 40,
+        "underlying": "DBK",
+        "name": "UniCredit Call Optionsschein on Deutsche Bank AG, €29 strike, 16 June 2027 final valuation",
+        "isin": "DE000UG64P87",
+        "wkn": "UG64P8",
+        "issuer": "UniCredit Bank GmbH",
+        "issuerSource": "https://www.onemarkets.de/de/productpage.html/DE000UG64P87",
+        "checkedAt": "2026-12-18T06:33:03Z",
+        "strike": 29,
         "currency": "EUR",
-        "ratio": 0.1,
-        "expiresAt": "2027-06-18T00:00:00+02:00",
-        "finalValuation": true,
+        "ratio": 1.0,
+        "expiresAt": "2027-06-15T22:00:00+02:00",
+        "lastTradingDate": "2027-06-15",
         "settlement": "EUR"
       }
     }
   ],
   "events": [
     {
-      "id": "eurozone-final-inflation-2026-11",
-      "name": "Eurozone final inflation",
-      "startsAt": "2026-12-17T10:00:00Z",
-      "impact": "The November flash estimate was 3.7% year on year. Watch the euro and Bund yields if the final reading is revised before the ECB decision.",
-      "source": "https://www.investing.com/economic-calendar/cpi-68"
+      "id": "german-producer-prices-consumer-climate-2026-12-18",
+      "name": "German producer prices and consumer climate",
+      "startsAt": "2026-12-18T07:00:00Z",
+      "impact": "Destatis releases November industrial producer prices and NIM publishes its consumer climate survey. Watch whether Bund yields and German bank shares confirm the opening move.",
+      "source": "https://www.destatis.de/EN/Press/Dates/Weekly-Preview-Rebrush/_inhalt.html"
     },
     {
-      "id": "boe-rate-decision-2026-12-17",
-      "name": "Bank of England rate decision",
-      "startsAt": "2026-12-17T12:00:00Z",
-      "impact": "Bank Rate enters the decision at 4.00%. Investing.com lists consensus at 4.25%. November UK CPI held at 3.6% year on year. Watch sterling and gilt yields for the response.",
-      "source": "https://www.investing.com/economic-calendar/interest-rate-decision-170"
-    },
-    {
-      "id": "ecb-rate-decision-2026-12-17",
-      "name": "ECB rate decision",
-      "startsAt": "2026-12-17T13:15:00Z",
-      "impact": "The ECB deposit rate enters the decision at 2.50%. Investing.com lists consensus at 2.75%. The press conference starts at 14:45 Munich. Watch whether yields and DAX futures keep their initial direction through both events.",
-      "source": "https://www.ecb.europa.eu/press/calendars/weekly/html/index.en.html"
+      "id": "dax-december-futures-expiry-2026",
+      "name": "December DAX futures expiry",
+      "startsAt": "2026-12-18T12:00:00Z",
+      "impact": "Eurex settles the expiring contract using the 13:00 Munich Xetra auction. Recheck the equity move after the auction before attributing it to fresh news.",
+      "source": "https://www.eurex.com/ex-en/markets/idx/dax/DAX-Futures-139902"
     }
   ],
   "next": [
-    "11:00 Munich · Check final eurozone inflation.",
-    "13:00 Munich · Check the Bank of England decision and sterling.",
-    "14:15 Munich · ECB decision, followed by the 14:45 press conference.",
-    "15:45 Munich · Reassess STMicroelectronics after the ECB press conference and US opening move. Require confirmation above €40.91."
+    "08:00 Munich · Check German producer prices and consumer climate.",
+    "09:45 Munich · Check Deutsche Bank above €29.105, then wait for the retest.",
+    "13:00 Munich · December DAX futures expiry auction. Reassess at 13:15.",
+    "15:15 Munich · Check fresh US pre-market prices and Micron earnings reaction."
   ],
   "sources": [
     {
@@ -128,12 +121,16 @@
       "url": "https://www.investing.com/indices/stoxx-600-historical-data?cid=1096538"
     },
     {
-      "name": "December DAX futures · Investing.com",
-      "url": "https://www.investing.com/indices/germany-30-futures?cid=40717"
+      "name": "March DAX futures · Investing.com",
+      "url": "https://www.investing.com/indices/germany-30-futures?cid=1182503"
     },
     {
-      "name": "December Euro STOXX 50 futures · Investing.com",
-      "url": "https://www.investing.com/indices/eu-stocks-50-futures?cid=40715"
+      "name": "March Euro STOXX 50 futures · Investing.com",
+      "url": "https://www.investing.com/indices/eu-stocks-50-futures?cid=1186792"
+    },
+    {
+      "name": "DAX settlement rules · Eurex",
+      "url": "https://www.eurex.com/ex-en/markets/idx/dax/DAX-Futures-139902"
     },
     {
       "name": "Paris CAC 40 history · Yahoo Finance",
@@ -160,6 +157,22 @@
       "url": "https://finance.yahoo.com/quote/%5ESSMI/history/"
     },
     {
+      "name": "European closing report · Reuters via The Business Times",
+      "url": "https://www.businesstimes.com.sg/companies-markets/capital-markets-currencies/european-shares-rebound-tech-commodity-stocks-gain-ecb-raises-rates"
+    },
+    {
+      "name": "Deutsche Bank Xetra history · Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/DBK.DE/history/"
+    },
+    {
+      "name": "Commerzbank Xetra history · Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/CBK.DE/history/"
+    },
+    {
+      "name": "UniCredit Milan history · Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/UCG.MI/history/"
+    },
+    {
       "name": "STMicroelectronics Paris history · Yahoo Finance",
       "url": "https://finance.yahoo.com/quote/STMPA.PA/history/"
     },
@@ -170,14 +183,6 @@
     {
       "name": "Infineon Xetra history · Yahoo Finance",
       "url": "https://finance.yahoo.com/quote/IFX.DE/history/"
-    },
-    {
-      "name": "Rheinmetall Xetra history · Yahoo Finance",
-      "url": "https://finance.yahoo.com/quote/RHM.DE/history/"
-    },
-    {
-      "name": "Wednesday market and flash PMI · Reuters via The Business Times",
-      "url": "https://www.businesstimes.com.sg/companies-markets/capital-markets-currencies/european-shares-slide-soft-eurozone-pmi-data-adds-growth-fears"
     },
     {
       "name": "Nikkei 225 snapshot · Yahoo Finance",
@@ -192,79 +197,67 @@
       "url": "https://finance.yahoo.com/quote/%5EHSI/"
     },
     {
-      "name": "Brent futures snapshot · Yahoo Finance",
-      "url": "https://finance.yahoo.com/quote/BZ%3DF/"
+      "name": "German releases · Destatis",
+      "url": "https://www.destatis.de/EN/Press/Dates/Weekly-Preview-Rebrush/_inhalt.html"
     },
     {
-      "name": "European Council outcome",
-      "url": "https://www.consilium.europa.eu/en/meetings/european-council/2026/12/16/"
+      "name": "German consumer climate release calendar · NIM",
+      "url": "https://www.nim.org/en/consumer-climate"
     },
     {
-      "name": "Eurozone inflation calendar · Investing.com",
-      "url": "https://www.investing.com/economic-calendar/cpi-68"
-    },
-    {
-      "name": "ECB weekly calendar",
-      "url": "https://www.ecb.europa.eu/press/calendars/weekly/html/index.en.html"
-    },
-    {
-      "name": "ECB key rates",
+      "name": "ECB policy rates and effective dates",
       "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html"
     },
     {
-      "name": "ECB deposit rate consensus · Investing.com",
-      "url": "https://www.investing.com/economic-calendar/deposit-facility-rate-1655"
+      "name": "Bank of England decision and minutes",
+      "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026"
     },
     {
-      "name": "Bank of England MPC dates",
-      "url": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates"
+      "name": "Bank of Japan policy decision",
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf"
     },
     {
-      "name": "Bank of England decision time and consensus · Investing.com",
-      "url": "https://www.investing.com/economic-calendar/interest-rate-decision-170"
+      "name": "Russia sanctions package · Council of the EU",
+      "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/17/22nd-package-of-sanctions-eu-extends-sanctions-for-three-more-years-and-cuts-off-russia-s-financial-networks-revenue-streams-and-access-to-the-eu/"
     },
     {
-      "name": "UK November CPI · ONS",
-      "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/november2026"
+      "name": "EU–India joint statement",
+      "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/16/joint-press-release-following-the-eu-india-leaders-meeting/"
     },
     {
-      "name": "STMicroelectronics warrant terms · Morgan Stanley",
-      "url": "https://zertifikate.morganstanley.com/produktdetails/de000mn3kyt1"
+      "name": "Deutsche Bank warrant terms · UniCredit",
+      "url": "https://www.onemarkets.de/de/productpage.html/DE000UG64P87"
     },
     {
-      "name": "STMicroelectronics warrant key information document",
-      "url": "https://zertifikate.morganstanley.com/download/kiddocument/de000mn3kyt1/basisinformationsblatt%20zu%20de000mn3kyt1.pdf"
-    },
-    {
-      "name": "STMicroelectronics warrant quote · onvista",
-      "url": "https://www.onvista.de/derivate/Optionsscheine/321422549-MN3KYT-DE000MN3KYT1"
+      "name": "Prior UniCredit warrant quote · onvista",
+      "url": "https://www.onvista.de/derivate/Optionsscheine/298172780-UG64P8-DE000UG64P87"
     },
     {
       "name": "Nvidia Nasdaq history · Yahoo Finance",
       "url": "https://finance.yahoo.com/quote/NVDA/history/"
     },
     {
-      "name": "US semiconductor ETF history · Yahoo Finance",
+      "name": "US chip-sector ETF history · Yahoo Finance",
       "url": "https://finance.yahoo.com/quote/SOXX/history/"
     },
     {
-      "name": "US claims calendar · Investing.com",
-      "url": "https://www.investing.com/economic-calendar/initial-jobless-claims-294"
+      "name": "Micron Nasdaq history · Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/MU/history/"
     },
     {
-      "name": "Philadelphia Fed survey calendar · Investing.com",
-      "url": "https://www.investing.com/economic-calendar/philadelphia-fed-manufacturing-index-236"
+      "name": "Micron earnings filing · SEC",
+      "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000042/a2027q1ex991-pressrelease.htm"
     }
   ],
-  "caveat": "Index values are Wednesday cash closes. European futures, Asian indices and Brent are early Thursday observations. Three-session scenarios are for the Paris-listed share. Trade Republic listing and current execution quotes remain unverified.",
-  "sessionDate": "2026-12-17",
-  "observation": "Wednesday’s DAX closed at 24,823.37 (−1.27%) and the STOXX Europe 600 at 629.03 (−0.89%). Paris (−1.37%) and Madrid (−1.24%) led losses among the markets scanned. London lost 1.02%, Milan 0.87%, Zurich 0.74% and Amsterdam 0.29%. Delayed December Eurex futures were DAX 25,070 (+1.08%) at 07:10 Munich and Euro STOXX 50 6,008 (+1.08%) at 07:16. Early Asia was mixed, with Nikkei +2.74%, KOSPI +2.36% and Hang Seng −1.93% at 07:14–07:19. Brent futures were $86.49 (+0.36%) at 07:23.",
-  "implication": "First watch is STMicroelectronics CALL at 62/100 directional conviction. Wednesday’s softer eurozone flash PMI at 51.3 and today’s rate decisions make the futures rebound worth testing at the cash open. Wait for the decisions before taking the chip setup.",
-  "geopolitics": "EU leaders reaffirmed their support for Ukraine on Wednesday and welcomed agreement on the 22nd Russia sanctions package. Follow implementation and any further announcements affecting energy or European defense. Rheinmetall’s selloff shows that sector price action still needs separate confirmation.",
-  "updateNote": "Morgan Stanley confirms warrant DE000MN3KYT1. Its OTC quote via onvista at 07:35 Munich was €0.77 bid and €0.78 ask, a €0.01 spread of about 1.3%. The vendor’s prior model showed effective leverage of about 3.2×. Paris stock pricing and the broker spread must be checked again before entry. Warrant P&L projections require fresh pricing inputs.",
-  "validThrough": "2026-12-17",
-  "publishedAt": "2026-12-17T06:38:57Z",
-  "review": "Rheinmetall’s first completed 15-minute Xetra bar on Wednesday closed at €827.80, below the €834.30 invalidation. The session high was €836.20, below the €842.60 trigger. The CALL setup expired without entry.",
-  "decisionNote": "At 15:45 Munich, after the ECB press conference, check STMicroelectronics for a break and successful retest of €40.91. Pass above €41.10 or if ASML or the warrant quote fails to confirm.",
-  "usNote": "Nvidia closed Wednesday at $123.28 (+3.41%) at 22:00 Munich and SOXX gained 6.57%. At 15:10 Munich check the 14:30 US jobless-claims and Philadelphia Fed survey reaction. After the open, Nvidia holding Wednesday’s $118.25 low and retaking its $124.44 high would support continuation. A break below $118.25 would weaken the rebound."
+  "caveat": "Cash benchmarks are Thursday closes. Futures and Asian equity prices are early Friday snapshots. Scenarios describe Deutsche Bank shares. Trade Republic listing and current warrant quotes remain unverified.",
+  "sessionDate": "2026-12-18",
+  "observation": "Thursday closes were DAX 25,175.51 (+1.42%) and STOXX Europe 600 636.55 (+1.20%). Milan led the markets scanned (+2.04%), followed by Amsterdam (+1.64%), Madrid (+1.04%), London (+0.95%), Paris (+0.77%) and Zurich (+0.17%). Delayed March Eurex futures were DAX 25,388 (+0.01%) and Euro STOXX 50 6,074 (−0.13%), both at 07:14 Munich. In Asia, Nikkei gained 0.96%, the KOSPI lost 0.71% and the Hang Seng gained 0.15% at 07:08–07:13.",
+  "implication": "First watch is Deutsche Bank CALL at 61/100 directional conviction. The ECB raised the deposit rate to 2.75%, effective 23 December, while the Bank of England held at 4.00% on a 5–4 vote. Overnight, the Bank of Japan raised its policy rate to about 1.50%. ASML, Infineon and STMicroelectronics rallied sharply Thursday. For fresh chip entries, wait for a new consolidation and retest.",
+  "geopolitics": "On Thursday the EU formally adopted its 22nd Russia sanctions package, including measures targeting financial networks and revenue streams. Watch implementation and any energy-price reaction. The EU and India also welcomed their signed trade agreement and agreed to upgrade their Trade and Technology Council.",
+  "updateNote": "UniCredit confirms warrant DE000UG64P87. Its OTC bid was €3.04 and ask €3.07 via onvista Thursday at 21:59 Munich, a €0.03 spread of about 1.0%. The vendor’s prior modeled effective leverage was about 5.3×. The issuer lists 15 June 2027 as the last trading day on Stuttgart and gettex, with final valuation on 16 June. Fresh brokerage pricing and synchronized underlying inputs are required for warrant scenarios.",
+  "validThrough": "2026-12-18",
+  "publishedAt": "2026-12-18T06:33:03Z",
+  "review": "Thursday’s STMicroelectronics CALL was a pass. The Paris stock opened at €41.64 and traded no lower than €41.555, above the €41.10 chase ceiling. The bar ending at 15:45 Munich closed at €42.79. The stock reached €43.005 without offering the planned entry.",
+  "decisionNote": "At 09:45 Munich, require Deutsche Bank above €29.105 and a successful retest. Pass above €29.25 or if the sector and warrant checks are missing.",
+  "usNote": "Nvidia closed Thursday at $137.77 (+11.75%) at 22:00 Munich and SOXX gained 8.73%. Micron closed at $859.81 (+7.24%) before publishing quarterly revenue of $63.61 billion and guiding to about $68 billion next quarter. At 15:15 Munich check fresh quotes and the earnings reaction. For Nvidia, a sustained move above Thursday’s $138.46 high would support continuation. A break below Thursday’s $130.35 low would weaken it."
 }

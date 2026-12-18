@@ -5,64 +5,47 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:TradePilot Reminders
 NAME:TradePilot Reminders
 BEGIN:VEVENT
-UID:83c56e2760354bdc94e47a50e8c11f52@udrr892pr.github.io
-DTSTAMP:20261217T000000Z
-DTSTART:20261217T100000Z
-SUMMARY:Eurozone final inflation
-DESCRIPTION:The November flash estimate was 3.7% year on year. Watch the eu
- ro and Bund yields if the final reading is revised before the ECB decision
- .\nOpen TradePilot: https://udrr892pr.github.io/tradepilot-ai/#calendar
+UID:183becfc00bd0b1f4bbb867ee1455390@udrr892pr.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20261218T070000Z
+SUMMARY:German producer prices and consumer climate
+DESCRIPTION:Destatis releases November industrial producer prices and NIM p
+ ublishes its consumer climate survey. Watch whether Bund yields and German
+  bank shares confirm the opening move.\nOpen TradePilot: https://udrr892pr
+ .github.io/tradepilot-ai/#calendar
 URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Eurozone final inflation
+DESCRIPTION:German producer prices and consumer climate
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:d4d5d61b467fba3322f91d5bd3efca70@udrr892pr.github.io
-DTSTAMP:20261217T000000Z
-DTSTART:20261217T120000Z
-SUMMARY:Bank of England rate decision
-DESCRIPTION:Bank Rate enters the decision at 4.00%. Investing.com lists con
- sensus at 4.25%. November UK CPI held at 3.6% year on year. Watch sterling
-  and gilt yields for the response.\nOpen TradePilot: https://udrr892pr.git
- hub.io/tradepilot-ai/#calendar
+UID:ddba1d9f83a924820902dc164522e048@udrr892pr.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20261218T120000Z
+SUMMARY:December DAX futures expiry
+DESCRIPTION:Eurex settles the expiring contract using the 13:00 Munich Xetr
+ a auction. Recheck the equity move after the auction before attributing it
+  to fresh news.\nOpen TradePilot: https://udrr892pr.github.io/tradepilot-a
+ i/#calendar
 URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Bank of England rate decision
+DESCRIPTION:December DAX futures expiry
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:1dc125272b0531ff64c01885cfd4b4b7@udrr892pr.github.io
-DTSTAMP:20261217T000000Z
-DTSTART:20261217T131500Z
-SUMMARY:ECB rate decision
-DESCRIPTION:The ECB deposit rate enters the decision at 2.50%. Investing.co
- m lists consensus at 2.75%. The press conference starts at 14:45 Munich. W
- atch whether yields and DAX futures keep their initial direction through b
- oth events.\nOpen TradePilot: https://udrr892pr.github.io/tradepilot-ai/#c
- alendar
-URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:ECB rate decision
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:c462ceaf7dc491b088499e251a233587@udrr892pr.github.io
-DTSTAMP:20261217T000000Z
-DTSTART:20261217T064500Z
+UID:8e2cb3cf76300d73e309f3756c5f6e7e@udrr892pr.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20261218T064500Z
 SUMMARY:Europe pre-market check
-DESCRIPTION:Check DAX futures and the 11:00 Munich inflation release. Reass
- ess STMicroelectronics at 15:45 after the ECB press conference and US open
- .\nOpen TradePilot: https://udrr892pr.github.io/tradepilot-ai/#calendar
+DESCRIPTION:German producer prices and consumer climate are due at 08:00 Mu
+ nich. Reassess Deutsche Bank at 09:45 and watch DAX futures expiry at 13:0
+ 0.\nOpen TradePilot: https://udrr892pr.github.io/tradepilot-ai/#calendar
 URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -72,13 +55,13 @@ DESCRIPTION:Europe pre-market check
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:4d630a8880a6a724ae67084843966401@udrr892pr.github.io
-DTSTAMP:20261217T000000Z
-DTSTART:20261217T141000Z
+UID:1537ce60a122cc095cfb30e165498b3b@udrr892pr.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20261218T141500Z
 SUMMARY:US pre-market check
-DESCRIPTION:Check the 14:30 Munich US data reaction and fresh Nvidia quotes
-  ahead of the cash open.\nOpen TradePilot: https://udrr892pr.github.io/tra
- depilot-ai/#calendar
+DESCRIPTION:Check fresh Nvidia\, Micron and semiconductor prices after the 
+ prior session rally and Micron earnings.\nOpen TradePilot: https://udrr892
+ pr.github.io/tradepilot-ai/#calendar
 URL:https://udrr892pr.github.io/tradepilot-ai/#calendar
 TRANSP:TRANSPARENT
 BEGIN:VALARM
